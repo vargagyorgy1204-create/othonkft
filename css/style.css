@@ -114,13 +114,13 @@ main > #gyorskereses{order:2;}
 main > #ingatlanok{order:3;}
 main > .strip{order:4;}
 main > #szolgaltatasok{order:5;}
-main > #team{order:6;}
-main > #velemenyek{order:7;}
-main > .lifestyle{order:8;}
-main > #partnerbankok{order:9;}
-main > #gyik{order:10;}
-main > #kapcsolat{order:11;}
-main > #rolunk{order:12;}
+main > #rolunk{order:6;}
+main > #team{order:7;}
+main > #velemenyek{order:8;}
+main > .lifestyle{order:9;}
+main > #partnerbankok{order:10;}
+main > #gyik{order:11;}
+main > #kapcsolat{order:12;}
 section[id]{scroll-margin-top:96px;}
 
 @media (prefers-reduced-motion: reduce){
@@ -641,52 +641,11 @@ section[id]{scroll-margin-top:96px;}
 @keyframes stripMarquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
 @media (prefers-reduced-motion: reduce){.strip__marquee{animation:none;transform:none;}}
 
-/* ========================================================================
-   About
-   ======================================================================== */
-.about{background:#fff !important;overflow:hidden;}
-.about__label{margin-bottom:24px;}
-.about__eyebrow{display:block;margin:0;text-align:left;font-family:"Playfair Display",serif;font-size:1.35rem;font-weight:400;letter-spacing:.045em;text-transform:none;color:#3C4748;}
-.about__grid{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-height:485px;}
-/* #rolunk (class="about section") is completely empty right now
-   (<div class="about__content"></div>, no children) - its .section
-   padding:110px 0 + .about__grid min-height:485px were still reserving
-   705px of blank space between #szolgaltatasok and .lifestyle in the
-   page's flex order (main > .lifestyle{order:6} sits right after
-   main > #rolunk{order:5}) - this, not .lifestyle's own padding, was
-   the real source of the gap the last few edits were chasing. Collapsed
-   to zero height here rather than deleting the section outright, since
-   the header nav still links to #rolunk ("Rólunk") - keeps that link
-   working (scrolls to this exact point) without the visual chasm. If
-   this section ever gets real content, remove this override. */
-#rolunk{padding:0;}
-#rolunk .about__grid{min-height:0;}
-.about__media{position:relative;min-height:540px;overflow:visible;}
-.about__media::before{content:"";position:absolute;inset:28px -28px -28px 28px;border:1px solid var(--gold-500);opacity:.55;}
-.about__media img{position:relative;width:100%;height:540px;object-fit:cover;object-position:center;border-radius:var(--radius-sm);box-shadow:var(--shadow-lg);}
-.about__badge{position:absolute;right:-28px;bottom:34px;z-index:1;display:flex;flex-direction:column;gap:3px;min-width:142px;padding:20px;background:var(--navy-950);color:var(--white);box-shadow:var(--shadow-md);}
-.about__badge strong{font-family:var(--font-head);font-size:2rem;font-weight:600;color:var(--gold-400);line-height:1;}
-.about__badge span{font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:#b9c0d1;}
-.about__content h2{font-size:clamp(2rem,3.6vw,3.15rem);color:var(--ink-900);max-width:560px;margin-bottom:24px;}
-.about__content{max-width:none;padding:0;}
-.about__lead{font-size:1.08rem;line-height:1.7;color:var(--ink-800);max-width:560px;margin-bottom:14px;}
-.about__text{font-size:.94rem;line-height:1.8;color:var(--ink-500);max-width:560px;margin-bottom:30px;}
-.about__facts{display:flex;gap:28px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px;margin-bottom:34px;}
-.about__facts div{display:flex;flex-direction:column;gap:4px;min-width:100px;}
-.about__fact-card{flex:1 1 0;min-width:0;padding:18px 20px;background:#fff;border:1px solid rgba(18,21,31,.1);border-radius:12px;box-shadow:0 8px 20px rgba(18,21,31,.05);}
-.about__facts strong{font-family:var(--font-head);font-size:1.6rem;color:var(--gold-700);}
-.about__facts span{font-size:.72rem;color:var(--ink-500);}
-
-@media (max-width:860px){
-  .about{background:linear-gradient(90deg,#e4e8ee 0%,#e4e8ee 50%,#fff 50%,#fff 100%);}
-  .about__grid{grid-template-columns:1fr;min-height:0;}
-  .about__content{max-width:none;}
-}
-
-@media (max-width:520px){
-  .about{background:#e4e8ee;}
-  .about__facts{gap:18px;}
-}
+.about{background:var(--bento-surface-light) !important;padding:72px 0;}
+.about__inner{max-width:808px;text-align:center;}
+.about .eyebrow{font-size:.82rem;letter-spacing:.02em;text-transform:none;color:var(--bento-text-onlight-muted);}
+.about h2{font-family:var(--font-body);font-weight:800;letter-spacing:-.02em;font-size:clamp(1.6rem,3vw,2.4rem);color:var(--bento-text-onlight);margin-bottom:18px;}
+.about p:last-child{color:var(--bento-text-onlight-muted);font-size:1.02rem;line-height:1.75;}
 
 /* ==========================================================================
    Filters
@@ -818,10 +777,10 @@ section[id]{scroll-margin-top:96px;}
   /* Top row (first 2 cards) reads bigger/more prominent, everything
      below it steps down - same "size = prominence" idea as the
      desktop mosaic, adapted to this simple 2-column fallback. */
-  #ingatlanok .listings .card:nth-child(-n+2) .card__media{height:420px;}
+  #ingatlanok .listings .card:nth-child(-n+2) .card__media{height:320px;}
   #ingatlanok .listings .card:nth-child(-n+2) .card__body h3{font-size:1.6rem;}
   #ingatlanok .listings .card:nth-child(-n+2) .card__price{font-size:1.5rem;}
-  #ingatlanok .listings .card:nth-child(n+3) .card__media{height:90px;}
+  #ingatlanok .listings .card:nth-child(n+3) .card__media{height:200px;}
   #ingatlanok .listings .card:nth-child(n+3) .card__body{padding:12px 14px 14px;}
   #ingatlanok .listings .card:nth-child(n+3) .card__body h3{font-size:.86rem;}
   #ingatlanok .listings .card:nth-child(n+3) .card__loc{font-size:.74rem;margin-bottom:8px;}
@@ -900,7 +859,7 @@ section[id]{scroll-margin-top:96px;}
    boxes, matching the featured-tile pattern already used elsewhere
    (#ingatlanok's feature listing card, the hero grid). */
 .stats{
-  display:grid;grid-template-columns:repeat(6,1fr);gap:var(--bento-gap);
+  display:grid;grid-template-columns:repeat(5,1fr);gap:var(--bento-gap);
   border-top:none;padding-top:0;position:relative;z-index:1;
 }
 .stats--outside{margin-top:52px;}
@@ -941,7 +900,7 @@ section[id]{scroll-margin-top:96px;}
 @media (max-width:980px){
   .services__grid{grid-template-columns:repeat(2,1fr);}
   .stats{grid-template-columns:repeat(2,1fr);row-gap:var(--bento-gap);}
-  .stat--hero{grid-column:span 2;}
+  .stat--hero{grid-column:span 1;}
 }
 @media (max-width:560px){
   .stats{grid-template-columns:1fr;}
@@ -994,11 +953,11 @@ section[id]{scroll-margin-top:96px;}
 .team-card h3{font-family:var(--font-body);font-size:1.16rem;font-weight:700;color:var(--bento-text-onlight);margin-bottom:4px;}
 .team-card__role{font-size:.92rem;color:var(--bento-text-onlight-muted);margin-bottom:16px;}
 .team-card__social{display:flex;justify-content:center;gap:10px;}
-.team-card__social a{
-  width:32px;height:32px;border-radius:50%;border:1px solid var(--bento-border);display:flex;align-items:center;justify-content:center;
+.team-card__social .social-btn{
+  width:44px;height:44px;border-radius:50%;border:1px solid var(--bento-border);display:flex;align-items:center;justify-content:center;
   color:var(--bento-text-onlight-muted);transition:all .25s ease;
 }
-.team-card__social a:hover{background:var(--bento-blue);color:var(--white);border-color:var(--bento-blue);}
+.team-card__social .social-btn:hover{background:var(--bento-blue);color:var(--white);border-color:var(--bento-blue);}
 
 /* Lead card: 2 grid units wide, photo-left/content-right, left-aligned
    text instead of the compact card's centered layout. */
@@ -1021,7 +980,6 @@ section[id]{scroll-margin-top:96px;}
   font-size:1rem;line-height:1.65;color:var(--bento-text-onlight-muted);font-style:italic;margin-bottom:20px;
 }
 .team-card--lead .team-card__social{justify-content:flex-start;}
-.team-card--lead .team-card__social a{width:34px;height:34px;}
 
 @media (max-width:980px){
   .team__grid{grid-template-columns:repeat(2,1fr);}
@@ -1166,8 +1124,8 @@ section[id]{scroll-margin-top:96px;}
 .partner-banks__logo{
   display:inline-flex;align-items:center;justify-content:center;
   height:56px;padding:10px 22px;border-radius:var(--bento-radius-md);border:1px solid var(--bento-border);background:var(--bento-bg-light);
+  font-weight:800;font-size:.95rem;letter-spacing:-.01em;color:var(--navy-700);white-space:nowrap;
 }
-.partner-banks__logo img{height:100%;max-height:26px;width:auto;max-width:110px;object-fit:contain;display:block;}
 
 /* Loan calculator card - reuses the quick-search bar's field recipe
    (padding/border/radius/background) instead of inventing new input
@@ -1208,8 +1166,7 @@ section[id]{scroll-margin-top:96px;}
   .partner-banks__step-num{margin:0;}
   .partner-banks__row{gap:10px;}
   .partner-banks__logo{height:44px;padding:8px 16px;}
-  .partner-banks__logo img{max-height:20px;}
-}
+  }
 
 /* ==========================================================================
    Avatars + Testimonials
@@ -1266,10 +1223,6 @@ section[id]{scroll-margin-top:96px;}
 .testi__author span{font-size:.8rem;color:var(--bento-text-onlight-muted);}
 .testi__meta{display:flex;align-items:center;gap:12px;}
 .testi__date{font-size:.76rem;color:var(--bento-text-onlight-muted);font-weight:500;}
-.testi__verified{
-  display:flex;align-items:center;gap:6px;background:#ecfdf5;color:#047857;
-  border:1px solid #d1fae5;font-size:.72rem;font-weight:600;padding:5px 12px;border-radius:999px;white-space:nowrap;
-}
 
 .testimonials__footer-nav{display:flex;justify-content:center;margin-top:28px;}
 .testimonials__dots{display:flex;align-items:center;gap:8px;}
@@ -1402,11 +1355,11 @@ section[id]{scroll-margin-top:96px;}
 /* Same pill-social-icon pattern as .footer__social, reused here since
    this panel shares the same dark background/text convention. */
 .cta-final__social{display:flex;gap:12px;margin-bottom:28px;}
-.cta-final__social a{
-  width:38px;height:38px;border-radius:50%;border:1px solid var(--bento-border-dark);display:flex;align-items:center;justify-content:center;
+.cta-final__social .social-btn{
+  width:44px;height:44px;border-radius:50%;border:1px solid var(--bento-border-dark);display:flex;align-items:center;justify-content:center;
   color:var(--bento-text-ondark-muted);transition:all .3s ease;
 }
-.cta-final__social a:hover{background:var(--bento-blue);color:var(--white);border-color:var(--bento-blue);transform:translateY(-3px);}
+.cta-final__social .social-btn:hover{background:var(--bento-blue);color:var(--white);border-color:var(--bento-blue);transform:translateY(-3px);}
 /* Quick-action chips instead of plain text links - each contact method
    reads as a tappable pill, address included (now a real Google Maps
    link, not an inert span). */
@@ -1472,11 +1425,11 @@ section[id]{scroll-margin-top:96px;}
 .footer__grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:60px;border-bottom:1px solid var(--bento-border-dark);}
 .footer__brand p{margin:18px 0 22px;color:var(--bento-text-ondark-muted);font-size:.9rem;line-height:1.7;max-width:300px;}
 .footer__social{display:flex;gap:12px;}
-.footer__social a{
-  width:38px;height:38px;border-radius:50%;border:1px solid var(--bento-border-dark);display:flex;align-items:center;justify-content:center;
+.footer__social .social-btn{
+  width:44px;height:44px;border-radius:50%;border:1px solid var(--bento-border-dark);display:flex;align-items:center;justify-content:center;
   transition:all .3s ease;
 }
-.footer__social a:hover{background:var(--bento-blue);color:var(--white);border-color:var(--bento-blue);transform:translateY(-3px);}
+.footer__social .social-btn:hover{background:var(--bento-blue);color:var(--white);border-color:var(--bento-blue);transform:translateY(-3px);}
 
 .footer__col h4{color:var(--bento-text-ondark);font-size:.94rem;margin-bottom:20px;font-weight:700;font-family:var(--font-body);}
 .footer__col{display:flex;flex-direction:column;gap:12px;}
@@ -1498,9 +1451,6 @@ section[id]{scroll-margin-top:96px;}
 
 .footer__bottom{display:flex;justify-content:space-between;align-items:center;padding:26px 0;flex-wrap:wrap;gap:12px;}
 .footer__bottom p{font-size:.82rem;color:var(--bento-text-ondark-muted);}
-.footer__legal{display:flex;gap:22px;}
-.footer__legal a{font-size:.82rem;color:var(--bento-text-ondark-muted);}
-.footer__legal a:hover{color:var(--bento-blue);}
 
 @media (max-width:900px){.footer__grid{grid-template-columns:1fr 1fr;}}
 @media (max-width:560px){.footer__grid{grid-template-columns:1fr;}.footer__bottom{flex-direction:column;text-align:center;}}
@@ -1556,4 +1506,100 @@ section[id]{scroll-margin-top:96px;}
   .services{padding:40px 0 76px;}
   .lifestyle{padding-top:76px;}
   .cta-final{padding:80px 0;}
+}
+
+/* ==========================================================================
+   Demo forms, search results, social buttons, footer notice
+   ========================================================================== */
+.form-status{font-size:.9rem;font-weight:600;line-height:1.5;text-align:center;color:#047857;}
+.form-status:empty{position:absolute;}
+.footer__col--newsletter .form-status{color:var(--bento-mint);margin-top:4px;text-align:left;}
+
+.listings__status{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:12px;font-weight:700;color:var(--bento-text-onlight);}
+.listings__status:has(.listings__reset[hidden]){margin:0;}
+.listings__reset{min-height:44px;padding:0 18px;border:1px solid var(--bento-border);border-radius:999px;font-weight:600;font-size:.86rem;}
+.listings__reset[hidden]{display:none;}
+.listings.is-filtered{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;grid-template-areas:none;height:auto;align-items:start;}
+#ingatlanok .listings.is-filtered .card:nth-child(n){grid-area:auto;height:auto;flex-direction:column;}
+#ingatlanok .listings.is-filtered .card.is-hidden:nth-child(n){display:none;}
+#ingatlanok .listings.is-filtered .card:nth-child(n) .card__media{width:auto;height:210px;flex:none;}
+#ingatlanok .listings.is-filtered .card:nth-child(n) .card__body{padding:18px 20px 20px;flex:none;}
+#ingatlanok .listings.is-filtered .card:nth-child(n) .card__specs{display:flex;}
+@media (max-width:980px){.listings.is-filtered{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:640px){.listings.is-filtered{grid-template-columns:1fr;}}
+
+.hero-float-card__like.is-liked{color:#e0455f;background:rgba(255,255,255,.92);}
+.hero-float-card__like.is-liked svg path{fill:#e0455f;}
+
+.social-btn{cursor:pointer;}
+.icon--brand{fill:currentColor;stroke:none;}
+.social-btn.is-popping{animation:socialPop .35s var(--ease);}
+@keyframes socialPop{0%{transform:scale(1);}45%{transform:scale(1.25);}100%{transform:scale(1);}}
+
+.footer__bottom{flex-direction:column;justify-content:center;text-align:center;}
+.footer__concept{max-width:640px;line-height:1.6;}
+.made-by{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border:1px solid var(--bento-border-dark);border-radius:999px;background:rgba(255,255,255,.06);color:var(--bento-text-ondark);font-weight:700;font-size:.86rem;}
+.made-by:hover{background:var(--bento-blue);border-color:var(--bento-blue);color:var(--white);}
+
+.cta-final__action{width:fit-content;max-width:100%;min-width:min(100%,280px);}
+.cta-final__action--static:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:var(--bento-text-ondark-muted);}
+.cta-final__action--static:hover svg{color:var(--bento-blue);}
+
+/* ==========================================================================
+   Drawer menu
+   ========================================================================== */
+.nav__close,.nav-backdrop{display:none;}
+.brand__name{white-space:nowrap;}
+@media (max-width:1180px){
+  .header__inner{grid-template-columns:1fr auto;padding-inline:24px;}
+  .header__inner .header__actions{grid-column:2;grid-row:1;}
+  body.menu-open .header{z-index:1000;}
+  .nav-backdrop{display:block;position:fixed;inset:0;background:rgba(6,10,20,.55);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s ease;}
+  body.menu-open .nav-backdrop{opacity:1;visibility:visible;}
+  .header__inner .nav{height:100dvh;overflow-y:auto;gap:12px;visibility:hidden;box-shadow:none;transition:transform .45s var(--ease),visibility 0s linear .45s;}
+  .header__inner .nav.is-open{visibility:visible;box-shadow:-20px 0 60px rgba(0,0,0,.4);transition:transform .45s var(--ease);}
+  .header__inner .nav a{display:flex;align-items:center;min-height:44px;}
+  .nav__close{display:flex;align-items:center;justify-content:center;position:absolute;top:20px;right:20px;width:44px;height:44px;border-radius:50%;border:1px solid var(--bento-border-dark);color:var(--white);}
+}
+
+/* ==========================================================================
+   Tablet and phone layout
+   ========================================================================== */
+@media (max-width:980px){
+  .partner-banks__intro{flex-direction:column;align-items:center;gap:24px;}
+  .partner-banks__avatar{width:100%;max-width:420px;height:auto;aspect-ratio:1;}
+  .partner-banks__intro-text{width:100%;}
+  .team-card__photo--lead img{object-position:center 20%;}
+}
+@media (max-width:940px){
+  /* TOP listing sits under the photo instead of covering the stat tiles. */
+  .hero-float-stack{position:static;grid-column:1 / -1;width:100%;max-width:480px;justify-self:center;margin-top:8px;}
+  .hero-float-card{background:var(--bento-bg-dark);animation:none;}
+  .hero-float-card img{height:200px;}
+  .hero-search-section__fields{display:grid;grid-template-columns:1fr 1fr;}
+  .hero-search-section__fields .btn--bento{grid-column:1 / -1;}
+  .contact-card{min-height:0;}
+}
+@media (max-width:900px){
+  .testimonials__nav{position:static;transform:none;margin-top:20px;justify-content:center;gap:16px;}
+}
+@media (max-width:640px){
+  .header__inner{padding-inline:20px;}
+  .header .brand{color:var(--white);}
+  .brand__name{font-size:1.15rem;}
+  .hero-tile__copy{padding:84px 12px 16px;}
+  .hero-tile__copy h1,.hero-tile__copy > p{padding-inline:12px;}
+  .hero-stat-row{gap:6px;}
+  .hero-stat-card{flex:1 1 auto;padding:12px 6px;}
+  .hero-stat-card__label{font-size:.75rem;line-height:1.35;}
+  .hero-search-section__fields{grid-template-columns:1fr;}
+  .partner-banks__calc-fields{flex:none;}
+  .cta-final__text{padding:32px 20px;}
+  .contact-card{padding:32px 20px;}
+  .cta-final__action{width:100%;}
+  .contact-card__chip{flex-basis:100%;}
+}
+@media (min-width:641px) and (max-width:980px){
+  .team-card--lead{flex-direction:row;text-align:left;min-height:380px;}
+  .team-card__photo--lead{width:42%;height:auto;}
 }

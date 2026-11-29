@@ -34,27 +34,41 @@
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   /* -------------------------------------------------
-     Header: mobile nav
-     (No more scroll-linked "is-scrolled" toggle - the header is a
-     normal in-flow element now, not position:fixed, so it scrolls
-     away with the hero instead of staying pinned across the page.)
+     Header: mobile nav (drawer up to 1180px, plain bar above)
+     Closed drawer is inert; while open, the rest of the page is inert.
   ------------------------------------------------- */
   var hamburger = document.getElementById("hamburger");
   var mainNav = document.getElementById("mainNav");
+  var navClose = document.getElementById("navClose");
+  var navBackdrop = document.getElementById("navBackdrop");
 
-  if (hamburger && mainNav) {
-    hamburger.addEventListener("click", function () {
-      var open = mainNav.classList.toggle("is-open");
-      hamburger.setAttribute("aria-expanded", open ? "true" : "false");
+  if (hamburger && mainNav && navClose && navBackdrop) {
+    var drawerQuery = window.matchMedia("(max-width: 1180px)");
+    var behindDrawer = document.querySelectorAll("main, .footer, .header .brand, .header__actions, .to-top");
+
+    var setMenu = function (open, returnFocus) {
+      mainNav.classList.toggle("is-open", open);
+      document.body.classList.toggle("menu-open", open);
       document.body.style.overflow = open ? "hidden" : "";
+      hamburger.setAttribute("aria-expanded", open ? "true" : "false");
+      behindDrawer.forEach(function (el) { el.inert = open; });
+      mainNav.inert = drawerQuery.matches && !open;
+      if (open) navClose.focus({ preventScroll: true });
+      else if (returnFocus) hamburger.focus({ preventScroll: true });
+    };
+    var isOpen = function () { return mainNav.classList.contains("is-open"); };
+
+    hamburger.addEventListener("click", function () { setMenu(!isOpen(), true); });
+    navClose.addEventListener("click", function () { setMenu(false, true); });
+    navBackdrop.addEventListener("click", function () { setMenu(false, true); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isOpen()) setMenu(false, true);
     });
     mainNav.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        mainNav.classList.remove("is-open");
-        hamburger.setAttribute("aria-expanded", "false");
-        document.body.style.overflow = "";
-      });
+      link.addEventListener("click", function () { if (isOpen()) setMenu(false, false); });
     });
+    drawerQuery.addEventListener("change", function () { setMenu(false, false); });
+    setMenu(false, false);
   }
 
   /* -------------------------------------------------
@@ -269,67 +283,102 @@
   initCustomSelects();
 
   /* -------------------------------------------------
-     Property filter pills
+     Quick search: filters the listing cards on this page
   ------------------------------------------------- */
-  var filterPills = document.querySelectorAll(".filters__pill");
-  var cards = document.querySelectorAll("#listingsGrid .card");
-  var emptyMsg = document.getElementById("listingsEmpty");
+  var searchForm = document.getElementById("searchForm");
+  var listings = document.getElementById("listingsGrid");
+  if (searchForm && listings) {
+    var cards = listings.querySelectorAll(".card");
+    var emptyMsg = document.getElementById("listingsEmpty");
+    var countEl = document.getElementById("listingsCount");
+    var resetBtn = document.getElementById("listingsReset");
 
-  filterPills.forEach(function (pill) {
-    pill.addEventListener("click", function () {
-      filterPills.forEach(function (p) { p.classList.remove("is-active"); });
-      pill.classList.add("is-active");
-      var filter = pill.getAttribute("data-filter");
-      var visibleCount = 0;
+    var fold = function (text) {
+      return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+    };
+
+    var applySearch = function () {
+      var deal = document.getElementById("heroDeal").value;
+      var type = document.getElementById("heroType").value;
+      var place = fold(document.getElementById("heroLoc").value);
+      var max = parseFloat(document.getElementById("heroPrice").value.replace(",", ".").replace(/[^0-9.]/g, ""));
+      var filtered = Boolean(deal || type || place || !isNaN(max));
+      var found = 0;
 
       cards.forEach(function (card) {
-        var tags = (card.getAttribute("data-tags") || "").split(" ");
-        var match = filter === "all" || tags.indexOf(filter) !== -1;
-        if (match) {
-          card.classList.remove("is-hidden");
-          visibleCount++;
-        } else {
-          card.classList.add("is-hidden");
-        }
+        var tags = card.getAttribute("data-tags").split(" ");
+        var text = fold(card.querySelector("h3").textContent + " " + card.querySelector(".card__loc").textContent);
+        var match =
+          (!deal || tags.indexOf(deal) !== -1) &&
+          (!type || tags.indexOf(type) !== -1) &&
+          (!place || text.indexOf(place) !== -1) &&
+          (isNaN(max) || parseFloat(card.getAttribute("data-price")) <= max);
+        card.classList.toggle("is-hidden", !match);
+        if (match) found++;
       });
 
-      if (emptyMsg) emptyMsg.hidden = visibleCount !== 0;
-      if (listings) listings.scrollTo({ left: 0, behavior: "auto" });
+      // The mosaic layout assumes all six cards, so filtering switches to a plain grid.
+      listings.classList.toggle("is-filtered", filtered);
+      emptyMsg.hidden = found !== 0;
+      countEl.textContent = filtered ? found + " találat" : "";
+      resetBtn.hidden = !filtered;
+    };
+
+    searchForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      applySearch();
+      document.getElementById("ingatlanok").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
     });
+    resetBtn.addEventListener("click", function () {
+      searchForm.reset();
+      applySearch();
+    });
+  }
+
+  /* -------------------------------------------------
+     Demo forms: nothing is sent, show a message instead
+  ------------------------------------------------- */
+  var bookingDate = document.getElementById("bookingDate");
+  if (bookingDate) {
+    var now = new Date();
+    bookingDate.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    var checkDate = function () {
+      var past = bookingDate.value !== "" && bookingDate.value < bookingDate.min;
+      bookingDate.setCustomValidity(past ? "Kérjük, mai vagy későbbi napot válasszon." : "");
+    };
+    bookingDate.addEventListener("input", checkDate);
+    bookingDate.addEventListener("change", checkDate);
+  }
+
+  document.querySelectorAll("form[data-demo]").forEach(function (form) {
+    var status = form.querySelector(".form-status") || form.parentElement.querySelector(".form-status");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      form.reset();
+      status.textContent = form.getAttribute("data-demo");
+    });
+    form.addEventListener("input", function () { status.textContent = ""; });
   });
 
   /* -------------------------------------------------
-     Listings carousel
+     Demo social buttons: a small pop, nothing opens
   ------------------------------------------------- */
-  var listings = document.getElementById("listingsGrid");
-  var previousListings = document.querySelector("[data-listings-prev]");
-  var nextListings = document.querySelector("[data-listings-next]");
-  if (listings && previousListings && nextListings) {
-    function moveListings(direction) {
-      var firstVisibleCard = listings.querySelector(".card:not(.is-hidden)");
-      var maxScroll = listings.scrollWidth - listings.clientWidth;
-      var step = firstVisibleCard ? firstVisibleCard.getBoundingClientRect().width + 28 : listings.clientWidth;
-      if (direction > 0 && listings.scrollLeft >= maxScroll - 2) {
-        listings.scrollTo({ left: 0, behavior: reduceMotion ? "auto" : "smooth" });
-        return;
-      }
-      if (direction < 0 && listings.scrollLeft <= 2) {
-        listings.scrollTo({ left: maxScroll, behavior: reduceMotion ? "auto" : "smooth" });
-        return;
-      }
-      listings.scrollBy({ left: direction * step, behavior: reduceMotion ? "auto" : "smooth" });
-    }
-    previousListings.addEventListener("click", function () { moveListings(-1); });
-    nextListings.addEventListener("click", function () { moveListings(1); });
-  }
+  document.querySelectorAll(".social-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      btn.classList.remove("is-popping");
+      void btn.offsetWidth; // restart the animation on repeated clicks
+      btn.classList.add("is-popping");
+    });
+    btn.addEventListener("animationend", function () { btn.classList.remove("is-popping"); });
+  });
 
   /* -------------------------------------------------
      Favourite heart toggle
   ------------------------------------------------- */
-  document.querySelectorAll(".card__like, .hero__float-card-like").forEach(function (btn) {
+  document.querySelectorAll(".card__like, .hero-float-card__like").forEach(function (btn) {
     btn.addEventListener("click", function (e) {
       e.preventDefault();
-      btn.classList.toggle("is-liked");
+      btn.setAttribute("aria-pressed", btn.classList.toggle("is-liked") ? "true" : "false");
     });
   });
 
