@@ -115,6 +115,8 @@ section[id]{scroll-margin-top:8px;}
 .street__home--lake{height:80%;}
 .street__photo{position:absolute;inset:0;overflow:hidden;border-radius:4px 4px 0 0;background:var(--stone);}
 .street__photo img{width:100%;height:100%;object-fit:cover;}
+.street__home--flat img{object-position:40% 50%;}
+.street__home--lake img{object-position:72% 50%;}
 .street__label{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:#fff;font-weight:700;}
 .street__home:hover .street__label,.street__home:focus-visible .street__label{background:var(--green);color:#fff;}
 .figures{display:flex;flex-wrap:wrap;gap:4px 28px;color:var(--ink-soft);}

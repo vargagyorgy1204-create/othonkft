@@ -5,3 +5,7 @@ Thumbs.db
 
 # local audit screenshots and reports
 audit/
+
+# heavy photo originals (converted copies live in images/web/)
+images/*.jpg
+images/*.png
