@@ -148,7 +148,7 @@
   all(".person").forEach(function (person) {
     scene(person, function (tl) {
       var at = column(person) * 0.1;
-      tl.fromTo(person.querySelector(".person__initials, .person__photo"),
+      tl.fromTo(person.querySelector(".person__photo"),
         { clipPath: "circle(0% at 50% 50%)" },
         { clipPath: "circle(75% at 50% 50%)", duration: 0.9, clearProps: "clipPath" }, at);
       tl.fromTo(all("h3, .person__role, blockquote, .socials", person),
