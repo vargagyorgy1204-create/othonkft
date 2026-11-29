@@ -161,7 +161,7 @@ section[id]{scroll-margin-top:8px;}
 .featured h2{margin-bottom:24px;}
 .featured__price{font-family:var(--display);font-weight:750;font-size:2rem;margin:12px 0 24px;}
 
-.strip{padding:24px 0;border-block:1px solid var(--line);}
+.strip{overflow:hidden;padding:24px 0;border-block:1px solid var(--line);}
 .strip__list{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;color:var(--ink-soft);font-family:var(--display);font-weight:600;font-size:1.05rem;}
 
 .services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:start;}
@@ -173,6 +173,9 @@ section[id]{scroll-margin-top:8px;}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;}
 .about h2{margin-bottom:16px;}
 .about p{color:var(--ink-soft);font-size:1.1rem;max-width:34em;}
+.about__key{display:block;width:72px;height:72px;margin-bottom:16px;color:var(--green);}
+.mask{display:inline-block;clip-path:inset(-.12em -.08em);}
+.mask > span{display:inline-block;}
 /* Four figures as four homes of different heights on one ground line */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:end;border-bottom:4px solid var(--ink);}
 .stat{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:16px 12px;border-radius:4px 4px 0 0;background:#fff;font-size:.875rem;line-height:1.35;}
@@ -235,7 +238,9 @@ section[id]{scroll-margin-top:8px;}
 .calc{padding:28px;border:1px solid var(--line);border-radius:18px;background:#fff;}
 .calc h3{display:flex;align-items:center;gap:10px;margin-bottom:20px;}
 .calc__body{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.3fr);gap:16px;align-items:end;}
-.calc__result{display:flex;flex-direction:column;justify-content:center;min-height:48px;padding:8px 16px;border-radius:10px;background:var(--green);color:#fff;font-size:.875rem;}
+.calc__result{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:center;min-height:48px;padding:8px 16px;border-radius:10px;background:var(--green-deep);color:#fff;font-size:.875rem;}
+/* The bar behind the sum; both of its greens keep white text readable */
+.calc__fill{position:absolute;inset:0;z-index:-1;background:var(--green);transform-origin:left;}
 .calc__result output{font-family:var(--display);font-weight:750;font-size:1.6rem;white-space:nowrap;}
 .calc__note{margin-top:12px;font-size:.875rem;color:var(--ink-soft);}
 
@@ -247,6 +252,7 @@ section[id]{scroll-margin-top:8px;}
 .faq summary::-webkit-details-marker{display:none;}
 .faq summary svg{color:var(--green);transition:transform .25s ease;}
 .faq details[open] summary svg{transform:rotate(45deg);}
+.faq details.is-closing summary svg{transform:none;}
 .faq details p{padding:0 0 20px;color:var(--ink-soft);max-width:44em;}
 
 .contact{background:var(--green-deep);color:#fff;}
@@ -263,7 +269,10 @@ section[id]{scroll-margin-top:8px;}
 .footer{background:var(--ink);color:#c9d0cb;padding:64px 0 32px;}
 .footer :focus-visible{outline-color:#fff;}
 .footer__grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:32px;}
-.footer .brand{color:#fff;margin-bottom:12px;}
+.footer .brand{color:#fff;}
+.footer__ground{margin-bottom:32px;}
+.footer__ground .brand{margin-bottom:10px;}
+.footer__line{display:block;height:4px;background:var(--plaster);transform-origin:left;}
 .footer h2{color:#fff;font-size:1.1rem;margin-bottom:8px;}
 .footer nav a{display:flex;align-items:center;min-height:44px;}
 .footer a:hover{color:#fff;text-decoration:underline;}

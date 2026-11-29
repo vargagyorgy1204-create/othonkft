@@ -165,11 +165,42 @@
       payment = rate === 0 ? principal / months
         : principal * rate * Math.pow(1 + rate, months) / (Math.pow(1 + rate, months) - 1);
     }
+    $("calcResult").dataset.value = Math.round(payment); // the motion layer counts up to this
     $("calcResult").textContent = Math.round(payment).toLocaleString("hu-HU") + " Ft";
   };
   inputs.forEach(function (el) { el.addEventListener("input", updateCalc); });
   // The browser may restore earlier values on reload.
   if (inputs.some(function (el) { return el.value !== el.defaultValue; })) updateCalc();
+
+  /* FAQ: answers open and close with a smooth height change */
+  if (!reduceMotion && Element.prototype.animate) {
+    document.querySelectorAll(".faq details").forEach(function (item) {
+      var summary = item.querySelector("summary");
+      var running = null;
+      var closing = false;
+      summary.addEventListener("click", function (e) {
+        e.preventDefault();
+        var from = item.offsetHeight;
+        if (running) running.cancel();
+        var open = !item.open || closing;
+        closing = !open;
+        item.open = true;
+        item.classList.toggle("is-closing", closing);
+        var border = item.offsetHeight - item.clientHeight;
+        var to = open ? item.offsetHeight : summary.offsetHeight + border;
+        item.style.overflow = "hidden";
+        running = item.animate({ height: [from + "px", to + "px"] }, { duration: 600, easing: "cubic-bezier(.215,.61,.355,1)" });
+        running.onfinish = function () {
+          if (closing) item.open = false;
+          closing = false;
+          running = null;
+          item.classList.remove("is-closing");
+          item.style.overflow = "";
+          document.dispatchEvent(new CustomEvent("layout-changed"));
+        };
+      });
+    });
+  }
 
   /* Scroll motion is fetched on the first sign of a visitor, so it never delays the first view.
      The hero's own entrance is plain CSS. */
@@ -179,7 +210,7 @@
       signs.forEach(function (name) { window.removeEventListener(name, loadMotion); });
       var files = ["vendor/gsap.min.js", "vendor/ScrollTrigger.min.js"];
       if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) files.push("vendor/lenis.min.js");
-      files.push("js/motion.js?v=3");
+      files.push("js/motion.js?v=4");
       files.forEach(function (src) {
         var s = document.createElement("script");
         s.src = src;
