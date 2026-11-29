@@ -125,6 +125,8 @@ section[id]{scroll-margin-top:8px;}
 
 /* ---------------------------------------------------------------- sections */
 .section{padding:72px 0;}
+/* Things waiting off to the side for their entrance must not widen the page on phones */
+.section,.footer{overflow:clip;}
 .section--white{background:#fff;}
 .section--stone{background:var(--stone);}
 .head{margin-bottom:32px;}
