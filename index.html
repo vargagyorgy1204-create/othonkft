@@ -10,7 +10,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/lenis.css">
+<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="stylesheet" href="css/home.css?v=1">
 </head>
 <body>
 
@@ -21,130 +24,84 @@
   <symbol id="brand-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
 </svg>
 
-<!-- ============ LOADER ============ -->
-<div class="loader" id="loader" aria-hidden="true">
-  <div class="loader__mark">
-    <svg width="44" height="44" viewBox="0 0 24 24" fill="none"><path d="M3 10.5 12 3l9 7.5" stroke="#CDA45E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5" stroke="#CDA45E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </div>
-</div>
-
 <!-- ============ HEADER ============ -->
 <header class="header" id="header">
   <div class="container header__inner">
     <a href="#fooldal" class="brand" aria-label="Othon Kft. – főoldal">
-      <span class="brand__mark"><img src="images/leonlogo.png" alt="" class="brand__mark-img">
-      </span>
+      <span class="brand__mark"><i data-lucide="door-open" class="icon"></i></span>
       <span class="brand__name">Othon Kft.</span>
     </a>
 
     <div class="nav-backdrop" id="navBackdrop"></div>
     <nav class="nav" id="mainNav" aria-label="Fő navigáció">
       <button class="nav__close" id="navClose" type="button" aria-label="Menü bezárása"><i data-lucide="x" class="icon"></i></button>
-      <a href="#fooldal" class="is-active">Főoldal</a>
+      <a href="#fooldal">Főoldal</a>
       <a href="#ingatlanok">Ingatlanok</a>
-      <a href="#ingatlanok">Exkluzív</a>
+      <a href="#exkluziv">Exkluzív</a>
       <a href="#szolgaltatasok">Szolgáltatások</a>
       <a href="#rolunk">Rólunk</a>
     </nav>
 
     <div class="header__actions">
+      <a href="#kapcsolat" class="hdr-cta">Kapcsolat</a>
       <button class="hamburger" id="hamburger" type="button" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="mainNav">
         <i data-lucide="menu" class="icon"></i>
       </button>
-      <a href="#kapcsolat" class="btn btn--dark header__cta">
-        <span>Kapcsolat</span>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 43">
-          <polygon points="39.58,4.46 44.11,0 66,21.5 44.11,43 39.58,38.54 56.94,21.5"></polygon>
-          <polygon points="19.79,4.46 24.32,0 46.21,21.5 24.32,43 19.79,38.54 37.15,21.5"></polygon>
-          <polygon points="0,4.46 4.53,0 26.42,21.5 4.53,43 0,38.54 17.36,21.5"></polygon>
-        </svg>
-      </a>
     </div>
-
   </div>
 </header>
 
 <main>
 
-<!-- ============ HERO (bento) ============ -->
-<section class="hero hero--bento" id="fooldal">
-  <div class="container">
-    <div class="hero-grid">
-      <article class="hero-tile hero-tile--photo" data-reveal="fade" data-delay="0" style="background-image:url('images/leonhero.png')">
-        <div class="hero-tile__scrim"></div>
-        <div class="hero-tile__copy">
-          <h1>Ahol az álmok <br>otthonná válnak</h1>
-          <p>Fedezze fel Magyarország legkiválóbb ingatlanjait egy szakértő csapattal.</p>
-          <!-- Concept figures (fictitious); keep in sync with .stats in #szolgaltatasok. -->
-          <div class="hero-stat-row">
-            <div class="hero-stat-card" data-reveal="pop" data-delay="200">
-              <span class="hero-stat-card__icon"><i data-lucide="clock" class="icon icon--sm"></i></span>
-              <p class="hero-stat-card__num">10+</p>
-              <p class="hero-stat-card__label">Év tapasztalat</p>
-            </div>
-            <div class="hero-stat-card" data-reveal="pop" data-delay="260">
-              <span class="hero-stat-card__icon"><i data-lucide="house" class="icon icon--sm"></i></span>
-              <p class="hero-stat-card__num">300+</p>
-              <p class="hero-stat-card__label">Eladott ingatlan</p>
-            </div>
-            <div class="hero-stat-card" data-reveal="pop" data-delay="320">
-              <span class="hero-stat-card__icon"><i data-lucide="star" class="icon icon--sm icon--fill"></i></span>
-              <p class="hero-stat-card__num">4.9★</p>
-              <p class="hero-stat-card__label">Vásárlói értékelés</p>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Floating card, upper-right: TOP Ingatlan (same listing already
-           featured in the Property of the Month section below). -->
-      <div class="hero-float-stack" data-reveal="left" data-delay="300">
-        <article class="hero-float-card hero-float-card--front">
-          <img src="https://images.unsplash.com/photo-1613977257592-4871e5fcd7c4?auto=format&fit=crop&w=500&q=80" alt="Modern építészetű luxusvilla medencével naplementében">
-          <button type="button" class="hero-float-card__like" aria-pressed="false" aria-label="Kedvencekhez adás"><i data-lucide="heart" class="icon icon--sm"></i></button>
-          <div class="hero-float-card__body">
-            <p class="hero-float-card__tag">Kiemelt ingatlan</p>
-            <h3>Modern építészetű luxusvilla</h3>
-            <div class="hero-float-card__foot">
-              <p class="hero-float-card__price">248 M Ft <span>· Budapest, II. kerület</span></p>
-              <a href="#ingatlanok" class="hero-float-card__arrow" aria-label="Ingatlanok megtekintése"><i data-lucide="arrow-right" class="icon icon--sm"></i></a>
-            </div>
-          </div>
-        </article>
-      </div>
+<!-- ============ HERO B: say it in one sentence ============ -->
+<section class="home-b" id="fooldal">
+  <div class="container home-b__inner">
+    <div class="home-b__head">
+      <h1>Ahol az álmok otthonná válnak</h1>
+      <p class="hero__lead">Fedezze fel Magyarország legkiválóbb ingatlanjait egy szakértő csapattal.</p>
     </div>
-  </div>
-</section>
 
-<!-- ============ QUICK SEARCH ============ -->
-<section class="hero-search-section" id="gyorskereses">
-  <div class="container">
-    <form class="hero-search-section__bar" id="searchForm" novalidate>
-      <div class="hero-search-section__head">
-        <p class="eyebrow">Gyors keresés</p>
-        <h2>Találja meg álmai otthonát még ma</h2>
-      </div>
-      <div class="hero-search-section__fields">
-        <label class="sr-only" for="heroDeal">Eladó vagy kiadó</label>
-        <select id="heroDeal" aria-label="Eladó vagy kiadó">
-          <option value="">Eladó és kiadó</option>
-          <option value="elado">Eladó</option>
-          <option value="kiado">Kiadó</option>
+    <form class="home-b__find" id="searchForm" novalidate aria-labelledby="findTitle">
+      <h2 class="sr-only" id="findTitle">Találja meg álmai otthonát még ma</h2>
+      <p class="sentence">
+        <span>Szeretnék</span>
+        <select name="deal" id="heroDeal" aria-label="Vásárlás vagy bérlés">
+          <option value="">venni vagy bérelni</option>
+          <option value="elado">venni</option>
+          <option value="kiado">bérelni</option>
         </select>
-        <label class="sr-only" for="heroType">Ingatlantípus</label>
-        <select id="heroType" aria-label="Ingatlantípus">
-          <option value="">Minden típus</option>
-          <option value="lakas">Lakás</option>
-          <option value="haz">Családi ház</option>
-          <option value="villa">Villa</option>
+        <select name="type" id="heroType" aria-label="Ingatlantípus">
+          <option value="">egy otthont</option>
+          <option value="lakas">egy lakást</option>
+          <option value="haz">egy családi házat</option>
+          <option value="villa">egy villát</option>
         </select>
-        <label class="sr-only" for="heroLoc">Város, kerület, városrész</label>
-        <input id="heroLoc" type="text" placeholder="Város, kerület, városrész" aria-label="Város, kerület, városrész">
-        <label class="sr-only" for="heroPrice">Legmagasabb ár, millió forint</label>
-        <input id="heroPrice" type="text" inputmode="decimal" placeholder="Max. ár (M Ft)" aria-label="Legmagasabb ár, millió forint">
-        <button class="btn btn--bento" type="submit">Keresés</button>
-      </div>
+        <span>itt:</span>
+        <input name="loc" id="heroLoc" type="text" placeholder="bárhol" aria-label="Város, kerület, városrész" size="11">
+        <span class="sentence__price">legfeljebb
+          <input name="price" id="heroPrice" type="text" inputmode="decimal" size="5" data-sale="összeg" data-rent="összeg">
+          <span class="unit-sale">millió forintért.</span><span class="unit-rent">ezer forintért havonta.</span></span>
+        <button class="find__button" type="submit"><i data-lucide="search" class="icon icon--sm"></i>Keresés</button>
+      </p>
     </form>
+
+    <div class="street">
+      <button type="button" class="street__home street__home--flat" data-search-type="lakas" data-search-loc="">
+        <img src="images/home/otthon-lakas.webp" alt="" fetchpriority="high"><span>Lakás a városban</span>
+      </button>
+      <button type="button" class="street__home street__home--house" data-search-type="haz" data-search-loc="">
+        <img src="images/home/otthon-haz.webp" alt=""><span>Családi ház</span>
+      </button>
+      <button type="button" class="street__home street__home--lake" data-search-type="" data-search-loc="Balaton">
+        <img src="images/home/otthon-nyaralo.webp" alt=""><span>Otthon a Balatonnál</span>
+      </button>
+    </div>
+
+    <dl class="figures">
+      <div><dt>év tapasztalat</dt><dd>10+</dd></div>
+      <div><dt>eladott ingatlan</dt><dd>300+</dd></div>
+      <div><dt>vásárlói értékelés</dt><dd>4,9★</dd></div>
+    </dl>
   </div>
 </section>
 
@@ -295,6 +252,23 @@
 
     <p class="listings__empty" id="listingsEmpty" hidden>Nincs a szűrésnek megfelelő ingatlan — próbáljon más keresési feltételeket.</p>
 
+  </div>
+</section>
+
+<!-- ============ FEATURED (Exkluzív) ============ -->
+<section class="featured" id="exkluziv">
+  <div class="container featured__inner">
+    <div class="featured__photo">
+      <img src="https://images.unsplash.com/photo-1613977257592-4871e5fcd7c4?auto=format&fit=crop&w=1100&q=80" alt="Modern építészetű luxusvilla medencével" loading="lazy">
+      <button type="button" class="card__like" aria-pressed="false" aria-label="Kedvencekhez adás"><i data-lucide="heart" class="icon icon--sm"></i></button>
+    </div>
+    <div class="featured__text">
+      <h2>Exkluzív ajánlatunk</h2>
+      <h3>Modern építészetű luxusvilla</h3>
+      <p class="featured__loc">Budapest, II. kerület</p>
+      <p class="featured__price">248 M Ft</p>
+      <a href="#kapcsolat" class="featured__cta">Megtekintés egyeztetése</a>
+    </div>
   </div>
 </section>
 
@@ -843,6 +817,10 @@
 </button>
 
 <script src="https://unpkg.com/lucide@1.84.0/dist/umd/lucide.js"></script>
-<script src="js/script.js?v=4"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/motion.js?v=1"></script>
+<script src="js/script.js?v=5"></script>
 </body>
 </html>

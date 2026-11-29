@@ -297,11 +297,25 @@
       return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
     };
 
+    var fields = searchForm.elements;
+    // Rent is asked in thousand Ft per month, sale in million Ft.
+    var syncUnit = function () {
+      var rent = fields.deal.value === "kiado";
+      fields.price.placeholder = rent ? fields.price.dataset.rent : fields.price.dataset.sale;
+      fields.price.setAttribute("aria-label", rent ? "Legmagasabb bérleti díj, ezer forint havonta" : "Legmagasabb ár, millió forint");
+      searchForm.classList.toggle("is-rent", rent);
+    };
+    searchForm.addEventListener("change", function (e) {
+      if (e.target.name === "deal") { fields.price.value = ""; syncUnit(); }
+    });
+    syncUnit();
+
     var applySearch = function () {
-      var deal = document.getElementById("heroDeal").value;
-      var type = document.getElementById("heroType").value;
-      var place = fold(document.getElementById("heroLoc").value);
-      var max = parseFloat(document.getElementById("heroPrice").value.replace(",", ".").replace(/[^0-9.]/g, ""));
+      var deal = fields.deal.value;
+      var type = fields.type.value;
+      var place = fold(fields.loc.value);
+      var max = parseFloat(fields.price.value.replace(",", ".").replace(/[^0-9.]/g, ""));
+      if (deal === "kiado") max = max / 1000;
       var filtered = Boolean(deal || type || place || !isNaN(max));
       var found = 0;
 
@@ -327,10 +341,27 @@
     searchForm.addEventListener("submit", function (e) {
       e.preventDefault();
       applySearch();
-      document.getElementById("ingatlanok").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+      showResults();
+    });
+    var showResults = function () {
+      var target = document.getElementById("ingatlanok");
+      if (window.__lenis) window.__lenis.scrollTo(target);
+      else target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    };
+    // Shortcut buttons (a kind of home) fill the form and search.
+    document.querySelectorAll("[data-search-type]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        searchForm.reset();
+        syncUnit();
+        fields.type.value = btn.dataset.searchType;
+        fields.loc.value = btn.dataset.searchLoc;
+        applySearch();
+        showResults();
+      });
     });
     resetBtn.addEventListener("click", function () {
       searchForm.reset();
+      syncUnit();
       applySearch();
     });
   }
