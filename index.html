@@ -2,18 +2,30 @@
 <html lang="hu">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Othon Kft. | Prémium ingatlanközvetítés Magyarországon</title>
-<meta name="description" content="Az Othon Kft. exkluzív ingatlanokat kínál Budapesten és vidéken. Vásárlás, bérlés és befektetés – szakértő csapattal, teljes körű támogatással.">
-<link rel="icon" href="images/leonlogo.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Othon Kft. | Ingatlanközvetítés: lakás, családi ház, balatoni nyaraló</title>
+<meta name="description" content="Az Othon Kft. lakásokat, családi házakat és balatoni nyaralókat közvetít Budapesten és vidéken. Koncepció weboldal.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:site_name" content="Othon Kft.">
+<meta property="og:title" content="Othon Kft. | Ahol az álmok otthonná válnak">
+<meta property="og:description" content="Lakások, családi házak és balatoni nyaralók. Koncepció weboldal.">
+<meta property="og:url" content="https://vargagyorgy1204-create.github.io/othonkft/">
+<meta property="og:image" content="https://vargagyorgy1204-create.github.io/othonkft/images/web/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f7f4">
+<link rel="icon" href="images/web/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="images/web/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="images/web/apple-touch-icon.png">
 <link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vendor/lenis.css">
-<link rel="stylesheet" href="css/style.css?v=5">
-<link rel="stylesheet" href="css/home.css?v=1">
+<link rel="preload" href="fonts/bricolage-grotesque-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" imagesrcset="images/web/otthon-lakas-480.webp 480w, images/web/otthon-lakas-900.webp 900w" imagesizes="(max-width: 940px) 92vw, 520px" fetchpriority="high">
+<link rel="stylesheet" href="css/main.css?v=1">
 </head>
 <body>
 
@@ -24,803 +36,482 @@
   <symbol id="brand-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
 </svg>
 
-<!-- ============ HEADER ============ -->
-<header class="header" id="header">
-  <div class="container header__inner">
-    <a href="#fooldal" class="brand" aria-label="Othon Kft. – főoldal">
-      <span class="brand__mark"><i data-lucide="door-open" class="icon"></i></span>
-      <span class="brand__name">Othon Kft.</span>
-    </a>
+<a class="skip" href="#tartalom">Ugrás a tartalomra</a>
 
+<header class="header">
+  <div class="wrap header__inner">
+    <a href="#fooldal" class="brand"><span class="brand__mark"><i data-lucide="door-open" class="icon" aria-hidden="true"></i></span><span class="brand__name">Othon Kft.</span></a>
     <div class="nav-backdrop" id="navBackdrop"></div>
     <nav class="nav" id="mainNav" aria-label="Fő navigáció">
-      <button class="nav__close" id="navClose" type="button" aria-label="Menü bezárása"><i data-lucide="x" class="icon"></i></button>
+      <button class="nav__close" id="navClose" type="button" aria-label="Menü bezárása"><i data-lucide="x" class="icon" aria-hidden="true"></i></button>
       <a href="#fooldal">Főoldal</a>
       <a href="#ingatlanok">Ingatlanok</a>
       <a href="#exkluziv">Exkluzív</a>
       <a href="#szolgaltatasok">Szolgáltatások</a>
       <a href="#rolunk">Rólunk</a>
     </nav>
-
     <div class="header__actions">
-      <a href="#kapcsolat" class="hdr-cta">Kapcsolat</a>
-      <button class="hamburger" id="hamburger" type="button" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="mainNav">
-        <i data-lucide="menu" class="icon"></i>
-      </button>
+      <a href="#kapcsolat" class="btn btn--line header__cta">Kapcsolat</a>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="mainNav"><i data-lucide="menu" class="icon" aria-hidden="true"></i></button>
     </div>
   </div>
 </header>
 
-<main>
+<main id="tartalom">
 
-<!-- ============ HERO B: say it in one sentence ============ -->
-<section class="home-b" id="fooldal">
-  <div class="container home-b__inner">
-    <div class="home-b__head">
+<section class="hero" id="fooldal">
+  <div class="wrap hero__inner">
+    <div class="hero__head">
       <h1>Ahol az álmok otthonná válnak</h1>
-      <p class="hero__lead">Fedezze fel Magyarország legkiválóbb ingatlanjait egy szakértő csapattal.</p>
+      <p>Fedezze fel Magyarország legkiválóbb ingatlanjait egy szakértő csapattal.</p>
     </div>
 
-    <form class="home-b__find" id="searchForm" novalidate aria-labelledby="findTitle">
+    <form class="finder" id="searchForm" novalidate aria-labelledby="findTitle">
       <h2 class="sr-only" id="findTitle">Találja meg álmai otthonát még ma</h2>
       <p class="sentence">
         <span>Szeretnék</span>
-        <select name="deal" id="heroDeal" aria-label="Vásárlás vagy bérlés">
+        <select name="deal" aria-label="Vásárlás vagy bérlés">
           <option value="">venni vagy bérelni</option>
           <option value="elado">venni</option>
           <option value="kiado">bérelni</option>
         </select>
-        <select name="type" id="heroType" aria-label="Ingatlantípus">
+        <select name="type" aria-label="Ingatlantípus">
           <option value="">egy otthont</option>
           <option value="lakas">egy lakást</option>
           <option value="haz">egy családi házat</option>
           <option value="villa">egy villát</option>
         </select>
         <span>itt:</span>
-        <input name="loc" id="heroLoc" type="text" placeholder="bárhol" aria-label="Város, kerület, városrész" size="11">
+        <input name="loc" type="text" placeholder="bárhol" aria-label="Város, kerület, városrész" size="11" autocomplete="off">
         <span class="sentence__price">legfeljebb
-          <input name="price" id="heroPrice" type="text" inputmode="decimal" size="5" data-sale="összeg" data-rent="összeg">
+          <input name="price" type="text" inputmode="decimal" placeholder="összeg" size="5" autocomplete="off" aria-label="Legmagasabb ár, millió forint">
           <span class="unit-sale">millió forintért.</span><span class="unit-rent">ezer forintért havonta.</span></span>
-        <button class="find__button" type="submit"><i data-lucide="search" class="icon icon--sm"></i>Keresés</button>
+        <button class="btn btn--ink finder__go" type="submit"><i data-lucide="search" class="icon icon--sm" aria-hidden="true"></i>Keresés</button>
       </p>
     </form>
 
     <div class="street">
-      <button type="button" class="street__home street__home--flat" data-search-type="lakas" data-search-loc="">
-        <img src="images/home/otthon-lakas.webp" alt="" fetchpriority="high"><span>Lakás a városban</span>
+      <button type="button" class="street__home street__home--flat" data-search-type="lakas" data-search-loc="" data-rise>
+        <span class="street__photo" data-parallax><img src="images/web/otthon-lakas-480.webp" srcset="images/web/otthon-lakas-480.webp 480w, images/web/otthon-lakas-900.webp 900w" sizes="(max-width: 940px) 92vw, 520px" width="900" height="675" alt="" fetchpriority="high"></span><span class="street__label">Lakás a városban</span>
       </button>
-      <button type="button" class="street__home street__home--house" data-search-type="haz" data-search-loc="">
-        <img src="images/home/otthon-haz.webp" alt=""><span>Családi ház</span>
+      <button type="button" class="street__home street__home--house" data-search-type="haz" data-search-loc="" data-rise>
+        <span class="street__photo" data-parallax><img src="images/web/otthon-haz-480.webp" srcset="images/web/otthon-haz-480.webp 480w, images/web/otthon-haz-900.webp 900w" sizes="(max-width: 940px) 92vw, 520px" width="900" height="675" alt="" decoding="async"></span><span class="street__label">Családi ház</span>
       </button>
-      <button type="button" class="street__home street__home--lake" data-search-type="" data-search-loc="Balaton">
-        <img src="images/home/otthon-nyaralo.webp" alt=""><span>Otthon a Balatonnál</span>
+      <button type="button" class="street__home street__home--lake" data-search-type="" data-search-loc="Balaton" data-rise>
+        <span class="street__photo" data-parallax><img src="images/web/otthon-nyaralo-480.webp" srcset="images/web/otthon-nyaralo-480.webp 480w, images/web/otthon-nyaralo-900.webp 900w" sizes="(max-width: 940px) 92vw, 520px" width="900" height="675" alt="" decoding="async"></span><span class="street__label">Otthon a Balatonnál</span>
       </button>
     </div>
 
-    <dl class="figures">
-      <div><dt>év tapasztalat</dt><dd>10+</dd></div>
-      <div><dt>eladott ingatlan</dt><dd>300+</dd></div>
-      <div><dt>vásárlói értékelés</dt><dd>4,9★</dd></div>
-    </dl>
+    <ul class="figures">
+      <li><strong>10+</strong> év tapasztalat</li>
+      <li><strong>300+</strong> eladott ingatlan</li>
+      <li><strong>4,9★</strong> vásárlói értékelés</li>
+    </ul>
   </div>
 </section>
 
-<!-- ============ FEATURED LISTINGS ============ -->
-<section class="section" id="ingatlanok">
-  <div class="container">
-    <div class="section__head">
-      <p class="eyebrow" data-reveal="eyebrow" data-delay="0">Exkluzív ajánlatok</p>
-      <div class="section__head-row">
-        <h2 data-reveal="curtain" data-delay="150">Önnek válogatva</h2>
-      </div>
-    </div>
-
-    <div class="listings__status" id="listingsStatus">
+<section class="section section--white" id="ingatlanok" aria-labelledby="h-ingatlanok">
+  <div class="wrap">
+    <div class="head" data-rise><h2 id="h-ingatlanok">Önnek válogatva</h2></div>
+    <div class="results">
       <p role="status" id="listingsCount"></p>
-      <button type="button" class="listings__reset" id="listingsReset" hidden>Szűrés törlése</button>
+      <button type="button" class="btn btn--line" id="listingsReset" hidden>Szűrés törlése</button>
     </div>
-
     <div class="listings" id="listingsGrid">
-
-      <article class="card card--compact" data-tags="kiado lakas" data-price="0.48" data-reveal="rise">
-        <div class="card__media">
-          <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=700&q=80" alt="Design belvárosi loft nagy ablakokkal" loading="lazy">
-          <span class="card__badge card__badge--rent" data-reveal="pop">Kiadó</span>
-          <button type="button" class="card__like" aria-pressed="false" aria-label="Kedvencekhez adás"><i data-lucide="heart" class="icon icon--sm"></i></button>
+      <article class="card" data-tags="kiado lakas" data-price="0.48" data-rise>
+        <div class="card__media" data-parallax>
+          <img src="images/web/lakas-loft-440.webp" srcset="images/web/lakas-loft-440.webp 440w, images/web/lakas-loft-800.webp 800w" sizes="(max-width: 640px) 90vw, (max-width: 980px) 45vw, 400px" width="800" height="600" alt="Világos nappali kanapéval, étkezőasztallal és növényekkel" loading="lazy" decoding="async">
+          <span class="badge">Kiadó</span>
+          <button type="button" class="like" aria-pressed="false" aria-label="Kedvencekhez adás: Design loft a belvárosban"><i data-lucide="heart" class="icon icon--sm" aria-hidden="true"></i></button>
         </div>
         <div class="card__body">
           <h3>Design loft a belvárosban</h3>
-          <p class="card__loc"><i data-lucide="map-pin" class="icon icon--sm"></i> Budapest, VI. kerület</p>
-          <div class="card__specs">
-            <span><i data-lucide="bed-double" class="icon icon--sm"></i>2 hálószoba</span>
-            <span><i data-lucide="bath" class="icon icon--sm"></i>1 fürdő</span>
-            <span><i data-lucide="maximize-2" class="icon icon--sm"></i>85 m²</span>
-          </div>
+          <p class="card__loc"><i data-lucide="map-pin" class="icon icon--sm" aria-hidden="true"></i>Budapest, VI. kerület</p>
+          <ul class="card__specs">
+            <li><i data-lucide="bed-double" class="icon icon--sm" aria-hidden="true"></i>2 hálószoba</li>
+            <li><i data-lucide="bath" class="icon icon--sm" aria-hidden="true"></i>1 fürdő</li>
+            <li><i data-lucide="maximize-2" class="icon icon--sm" aria-hidden="true"></i>85 m²</li>
+          </ul>
           <div class="card__foot">
             <p class="card__price">480 E Ft<span>/hó</span></p>
-            <a href="#kapcsolat" class="card__link">Részletek <i data-lucide="arrow-right" class="icon icon--sm"></i></a>
+            <a href="#kapcsolat" class="textlink" aria-label="Részletek: Design loft a belvárosban">Részletek</a>
           </div>
         </div>
       </article>
-
-      <article class="card" data-tags="elado villa" data-price="210" data-reveal="rise">
+      <article class="card" data-tags="elado villa" data-price="210" data-rise>
         <div class="card__media">
-          <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=700&q=80" alt="Balatoni villa medencével és panorámával" loading="lazy">
-          <span class="card__badge card__badge--sale" data-reveal="pop">Eladó</span>
-          <button type="button" class="card__like" aria-pressed="false" aria-label="Kedvencekhez adás"><i data-lucide="heart" class="icon icon--sm"></i></button>
+          <div class="ph" role="img" aria-label="Fotó hamarosan: Balatoni villa panorámával"><i data-lucide="image" class="icon icon--lg" aria-hidden="true"></i><span>Fotó hamarosan</span></div>
+          <span class="badge badge--sale">Eladó</span>
+          <button type="button" class="like" aria-pressed="false" aria-label="Kedvencekhez adás: Balatoni villa panorámával"><i data-lucide="heart" class="icon icon--sm" aria-hidden="true"></i></button>
         </div>
         <div class="card__body">
           <h3>Balatoni villa panorámával</h3>
-          <p class="card__loc"><i data-lucide="map-pin" class="icon icon--sm"></i> Balatonfüred</p>
-          <div class="card__specs">
-            <span><i data-lucide="bed-double" class="icon icon--sm"></i>6 hálószoba</span>
-            <span><i data-lucide="bath" class="icon icon--sm"></i>4 fürdő</span>
-            <span><i data-lucide="maximize-2" class="icon icon--sm"></i>320 m²</span>
-          </div>
+          <p class="card__loc"><i data-lucide="map-pin" class="icon icon--sm" aria-hidden="true"></i>Balatonfüred</p>
+          <ul class="card__specs">
+            <li><i data-lucide="bed-double" class="icon icon--sm" aria-hidden="true"></i>6 hálószoba</li>
+            <li><i data-lucide="bath" class="icon icon--sm" aria-hidden="true"></i>4 fürdő</li>
+            <li><i data-lucide="maximize-2" class="icon icon--sm" aria-hidden="true"></i>320 m²</li>
+          </ul>
           <div class="card__foot">
             <p class="card__price">210 M Ft</p>
-            <a href="#kapcsolat" class="card__link">Részletek <i data-lucide="arrow-right" class="icon icon--sm"></i></a>
+            <a href="#kapcsolat" class="textlink" aria-label="Részletek: Balatoni villa panorámával">Részletek</a>
           </div>
         </div>
       </article>
-
-      <article class="card" data-tags="elado lakas" data-price="62" data-reveal="rise">
-        <div class="card__media">
-          <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=700&q=80" alt="Új építésű lakás debreceni belvárosban" loading="lazy">
-          <span class="card__badge card__badge--sale" data-reveal="pop">Eladó</span>
-          <button type="button" class="card__like" aria-pressed="false" aria-label="Kedvencekhez adás"><i data-lucide="heart" class="icon icon--sm"></i></button>
+      <article class="card" data-tags="elado lakas" data-price="62" data-rise>
+        <div class="card__media" data-parallax>
+          <img src="images/web/lakas-ujepitesu-440.webp" srcset="images/web/lakas-ujepitesu-440.webp 440w, images/web/lakas-ujepitesu-800.webp 800w" sizes="(max-width: 640px) 90vw, (max-width: 980px) 45vw, 400px" width="800" height="600" alt="Modern, többemeletes társasház erkélyekkel" loading="lazy" decoding="async">
+          <span class="badge badge--sale">Eladó</span>
+          <button type="button" class="like" aria-pressed="false" aria-label="Kedvencekhez adás: Új építésű lakás a belvárosban"><i data-lucide="heart" class="icon icon--sm" aria-hidden="true"></i></button>
         </div>
         <div class="card__body">
           <h3>Új építésű lakás a belvárosban</h3>
-          <p class="card__loc"><i data-lucide="map-pin" class="icon icon--sm"></i> Debrecen</p>
-          <div class="card__specs">
-            <span><i data-lucide="bed-double" class="icon icon--sm"></i>3 hálószoba</span>
-            <span><i data-lucide="bath" class="icon icon--sm"></i>2 fürdő</span>
-            <span><i data-lucide="maximize-2" class="icon icon--sm"></i>78 m²</span>
-          </div>
+          <p class="card__loc"><i data-lucide="map-pin" class="icon icon--sm" aria-hidden="true"></i>Debrecen</p>
+          <ul class="card__specs">
+            <li><i data-lucide="bed-double" class="icon icon--sm" aria-hidden="true"></i>3 hálószoba</li>
+            <li><i data-lucide="bath" class="icon icon--sm" aria-hidden="true"></i>2 fürdő</li>
+            <li><i data-lucide="maximize-2" class="icon icon--sm" aria-hidden="true"></i>78 m²</li>
+          </ul>
           <div class="card__foot">
             <p class="card__price">62 M Ft</p>
-            <a href="#kapcsolat" class="card__link">Részletek <i data-lucide="arrow-right" class="icon icon--sm"></i></a>
+            <a href="#kapcsolat" class="textlink" aria-label="Részletek: Új építésű lakás a belvárosban">Részletek</a>
           </div>
         </div>
       </article>
-
-      <article class="card card--compact" data-tags="kiado lakas" data-price="0.35" data-reveal="rise">
-        <div class="card__media">
-          <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=700&q=80" alt="Elegáns társasházi lakás erkéllyel" loading="lazy">
-          <span class="card__badge card__badge--rent" data-reveal="pop">Kiadó</span>
-          <button type="button" class="card__like" aria-pressed="false" aria-label="Kedvencekhez adás"><i data-lucide="heart" class="icon icon--sm"></i></button>
+      <article class="card" data-tags="kiado lakas" data-price="0.35" data-rise>
+        <div class="card__media" data-parallax>
+          <img src="images/web/lakas-tarsashazi-440.webp" srcset="images/web/lakas-tarsashazi-440.webp 440w, images/web/lakas-tarsashazi-800.webp 800w" sizes="(max-width: 640px) 90vw, (max-width: 980px) 45vw, 400px" width="800" height="600" alt="Nappali étkezővel, piros fotellel és nagy ablakkal" loading="lazy" decoding="async">
+          <span class="badge">Kiadó</span>
+          <button type="button" class="like" aria-pressed="false" aria-label="Kedvencekhez adás: Elegáns társasházi lakás"><i data-lucide="heart" class="icon icon--sm" aria-hidden="true"></i></button>
         </div>
         <div class="card__body">
           <h3>Elegáns társasházi lakás</h3>
-          <p class="card__loc"><i data-lucide="map-pin" class="icon icon--sm"></i> Budapest, II. kerület</p>
-          <div class="card__specs">
-            <span><i data-lucide="bed-double" class="icon icon--sm"></i>2 hálószoba</span>
-            <span><i data-lucide="bath" class="icon icon--sm"></i>1 fürdő</span>
-            <span><i data-lucide="maximize-2" class="icon icon--sm"></i>68 m²</span>
-          </div>
+          <p class="card__loc"><i data-lucide="map-pin" class="icon icon--sm" aria-hidden="true"></i>Budapest, II. kerület</p>
+          <ul class="card__specs">
+            <li><i data-lucide="bed-double" class="icon icon--sm" aria-hidden="true"></i>2 hálószoba</li>
+            <li><i data-lucide="bath" class="icon icon--sm" aria-hidden="true"></i>1 fürdő</li>
+            <li><i data-lucide="maximize-2" class="icon icon--sm" aria-hidden="true"></i>68 m²</li>
+          </ul>
           <div class="card__foot">
             <p class="card__price">350 E Ft<span>/hó</span></p>
-            <a href="#kapcsolat" class="card__link">Részletek <i data-lucide="arrow-right" class="icon icon--sm"></i></a>
+            <a href="#kapcsolat" class="textlink" aria-label="Részletek: Elegáns társasházi lakás">Részletek</a>
           </div>
         </div>
       </article>
-
-      <article class="card card--compact" data-tags="elado haz" data-price="98" data-reveal="rise">
+      <article class="card" data-tags="elado haz" data-price="98" data-rise>
         <div class="card__media">
-          <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=700&q=80" alt="Családi ház kertes udvarral Szegeden" loading="lazy">
-          <span class="card__badge card__badge--sale" data-reveal="pop">Eladó</span>
-          <button type="button" class="card__like" aria-pressed="false" aria-label="Kedvencekhez adás"><i data-lucide="heart" class="icon icon--sm"></i></button>
+          <div class="ph" role="img" aria-label="Fotó hamarosan: Családi ház kertes udvarral"><i data-lucide="image" class="icon icon--lg" aria-hidden="true"></i><span>Fotó hamarosan</span></div>
+          <span class="badge badge--sale">Eladó</span>
+          <button type="button" class="like" aria-pressed="false" aria-label="Kedvencekhez adás: Családi ház kertes udvarral"><i data-lucide="heart" class="icon icon--sm" aria-hidden="true"></i></button>
         </div>
         <div class="card__body">
           <h3>Családi ház kertes udvarral</h3>
-          <p class="card__loc"><i data-lucide="map-pin" class="icon icon--sm"></i> Szeged</p>
-          <div class="card__specs">
-            <span><i data-lucide="bed-double" class="icon icon--sm"></i>4 hálószoba</span>
-            <span><i data-lucide="bath" class="icon icon--sm"></i>2 fürdő</span>
-            <span><i data-lucide="maximize-2" class="icon icon--sm"></i>165 m²</span>
-          </div>
+          <p class="card__loc"><i data-lucide="map-pin" class="icon icon--sm" aria-hidden="true"></i>Szeged</p>
+          <ul class="card__specs">
+            <li><i data-lucide="bed-double" class="icon icon--sm" aria-hidden="true"></i>4 hálószoba</li>
+            <li><i data-lucide="bath" class="icon icon--sm" aria-hidden="true"></i>2 fürdő</li>
+            <li><i data-lucide="maximize-2" class="icon icon--sm" aria-hidden="true"></i>165 m²</li>
+          </ul>
           <div class="card__foot">
             <p class="card__price">98 M Ft</p>
-            <a href="#kapcsolat" class="card__link">Részletek <i data-lucide="arrow-right" class="icon icon--sm"></i></a>
+            <a href="#kapcsolat" class="textlink" aria-label="Részletek: Családi ház kertes udvarral">Részletek</a>
           </div>
         </div>
       </article>
-
-      <article class="card" data-tags="kiado haz" data-price="0.62" data-reveal="rise">
-        <div class="card__media">
-          <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=700&q=80" alt="Modern nyaraló a Balaton közelében" loading="lazy">
-          <span class="card__badge card__badge--rent" data-reveal="pop">Kiadó</span>
-          <button type="button" class="card__like" aria-pressed="false" aria-label="Kedvencekhez adás"><i data-lucide="heart" class="icon icon--sm"></i></button>
+      <article class="card" data-tags="kiado haz" data-price="0.62" data-rise>
+        <div class="card__media" data-parallax>
+          <img src="images/web/nyaralo-listing-440.webp" srcset="images/web/nyaralo-listing-440.webp 440w, images/web/nyaralo-listing-800.webp 800w" sizes="(max-width: 640px) 90vw, (max-width: 980px) 45vw, 400px" width="800" height="600" alt="Kivilágított, meredek tetős nyaraló kerttel este" loading="lazy" decoding="async">
+          <span class="badge">Kiadó</span>
+          <button type="button" class="like" aria-pressed="false" aria-label="Kedvencekhez adás: Modern nyaraló a Balatonnál"><i data-lucide="heart" class="icon icon--sm" aria-hidden="true"></i></button>
         </div>
         <div class="card__body">
           <h3>Modern nyaraló a Balatonnál</h3>
-          <p class="card__loc"><i data-lucide="map-pin" class="icon icon--sm"></i> Siófok</p>
-          <div class="card__specs">
-            <span><i data-lucide="bed-double" class="icon icon--sm"></i>3 hálószoba</span>
-            <span><i data-lucide="bath" class="icon icon--sm"></i>2 fürdő</span>
-            <span><i data-lucide="maximize-2" class="icon icon--sm"></i>110 m²</span>
-          </div>
+          <p class="card__loc"><i data-lucide="map-pin" class="icon icon--sm" aria-hidden="true"></i>Siófok</p>
+          <ul class="card__specs">
+            <li><i data-lucide="bed-double" class="icon icon--sm" aria-hidden="true"></i>3 hálószoba</li>
+            <li><i data-lucide="bath" class="icon icon--sm" aria-hidden="true"></i>2 fürdő</li>
+            <li><i data-lucide="maximize-2" class="icon icon--sm" aria-hidden="true"></i>110 m²</li>
+          </ul>
           <div class="card__foot">
             <p class="card__price">620 E Ft<span>/hó</span></p>
-            <a href="#kapcsolat" class="card__link">Részletek <i data-lucide="arrow-right" class="icon icon--sm"></i></a>
+            <a href="#kapcsolat" class="textlink" aria-label="Részletek: Modern nyaraló a Balatonnál">Részletek</a>
           </div>
         </div>
       </article>
-
     </div>
-
-    <p class="listings__empty" id="listingsEmpty" hidden>Nincs a szűrésnek megfelelő ingatlan — próbáljon más keresési feltételeket.</p>
-
+    <p class="empty" id="listingsEmpty" hidden>Nincs a szűrésnek megfelelő ingatlan. Próbáljon más keresési feltételeket.</p>
   </div>
 </section>
 
-<!-- ============ FEATURED (Exkluzív) ============ -->
-<section class="featured" id="exkluziv">
-  <div class="container featured__inner">
-    <div class="featured__photo">
-      <img src="https://images.unsplash.com/photo-1613977257592-4871e5fcd7c4?auto=format&fit=crop&w=1100&q=80" alt="Modern építészetű luxusvilla medencével" loading="lazy">
-      <button type="button" class="card__like" aria-pressed="false" aria-label="Kedvencekhez adás"><i data-lucide="heart" class="icon icon--sm"></i></button>
+<section class="section section--stone" id="exkluziv" aria-labelledby="h-exkluziv">
+  <div class="wrap featured">
+    <div class="featured__media" data-parallax data-rise>
+      <img src="images/web/villa-budapest-640.webp" srcset="images/web/villa-budapest-640.webp 640w, images/web/villa-budapest-1200.webp 1200w" sizes="(max-width: 800px) 92vw, 720px" width="1200" height="800" alt="Modern, fehér villa medencével és kerttel" loading="lazy" decoding="async">
+      <button type="button" class="like" aria-pressed="false" aria-label="Kedvencekhez adás: Modern építészetű luxusvilla"><i data-lucide="heart" class="icon icon--sm" aria-hidden="true"></i></button>
     </div>
-    <div class="featured__text">
-      <h2>Exkluzív ajánlatunk</h2>
+    <div class="featured__text" data-rise>
+      <h2 id="h-exkluziv">Exkluzív ajánlatunk</h2>
       <h3>Modern építészetű luxusvilla</h3>
-      <p class="featured__loc">Budapest, II. kerület</p>
+      <p>Budapest, II. kerület</p>
       <p class="featured__price">248 M Ft</p>
-      <a href="#kapcsolat" class="featured__cta">Megtekintés egyeztetése</a>
+      <a href="#megtekintes" class="btn btn--green">Megtekintés egyeztetése</a>
     </div>
   </div>
 </section>
 
-<!-- ============ LOGO / PARTNER STRIP ============ -->
 <section class="strip" aria-label="Partnereink">
-  <div class="container strip__inner" data-reveal="fade">
-    <div class="strip__marquee">
-      <div class="strip__logos">
-        <span>Duna Hitelpont</span><span>Alföld Bank</span><span>Duna Consulting</span><span>Prime Legal</span><span>Aurum Capital</span><span>Zenith Ingatlan</span><span>Kristály Csoport</span><span>Nobilis Befektetés</span>
-      </div>
-      <div class="strip__logos" aria-hidden="true">
-        <span>Duna Hitelpont</span><span>Alföld Bank</span><span>Duna Consulting</span><span>Prime Legal</span><span>Aurum Capital</span><span>Zenith Ingatlan</span><span>Kristály Csoport</span><span>Nobilis Befektetés</span>
-      </div>
-    </div>
-  </div>
+  <ul class="wrap strip__list"><li data-rise>Duna Hitelpont</li><li data-rise>Alföld Bank</li><li data-rise>Duna Consulting</li><li data-rise>Prime Legal</li><li data-rise>Aurum Capital</li><li data-rise>Zenith Ingatlan</li><li data-rise>Kristály Csoport</li><li data-rise>Nobilis Befektetés</li></ul>
 </section>
 
-<!-- ============ SERVICES / DARK PANEL ============ -->
-<section class="services" id="szolgaltatasok">
-  <div class="container">
-    <div class="section__head section__head--center">
-      <p class="eyebrow" data-reveal="eyebrow" data-delay="0">Miért az Othon Kft.</p>
-      <h2 data-reveal="curtain" data-delay="150">Otthonvásárlás <br>egyszerűen és megbízhatóan</h2>
-    </div>
-    <div class="services__grid">
-      <div class="service-card" data-reveal="rise" style="--service-photo:url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80')">
-        <div class="service-card__photo"></div>
-        <div class="service-card__body">
-          <span class="service-card__icon"><i data-lucide="search" class="icon icon--sm"></i></span>
-          <h3>Okos keresés</h3>
-          <p>Testreszabott szűrők és pontos piaci adatok segítenek gyorsan megtalálni az Ön igényeihez illő otthont.</p>
-        </div>
-      </div>
-      <div class="service-card" data-reveal="rise" style="--service-photo:url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80')">
-        <div class="service-card__photo"></div>
-        <div class="service-card__body">
-          <span class="service-card__icon"><i data-lucide="users" class="icon icon--sm"></i></span>
-          <h3>Szakértő ügynökök</h3>
-          <p>Több mint 10 év tapasztalattal rendelkező tanácsadóink minden lépésnél az Ön érdekeit képviselik.</p>
-        </div>
-      </div>
-      <div class="service-card" data-reveal="rise" style="--service-photo:url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80')">
-        <div class="service-card__photo"></div>
-        <div class="service-card__body">
-          <span class="service-card__icon"><i data-lucide="award" class="icon icon--sm"></i></span>
-          <h3>Reális árazás</h3>
-          <p>Naprakész piaci elemzés és tárgyalási tapasztalat segít, hogy Ön megalapozott döntést hozhasson.</p>
-        </div>
-      </div>
-      <div class="service-card" data-reveal="rise" style="--service-photo:url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80')">
-        <div class="service-card__photo"></div>
-        <div class="service-card__body">
-          <span class="service-card__icon"><i data-lucide="shield-check" class="icon icon--sm"></i></span>
-          <h3>Biztonságos folyamat</h3>
-          <p>Átlátható szerződések és jogi háttértámogatás, hogy Ön nyugodtan dönthessen.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="stats stats--outside" data-reveal="up">
-      <div class="stat stat--hero">
-        <i data-lucide="check-circle-2" class="stat__glyph" aria-hidden="true"></i>
-        <span class="stat__icon"><i data-lucide="check-circle-2" class="icon icon--sm"></i></span>
-        <p class="stat__num" data-count="300" data-suffix="+">0</p>
-        <p class="stat__label">Eladott ingatlan</p>
-      </div>
-      <div class="stat">
-        <i data-lucide="users" class="stat__glyph" aria-hidden="true"></i>
-        <span class="stat__icon"><i data-lucide="users" class="icon icon--sm"></i></span>
-        <p class="stat__num" data-count="450" data-suffix="+">0</p>
-        <p class="stat__label">Elégedett ügyfél</p>
-      </div>
-      <div class="stat">
-        <i data-lucide="clock" class="stat__glyph" aria-hidden="true"></i>
-        <span class="stat__icon"><i data-lucide="clock" class="icon icon--sm"></i></span>
-        <p class="stat__num" data-count="10" data-suffix="+">0</p>
-        <p class="stat__label">Év tapasztalat</p>
-      </div>
-      <div class="stat">
-        <i data-lucide="heart" class="stat__glyph" aria-hidden="true"></i>
-        <span class="stat__icon"><i data-lucide="heart" class="icon icon--sm"></i></span>
-        <p class="stat__num" data-count="98" data-suffix="%">0</p>
-        <p class="stat__label">Elégedettségi arány</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ABOUT ============ -->
-<section class="about" id="rolunk">
-  <div class="container about__inner">
-    <p class="eyebrow">Rólunk</p>
-    <h2>Személyes figyelem minden lépésnél</h2>
-    <p>Az Othon Kft. budapesti ingatlanközvetítő iroda, amely vásárlásban, eladásban és bérbeadásban segíti Önt. Hiszünk abban, hogy egy jó döntéshez átlátható tájékoztatás és elegendő idő kell. Ezért minden megbízásnál személyes tanácsadó kíséri végig az első egyeztetéstől a kulcsátadásig. Keressen minket bizalommal, akár otthont keres, akár értékesítene.</p>
-  </div>
-</section>
-
-<!-- ============ TEAM ============ -->
-<!-- TODO: placeholder Unsplash headshots — swap in the real team's own
-     photos before launch. -->
-<section class="team" id="team">
-  <div class="container">
-    <div class="section__head section__head--center">
-      <p class="eyebrow" data-reveal="eyebrow" data-delay="0">Csapatunk</p>
-      <h2 data-reveal="curtain" data-delay="150">Ismerje meg szakértőinket</h2>
-    </div>
-    <div class="team__grid">
-      <article class="team-card team-card--lead" data-reveal="rise">
-        <div class="team-card__photo team-card__photo--lead"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80" alt="Kovács Péter portréja" loading="lazy"></div>
-        <div class="team-card__lead-body">
-          <p class="team-card__lead-tag">Alapító</p>
-          <h3>Kovács Péter</h3>
-          <p class="team-card__role">Ingatlanközvetítő · Luxusingatlan szakértő</p>
-          <p class="team-card__quote">„Több mint 10 éve segítek ügyfeleimnek megtalálni álmaik otthonát — szenvedéllyel és szakértelemmel.”</p>
-          <div class="team-card__social">
-            <button type="button" class="social-btn" aria-label="LinkedIn (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-linkedin"/></svg></button>
-            <button type="button" class="social-btn" aria-label="Instagram (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-instagram"/></svg></button>
-          </div>
-        </div>
+<section class="section section--white" id="szolgaltatasok" aria-labelledby="h-szolg">
+  <div class="wrap">
+    <div class="head" data-rise><h2 id="h-szolg">Miért az Othon Kft.</h2><p>Otthonvásárlás egyszerűen és megbízhatóan.</p></div>
+    <div class="services">
+      <article class="service" data-rise>
+        <div class="service__media"><div class="ph" role="img" aria-label="Fotó hamarosan: Okos keresés"><i data-lucide="image" class="icon icon--lg" aria-hidden="true"></i><span>Fotó hamarosan</span></div></div>
+        <h3><i data-lucide="search" class="icon icon--sm" aria-hidden="true"></i>Okos keresés</h3>
+        <p>Testreszabott szűrők és pontos piaci adatok segítenek gyorsan megtalálni az Ön igényeihez illő otthont.</p>
       </article>
-      <article class="team-card" data-reveal="rise">
-        <div class="team-card__photo"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80" alt="Nagy Katalin portréja" loading="lazy"></div>
-        <p class="team-card__tag">Értékesítés</p>
+      <article class="service" data-rise>
+        <div class="service__media"><div class="ph" role="img" aria-label="Fotó hamarosan: Szakértő ügynökök"><i data-lucide="image" class="icon icon--lg" aria-hidden="true"></i><span>Fotó hamarosan</span></div></div>
+        <h3><i data-lucide="users" class="icon icon--sm" aria-hidden="true"></i>Szakértő ügynökök</h3>
+        <p>Több mint 10 év tapasztalattal rendelkező tanácsadóink minden lépésnél az Ön érdekeit képviselik.</p>
+      </article>
+      <article class="service" data-rise>
+        <div class="service__media"><div class="ph" role="img" aria-label="Fotó hamarosan: Reális árazás"><i data-lucide="image" class="icon icon--lg" aria-hidden="true"></i><span>Fotó hamarosan</span></div></div>
+        <h3><i data-lucide="tags" class="icon icon--sm" aria-hidden="true"></i>Reális árazás</h3>
+        <p>Naprakész piaci elemzés és tárgyalási tapasztalat segít, hogy Ön megalapozott döntést hozhasson.</p>
+      </article>
+      <article class="service" data-rise>
+        <div class="service__media" data-parallax><img src="images/web/szolgaltatas-biztonsag-400.webp" srcset="images/web/szolgaltatas-biztonsag-400.webp 400w, images/web/szolgaltatas-biztonsag-700.webp 700w" sizes="(max-width: 640px) 90vw, 300px" width="700" height="467" alt="Házmakett kulccsal egy asztalon" loading="lazy" decoding="async"></div>
+        <h3><i data-lucide="shield-check" class="icon icon--sm" aria-hidden="true"></i>Biztonságos folyamat</h3>
+        <p>Átlátható szerződések és jogi háttértámogatás, hogy Ön nyugodtan dönthessen.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="rolunk" aria-labelledby="h-rolunk">
+  <div class="wrap about">
+    <div data-rise>
+      <h2 id="h-rolunk">Személyes figyelem minden lépésnél</h2>
+      <p>Az Othon Kft. budapesti ingatlanközvetítő iroda, amely vásárlásban, eladásban és bérbeadásban segíti Önt. Hiszünk abban, hogy egy jó döntéshez átlátható tájékoztatás és elegendő idő kell. Ezért minden megbízásnál személyes tanácsadó kíséri végig az első egyeztetéstől a kulcsátadásig. Keressen minket bizalommal, akár otthont keres, akár értékesítene.</p>
+    </div>
+    <ul class="stats" aria-label="Számokban">
+      <li class="stat stat--1" data-rise><strong>300+</strong>Eladott ingatlan</li>
+      <li class="stat stat--2" data-rise><strong>450+</strong>Elégedett ügyfél</li>
+      <li class="stat stat--3" data-rise><strong>10+</strong>Év tapasztalat</li>
+      <li class="stat stat--4" data-rise><strong>98%</strong>Elégedettségi arány</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--white" id="team" aria-labelledby="h-team">
+  <div class="wrap">
+    <div class="head" data-rise><h2 id="h-team">Ismerje meg szakértőinket</h2></div>
+    <div class="team">
+      <article class="person" data-rise>
+        <span class="person__initials" aria-hidden="true">KP</span>
+        <h3>Kovács Péter</h3>
+        <p class="person__role">Alapító, ingatlanközvetítő, luxusingatlan-szakértő</p>
+        <blockquote>„Több mint 10 éve segítek ügyfeleimnek megtalálni álmaik otthonát, szenvedéllyel és szakértelemmel.”</blockquote>
+        <div class="socials"><button type="button" class="social-btn" aria-label="LinkedIn (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-linkedin"/></svg></button><button type="button" class="social-btn" aria-label="Instagram (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-instagram"/></svg></button></div>
+      </article>
+      <article class="person" data-rise>
+        <span class="person__initials" aria-hidden="true">NK</span>
         <h3>Nagy Katalin</h3>
-        <p class="team-card__role">Értékesítési vezető</p>
-        <div class="team-card__social">
-          <button type="button" class="social-btn" aria-label="LinkedIn (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-linkedin"/></svg></button>
-          <button type="button" class="social-btn" aria-label="Instagram (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-instagram"/></svg></button>
-        </div>
+        <p class="person__role">Értékesítési vezető</p>
+        
+        <div class="socials"><button type="button" class="social-btn" aria-label="LinkedIn (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-linkedin"/></svg></button><button type="button" class="social-btn" aria-label="Instagram (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-instagram"/></svg></button></div>
       </article>
-      <article class="team-card" data-reveal="rise">
-        <div class="team-card__photo"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&q=80" alt="Tóth Gábor portréja" loading="lazy"></div>
-        <p class="team-card__tag">Ügyfélkapcsolat</p>
+      <article class="person" data-rise>
+        <span class="person__initials" aria-hidden="true">TG</span>
         <h3>Tóth Gábor</h3>
-        <p class="team-card__role">Ügyfélkapcsolati tanácsadó</p>
-        <div class="team-card__social">
-          <button type="button" class="social-btn" aria-label="LinkedIn (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-linkedin"/></svg></button>
-          <button type="button" class="social-btn" aria-label="Instagram (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-instagram"/></svg></button>
-        </div>
+        <p class="person__role">Ügyfélkapcsolati tanácsadó</p>
+        
+        <div class="socials"><button type="button" class="social-btn" aria-label="LinkedIn (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-linkedin"/></svg></button><button type="button" class="social-btn" aria-label="Instagram (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-instagram"/></svg></button></div>
       </article>
-      <article class="team-card" data-reveal="rise">
-        <div class="team-card__photo"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=500&q=80" alt="Szabó Eszter portréja" loading="lazy"></div>
-        <p class="team-card__tag">Jogi tanácsadás</p>
+      <article class="person" data-rise>
+        <span class="person__initials" aria-hidden="true">SE</span>
         <h3>Szabó Eszter</h3>
-        <p class="team-card__role">Jogi tanácsadó</p>
-        <div class="team-card__social">
-          <button type="button" class="social-btn" aria-label="LinkedIn (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-linkedin"/></svg></button>
-          <button type="button" class="social-btn" aria-label="Instagram (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-instagram"/></svg></button>
-        </div>
+        <p class="person__role">Jogi tanácsadó</p>
+        
+        <div class="socials"><button type="button" class="social-btn" aria-label="LinkedIn (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-linkedin"/></svg></button><button type="button" class="social-btn" aria-label="Instagram (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-instagram"/></svg></button></div>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ============ LIFESTYLE SPLIT ============ -->
-<section class="lifestyle">
-  <div class="container lifestyle__inner">
-    <div class="lifestyle__media-head">
-      <p class="eyebrow" data-reveal="eyebrow" data-delay="0">Új fejezet</p>
-      <h2 data-reveal="curtain" data-delay="150">Nyissa ki az ajtót új életstílusához</h2>
-    </div>
-
-    <div class="lifestyle__media-wrap">
-      <div class="lifestyle__media">
-        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80" alt="Napfényes, elegáns nappali otthon berendezéssel" data-reveal="image" data-delay="0">
-        <span class="card__badge card__badge--sale" data-reveal="pop" data-delay="150">Új ingatlan</span>
-        <div class="lifestyle__media-badges" data-reveal="pop" data-delay="200">
-          <span class="lifestyle__media-pill">
-            <i data-lucide="map-pin" class="icon icon--sm"></i>
-            Budapest, V. kerület
-          </span>
-          <span class="lifestyle__media-pill">
-            <i data-lucide="calendar-check" class="icon icon--sm"></i>
-            Nyílt hét
-          </span>
-          <span class="lifestyle__media-pill">
-            <i data-lucide="check-circle-2" class="icon icon--sm"></i>
-            Azonnal költözhető
-          </span>
-          <span class="lifestyle__media-pill">
-            <i data-lucide="landmark" class="icon icon--sm"></i>
-            Hitelezhető
-          </span>
-          <span class="lifestyle__media-pill">
-            <i data-lucide="hammer" class="icon icon--sm"></i>
-            2026 építésű
-          </span>
-        </div>
-      </div>
-      <form class="lifestyle__booking" data-demo="Köszönjük! Ez egy demó oldal, a foglalás nem került elküldésre.">
-        <h3>Foglaljon időpontot<br>a megtekintésre</h3>
-        <label>Teljes név
-          <input type="text" placeholder="Az Ön neve" required>
-        </label>
-        <label>E-mail
-          <input type="email" placeholder="nev@example.com" required>
-        </label>
-        <label>Kívánt nap
-          <input type="date" id="bookingDate" required>
-        </label>
-        <label>Üzenet
-          <textarea rows="3" placeholder="Meséljen az elképzeléseiről..."></textarea>
-        </label>
-        <button type="submit" class="btn btn--bento btn--block">Foglalás</button>
-        <p class="form-status" role="status"></p>
-      </form>
+<section class="section section--stone" id="velemenyek" aria-labelledby="h-velemeny">
+  <div class="wrap">
+    <div class="head" data-rise><h2 id="h-velemeny">Elégedett ügyfeleink</h2><p>Ügyfeleink mondták.</p></div>
+    <div class="reviews">
+      <figure class="review" data-rise>
+        <div class="review__top"><span class="stars" role="img" aria-label="5 csillagos értékelés"><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i></span><span class="review__tag">Ingatlanvásárlás</span></div>
+        <blockquote>„Az Othon Kft. gyorsan és stresszmentesen segített új otthonra találnunk, pontosan olyanra, amiről álmodtunk.”</blockquote>
+        <figcaption><span class="initials" aria-hidden="true">KR</span><span><strong>Kovács Róbert</strong>Vevő, Budapest, <time datetime="2026-08-14">2026. augusztus 14.</time></span></figcaption>
+      </figure>
+      <figure class="review" data-rise>
+        <div class="review__top"><span class="stars" role="img" aria-label="5 csillagos értékelés"><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i></span><span class="review__tag">Lakáseladás</span></div>
+        <blockquote>„Fantasztikus élmény volt velük dolgozni! Az ingatlan eladása mindössze 2 hetet vett igénybe a vártnál magasabb áron.”</blockquote>
+        <figcaption><span class="initials" aria-hidden="true">NE</span><span><strong>Nagy Eszter</strong>Eladó, Győr, <time datetime="2026-08-02">2026. augusztus 2.</time></span></figcaption>
+      </figure>
+      <figure class="review" data-rise>
+        <div class="review__top"><span class="stars" role="img" aria-label="5 csillagos értékelés"><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i></span><span class="review__tag">Befektetési tanácsadás</span></div>
+        <blockquote>„Befektetőként kiemelten fontos számomra a megbízhatóság és a pontos piaci elemzés. Csak ajánlani tudom őket!”</blockquote>
+        <figcaption><span class="initials" aria-hidden="true">TB</span><span><strong>Tóth Bence</strong>Befektető, Szeged, <time datetime="2026-07-28">2026. július 28.</time></span></figcaption>
+      </figure>
+      <figure class="review" data-rise>
+        <div class="review__top"><span class="stars" role="img" aria-label="5 csillagos értékelés"><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i></span><span class="review__tag">Projektmenedzsment</span></div>
+        <blockquote>„Nagyon alapos és figyelmes kiszolgálásban volt részünk. Az építészeti tanácsadásuk rengeteg pénzt spórolt meg nekünk.”</blockquote>
+        <figcaption><span class="initials" aria-hidden="true">SA</span><span><strong>Szabó Anna</strong>Építész, Pécs, <time datetime="2026-07-19">2026. július 19.</time></span></figcaption>
+      </figure>
+      <figure class="review" data-rise>
+        <div class="review__top"><span class="stars" role="img" aria-label="5 csillagos értékelés"><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i></span><span class="review__tag">Hitel és otthonteremtés</span></div>
+        <blockquote>„Az első pillanattól kezdve éreztük a profizmust. A hitelügyintézésben is segítettek, ami hatalmas könnyebbség volt.”</blockquote>
+        <figcaption><span class="initials" aria-hidden="true">FJ</span><span><strong>Fekete Judit</strong>Vevő, Debrecen, <time datetime="2026-07-10">2026. július 10.</time></span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- ============ PARTNER BANKS ============ -->
-<!-- Concept: all bank names below are invented. -->
-<section class="partner-banks" id="partnerbankok">
-  <div class="container">
-    <div class="partner-banks__intro" data-reveal="rise">
-      <div class="partner-banks__avatar"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=1000&q=80" alt="Kovács Márk portréja" loading="lazy"></div>
-      <div class="partner-banks__intro-text">
-        <p class="eyebrow" data-reveal="eyebrow" data-delay="0">Hitelezés</p>
-        <h2 data-reveal="curtain" data-delay="150">Finanszírozási ügynök</h2>
-        <p class="partner-banks__desc" data-reveal="up" data-delay="200">Partner bankjaink segítségével gyorsan és kedvező feltételekkel intézzük ügyfeleink jelzáloghitelét — már az első konzultáción felmérjük, melyik bank kínálja Önnek a legjobb konstrukciót.</p>
-        <p class="partner-banks__desc" data-reveal="up" data-delay="220">Minden ügyfelünk mellé személyre szabott ajánlatot állítunk össze, és az első egyeztetéstől egészen a folyósításig végigkísérjük a folyamatot.</p>
-        <p class="partner-banks__advisor" data-reveal="up" data-delay="240">Kovács Márk <span>· Hiteltanácsadó, 10+ év tapasztalat</span></p>
-        <a href="#kapcsolat" class="btn btn--bento" data-reveal="up" data-delay="260">Ingyenes konzultáció kérése</a>
+<section class="section section--white" id="megtekintes" aria-labelledby="h-megtekintes">
+  <div class="wrap viewing">
+    <div data-rise>
+      <h2 id="h-megtekintes">Nyissa ki az ajtót új életstílusához</h2>
+      <div class="viewing__media" data-parallax>
+        <img src="images/web/nappali-640.webp" srcset="images/web/nappali-640.webp 640w, images/web/nappali-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 740px" width="1200" height="800" alt="Tágas, világos nappali konyhával" loading="lazy" decoding="async">
+        <span class="badge badge--sale">Új ingatlan</span>
+      </div>
+      <ul class="facts"><li><i data-lucide="map-pin" class="icon icon--sm" aria-hidden="true"></i>Budapest, V. kerület</li><li><i data-lucide="calendar-check" class="icon icon--sm" aria-hidden="true"></i>Nyílt hét</li><li><i data-lucide="check-circle-2" class="icon icon--sm" aria-hidden="true"></i>Azonnal költözhető</li><li><i data-lucide="landmark" class="icon icon--sm" aria-hidden="true"></i>Hitelezhető</li><li><i data-lucide="hammer" class="icon icon--sm" aria-hidden="true"></i>2026-os építésű</li></ul>
+    </div>
+    <form class="panel" id="bookingForm" data-demo="Köszönjük! Ez egy demó oldal, a foglalás nem került elküldésre." data-rise>
+      <h3>Foglaljon időpontot a megtekintésre</h3>
+      <label>Teljes név<input type="text" name="name" placeholder="Az Ön neve" autocomplete="name" required></label>
+      <label>E-mail<input type="email" name="email" placeholder="nev@example.com" autocomplete="email" required></label>
+      <label>Kívánt nap<input type="date" name="date" id="bookingDate" required></label>
+      <label>Üzenet<textarea name="message" rows="3" placeholder="Meséljen az elképzeléseiről…"></textarea></label>
+      <button type="submit" class="btn btn--green">Foglalás</button>
+      <p class="form-status" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section class="section" id="partnerbankok" aria-labelledby="h-hitel">
+  <div class="wrap">
+    <div class="advisor" data-rise>
+      <span class="advisor__initials" aria-hidden="true">KM</span>
+      <div>
+        <h2 id="h-hitel">Finanszírozási ügynök</h2>
+        <p>Partner bankjaink segítségével gyorsan és kedvező feltételekkel intézzük ügyfeleink jelzáloghitelét. Már az első konzultáción felmérjük, melyik bank kínálja Önnek a legjobb konstrukciót.</p>
+        <p>Minden ügyfelünk mellé személyre szabott ajánlatot állítunk össze, és az első egyeztetéstől egészen a folyósításig végigkísérjük a folyamatot.</p>
+        <p class="advisor__name"><strong>Kovács Márk</strong>, hiteltanácsadó, 10+ év tapasztalat</p>
+        <a href="#kapcsolat" class="btn btn--green">Ingyenes konzultáció kérése</a>
       </div>
     </div>
-    <div class="partner-banks__row" data-reveal="up" data-delay="300">
-      <span class="partner-banks__logo">Duna Hitelpont</span>
-      <span class="partner-banks__logo">Alföld Bank</span>
-      <span class="partner-banks__logo">Pannon Lakáshitel</span>
-      <span class="partner-banks__logo">Mátra Pénzház</span>
-      <span class="partner-banks__logo">Bakony Hitel</span>
-    </div>
-    <div class="partner-banks__calc" data-reveal="up" data-delay="350">
-      <h3>Hiteltörlesztő kalkulátor</h3>
-      <div class="partner-banks__calc-body">
-        <div class="partner-banks__calc-fields">
-          <label>Hitelösszeg (M Ft)
-            <input type="number" id="calcAmount" value="30" min="1" max="500" step="1">
-          </label>
-          <label>Futamidő (év)
-            <input type="number" id="calcYears" value="20" min="1" max="35" step="1">
-          </label>
-          <label>Kamat (%)
-            <input type="number" id="calcRate" value="6.5" min="0" max="20" step="0.1">
-          </label>
-        </div>
-        <div class="partner-banks__calc-result">
-          <span class="partner-banks__calc-result-label">Havi törlesztőrészlet</span>
-          <span class="partner-banks__calc-result-value" id="calcResult">0 Ft</span>
-        </div>
+    <ul class="banks" aria-label="Partner bankok" data-rise><li>Duna Hitelpont</li><li>Alföld Bank</li><li>Pannon Lakáshitel</li><li>Mátra Pénzház</li><li>Bakony Hitel</li></ul>
+    <div class="calc" data-rise>
+      <h3><i data-lucide="calculator" class="icon icon--sm" aria-hidden="true"></i>Hiteltörlesztő kalkulátor</h3>
+      <div class="calc__body">
+        <label>Hitelösszeg (M Ft)<input type="number" id="calcAmount" value="30" min="1" max="500" step="1" inputmode="decimal"></label>
+        <label>Futamidő (év)<input type="number" id="calcYears" value="20" min="1" max="35" step="1" inputmode="numeric"></label>
+        <label>Kamat (%)<input type="number" id="calcRate" value="6.5" min="0" max="20" step="0.1" inputmode="decimal"></label>
+        <p class="calc__result"><span>Havi törlesztőrészlet</span><output id="calcResult" for="calcAmount calcYears calcRate">223 672 Ft</output></p>
       </div>
-      <p class="partner-banks__calc-note">Tájékoztató jellegű becslés, nem minősül hivatalos hitelajánlatnak.</p>
+      <p class="calc__note">Tájékoztató jellegű becslés, nem minősül hivatalos hitelajánlatnak.</p>
     </div>
   </div>
 </section>
 
-<!-- ============ TESTIMONIALS ============ -->
-<section class="section section--cream" id="velemenyek">
-  <div class="container">
-    <div class="section__head section__head--center">
-      <p class="eyebrow" data-reveal="eyebrow" data-delay="0">Ügyfeleink mondták</p>
-      <h2 data-reveal="curtain" data-delay="150">Elégedett ügyfeleink</h2>
+<section class="section section--white" id="gyik" aria-labelledby="h-gyik">
+  <div class="wrap faq">
+    <div data-rise>
+      <h2 id="h-gyik">Gyakran ismételt kérdések</h2>
+      <p>Az ingatlanvásárlással és -eladással kapcsolatos leggyakoribb kérdéseket gyűjtöttük össze, hogy már a döntés előtt tiszta képet kapjon a folyamatról, a díjakról és a határidőkről. Ha olyasmire kíváncsi, ami itt nem szerepel, keressen minket bizalommal, csapatunk szívesen válaszol személyesen is.</p>
     </div>
-
-    <div class="avatars" data-reveal="rise">
-      <button type="button" class="avatars__item" data-index="0"><img src="https://images.unsplash.com/photo-1618077360395-f3068be8e001?w=150&auto=format&fit=crop&q=80" alt="Kovács Róbert portréja"><span>Kovács Róbert</span></button>
-      <button type="button" class="avatars__item" data-index="1"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" alt="Nagy Eszter portréja"><span>Nagy Eszter</span></button>
-      <button type="button" class="avatars__item avatars__item--active" data-index="2"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80" alt="Tóth Bence portréja" style="object-position:center 20%"><span>Tóth Bence</span></button>
-      <button type="button" class="avatars__item" data-index="3"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80" alt="Szabó Anna portréja" style="object-position:center 20%"><span>Szabó Anna</span></button>
-      <button type="button" class="avatars__item" data-index="4"><img src="https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?w=150&auto=format&fit=crop&q=80" alt="Fekete Judit portréja"><span>Fekete Judit</span></button>
-    </div>
-
-    <div class="testimonials" data-reveal="testi" data-delay="160">
-      <div class="testimonials__card-wrap">
-      <div class="testimonials__track" id="testiTrack">
-        <article class="testi">
-          <div class="testi__top">
-            <div class="testi__stars" aria-label="5 csillagos értékelés">
-              <i data-lucide="star" class="icon icon--sm icon--fill"></i>
-              <i data-lucide="star" class="icon icon--sm icon--fill"></i>
-              <i data-lucide="star" class="icon icon--sm icon--fill"></i>
-              <i data-lucide="star" class="icon icon--sm icon--fill"></i>
-              <i data-lucide="star" class="icon icon--sm icon--fill"></i>
-            </div>
-            <span class="testi__tag">Ingatlan vásárlás</span>
-          </div>
-          <p class="testi__text">„Az Othon Kft. gyorsan és stresszmentesen segített új otthonra találnunk, pontosan olyanra, amiről álmodtunk.”</p>
-          <div class="testi__footer">
-            <div class="testi__author"><img src="https://images.unsplash.com/photo-1618077360395-f3068be8e001?w=150&auto=format&fit=crop&q=80" alt=""><div><strong>Kovács Róbert</strong><span>Vevő, Budapest</span></div></div>
-            <div class="testi__meta">
-              <span class="testi__date">2026. augusztus 14.</span>
-            </div>
-          </div>
-        </article>
-        <article class="testi">
-          <div class="testi__top">
-            <div class="testi__stars" aria-label="5 csillagos értékelés">
-              <i data-lucide="star" class="icon icon--sm icon--fill"></i>
-              <i data-lucide="star" class="icon icon--sm icon--fill"></i>
-              <i data-lucide="star" class="icon icon--sm icon--fill"></i>
-              <i data-lucide="star" class="icon icon--sm icon--fill"></i>
-              <i data-lucide="star" class="icon icon--sm icon--fill"></i>
-            </div>
-            <span class="testi__tag">Lakáseladás</span>
-          </div>
-          <p class="testi__text">„Fantasztikus élmény volt velük dolgozni! Az ingatlan eladása mindössze 2 hetet vett igénybe a vártnál magasabb áron.”</p>
-          <div class="testi__footer">
-            <div class="testi__author"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" alt=""><div><strong>Nagy Eszter</strong><span>Eladó, Győr</span></div></div>
-            <div class="testi__meta">
-              <span class="testi__date">2026. augusztus 02.</span>
-            </div>
-          </div>
-        </article>
-        <article class="testi is-active">
-          <div class="testi__top">
-            <div class="testi__stars" aria-label="5 csillagos értékelés">
-              <i data-lucide="star" class="icon icon--sm icon--fill"></i>
-              <i data-lucide="star" class="icon icon--sm icon--fill"></i>
-              <i data-lucide="star" class="icon icon--sm icon--fill"></i>
-              <i data-lucide="star" class="icon icon--sm icon--fill"></i>
-              <i data-lucide="star" class="icon icon--sm icon--fill"></i>
-            </div>
-            <span class="testi__tag">Befektetési tanácsadás</span>
-          </div>
-          <p class="testi__text">„Befektetőként kiemelten fontos számomra a megbízhatóság és a pontos piaci elemzés. Csak ajánlani tudom őket!”</p>
-          <div class="testi__footer">
-            <div class="testi__author"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80" alt="" style="object-position:center 20%"><div><strong>Tóth Bence</strong><span>Befektető, Szeged</span></div></div>
-            <div class="testi__meta">
-              <span class="testi__date">2026. július 28.</span>
-            </div>
-          </div>
-        </article>
-        <article class="testi">
-          <div class="testi__top">
-            <div class="testi__stars" aria-label="5 csillagos értékelés">
-              <i data-lucide="star" class="icon icon--sm icon--fill"></i>
-              <i data-lucide="star" class="icon icon--sm icon--fill"></i>
-              <i data-lucide="star" class="icon icon--sm icon--fill"></i>
-              <i data-lucide="star" class="icon icon--sm icon--fill"></i>
-              <i data-lucide="star" class="icon icon--sm icon--fill"></i>
-            </div>
-            <span class="testi__tag">Projektmenedzsment</span>
-          </div>
-          <p class="testi__text">„Nagyon alapos és figyelmes kiszolgálásban volt részünk. Az építészeti tanácsadásuk rengeteg pénzt spórolt meg nekünk.”</p>
-          <div class="testi__footer">
-            <div class="testi__author"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80" alt="" style="object-position:center 20%"><div><strong>Szabó Anna</strong><span>Építész, Pécs</span></div></div>
-            <div class="testi__meta">
-              <span class="testi__date">2026. július 19.</span>
-            </div>
-          </div>
-        </article>
-        <article class="testi">
-          <div class="testi__top">
-            <div class="testi__stars" aria-label="5 csillagos értékelés">
-              <i data-lucide="star" class="icon icon--sm icon--fill"></i>
-              <i data-lucide="star" class="icon icon--sm icon--fill"></i>
-              <i data-lucide="star" class="icon icon--sm icon--fill"></i>
-              <i data-lucide="star" class="icon icon--sm icon--fill"></i>
-              <i data-lucide="star" class="icon icon--sm icon--fill"></i>
-            </div>
-            <span class="testi__tag">Hitel és otthonteremtés</span>
-          </div>
-          <p class="testi__text">„Az első pillanattól kezdve éreztük a profizmust. A hitelügyintézésben is segítettek, ami hatalmas könnyebbség volt.”</p>
-          <div class="testi__footer">
-            <div class="testi__author"><img src="https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?w=150&auto=format&fit=crop&q=80" alt=""><div><strong>Fekete Judit</strong><span>Vevő, Debrecen</span></div></div>
-            <div class="testi__meta">
-              <span class="testi__date">2026. július 10.</span>
-            </div>
-          </div>
-        </article>
-      </div>
-      <div class="testimonials__nav">
-        <button id="testiPrev" aria-label="Előző vélemény"><i data-lucide="chevron-left" class="icon"></i></button>
-        <button id="testiNext" aria-label="Következő vélemény"><i data-lucide="chevron-right" class="icon"></i></button>
-      </div>
-      </div>
-      <div class="testimonials__footer-nav">
-        <div class="testimonials__dots" id="testiDots">
-          <button type="button" data-index="0" aria-label="1. vélemény"></button>
-          <button type="button" data-index="1" aria-label="2. vélemény"></button>
-          <button type="button" class="is-active" data-index="2" aria-label="3. vélemény"></button>
-          <button type="button" data-index="3" aria-label="4. vélemény"></button>
-          <button type="button" data-index="4" aria-label="5. vélemény"></button>
-        </div>
-      </div>
+    <div>
+      <details data-rise><summary>Mennyi idő alatt találhatok megfelelő ingatlant?<i data-lucide="plus" class="icon icon--sm" aria-hidden="true"></i></summary><p>Ügyfeleink átlagosan 3–6 hét alatt találják meg a számukra ideális otthont, hiszen szűrt, előzetesen ellenőrzött kínálatot mutatunk be igényeik alapján.</p></details>
+      <details data-rise><summary>Milyen díjakkal kell számolnom ingatlanközvetítés esetén?<i data-lucide="plus" class="icon icon--sm" aria-hidden="true"></i></summary><p>A jutalék mértékéről minden esetben az első, díjmentes konzultáción tájékoztatjuk. Nincsenek rejtett költségek, minden szerződésben rögzítésre kerül.</p></details>
+      <details data-rise><summary>Segítenek a hitelügyintézésben is?<i data-lucide="plus" class="icon icon--sm" aria-hidden="true"></i></summary><p>Igen, partner pénzügyi tanácsadóinkkal együttműködve segítünk a legkedvezőbb hitelkonstrukció megtalálásában és a teljes ügyintézésben.</p></details>
+      <details data-rise><summary>Vidéki ingatlanokkal is foglalkoznak?<i data-lucide="plus" class="icon icon--sm" aria-hidden="true"></i></summary><p>Igen. Budapest mellett Debrecenben, a Balaton régióban és több nagyvárosban is aktívan közvetítünk lakó- és befektetési ingatlanokat.</p></details>
+      <details data-rise><summary>Hogyan zajlik az otthonom értékesítése Önökkel?<i data-lucide="plus" class="icon icon--sm" aria-hidden="true"></i></summary><p>Ingyenes értékbecsléssel indulunk, majd professzionális fotózás, célzott marketing és szűrt érdeklődői kör segítségével gyorsítjuk fel az értékesítést.</p></details>
+      <details data-rise><summary>Van lehetőség videós vagy online bemutatóra?<i data-lucide="plus" class="icon icon--sm" aria-hidden="true"></i></summary><p>Igen, távolról érdeklődő ügyfeleinknek élő videóhívásos bemutatót és részletes felvételeket is biztosítunk.</p></details>
+      <details data-rise><summary>Mennyi előleget kell fizetni egy ingatlan lefoglalásakor?<i data-lucide="plus" class="icon icon--sm" aria-hidden="true"></i></summary><p>Jellemzően a vételár 5–10%-át kérjük foglalóként, amelyet a végleges adásvételi szerződésben rögzítünk.</p></details>
     </div>
   </div>
 </section>
 
-<!-- ============ FAQ ============ -->
-<section class="section" id="gyik">
-  <div class="container">
-    <div class="faq-split">
-      <div class="faq-intro">
-        <div class="section__head">
-          <p class="eyebrow" data-reveal="eyebrow" data-delay="0">GYÍK</p>
-          <h2 data-reveal="curtain" data-delay="200">Gyakran ismételt kérdések</h2>
-          <p class="section__desc" data-reveal="up" data-delay="220">Az ingatlanvásárlással és -eladással kapcsolatos leggyakoribb kérdéseket gyűjtöttük össze, hogy már a döntés előtt tiszta képet kapjon a folyamatról, a díjakról és a határidőkről. Ha olyasmire kíváncsi, ami itt nem szerepel, keressen minket bizalommal — csapatunk szívesen válaszol személyesen is.</p>
-        </div>
-      </div>
-
-    <div class="faq-chat" data-reveal="up" data-delay="250">
-      <div class="faq-chat__pair">
-        <button type="button" class="faq-chat__q" aria-expanded="false">Mennyi idő alatt találhatok megfelelő ingatlant?</button>
-        <div class="faq-chat__a"><img class="faq-chat__avatar" src="images/leonlogo.png" alt=""><span class="faq-chat__typing"><span></span><span></span><span></span></span><p>Ügyfeleink átlagosan 3–6 hét alatt találják meg a számukra ideális otthont, hiszen szűrt, előzetesen ellenőrzött kínálatot mutatunk be igényeik alapján.</p></div>
-      </div>
-      <div class="faq-chat__pair">
-        <button type="button" class="faq-chat__q" aria-expanded="false">Milyen díjakkal kell számolnom ingatlanközvetítés esetén?</button>
-        <div class="faq-chat__a"><img class="faq-chat__avatar" src="images/leonlogo.png" alt=""><span class="faq-chat__typing"><span></span><span></span><span></span></span><p>A jutalék mértékéről minden esetben az első, díjmentes konzultáción tájékoztatjuk — nincsenek rejtett költségek, minden szerződésben rögzítésre kerül.</p></div>
-      </div>
-      <div class="faq-chat__pair">
-        <button type="button" class="faq-chat__q" aria-expanded="false">Segítenek a hitelügyintézésben is?</button>
-        <div class="faq-chat__a"><img class="faq-chat__avatar" src="images/leonlogo.png" alt=""><span class="faq-chat__typing"><span></span><span></span><span></span></span><p>Igen, partner pénzügyi tanácsadóinkkal együttműködve segítünk a legkedvezőbb hitelkonstrukció megtalálásában és a teljes ügyintézésben.</p></div>
-      </div>
-      <div class="faq-chat__pair">
-        <button type="button" class="faq-chat__q" aria-expanded="false">Vidéki ingatlanokkal is foglalkoznak?</button>
-        <div class="faq-chat__a"><img class="faq-chat__avatar" src="images/leonlogo.png" alt=""><span class="faq-chat__typing"><span></span><span></span><span></span></span><p>Igen — Budapest mellett Debrecenben, a Balaton régióban és több nagyvárosban is aktívan közvetítünk lakó- és befektetési ingatlanokat.</p></div>
-      </div>
-      <div class="faq-chat__pair">
-        <button type="button" class="faq-chat__q" aria-expanded="false">Hogyan zajlik az otthonom értékesítése Önökkel?</button>
-        <div class="faq-chat__a"><img class="faq-chat__avatar" src="images/leonlogo.png" alt=""><span class="faq-chat__typing"><span></span><span></span><span></span></span><p>Ingyenes értékbecsléssel indulunk, majd professzionális fotózás, célzott marketing és szűrt érdeklődői kör segítségével gyorsítjuk fel az értékesítést.</p></div>
-      </div>
-      <div class="faq-chat__pair">
-        <button type="button" class="faq-chat__q" aria-expanded="false">Van lehetőség videós vagy online bemutatóra?</button>
-        <div class="faq-chat__a"><img class="faq-chat__avatar" src="images/leonlogo.png" alt=""><span class="faq-chat__typing"><span></span><span></span><span></span></span><p>Igen, távolról érdeklődő ügyfeleinknek élő videóhívásos bemutatót és részletes felvételeket is biztosítunk.</p></div>
-      </div>
-      <div class="faq-chat__pair">
-        <button type="button" class="faq-chat__q" aria-expanded="false">Mennyi előleget kell fizetni egy ingatlan lefoglalásakor?</button>
-        <div class="faq-chat__a"><img class="faq-chat__avatar" src="images/leonlogo.png" alt=""><span class="faq-chat__typing"><span></span><span></span><span></span></span><p>Jellemzően a vételár 5–10%-át kérjük foglalóként, amelyet a végleges adásvételi szerződésben rögzítünk.</p></div>
-      </div>
+<section class="section contact" id="kapcsolat" aria-labelledby="h-kapcsolat">
+  <div class="wrap contact__inner">
+    <div data-rise>
+      <h2 id="h-kapcsolat">Találjuk meg együtt álmai otthonát</h2>
+      <p>Vegye fel velünk a kapcsolatot.</p>
+      <ul class="contact__list">
+        <li><a href="tel:+36300000000"><i data-lucide="phone" class="icon icon--sm" aria-hidden="true"></i>+36 30 000 0000</a></li>
+        <li><a href="mailto:info@example.com"><i data-lucide="mail" class="icon icon--sm" aria-hidden="true"></i>info@example.com</a></li>
+        <li><span><i data-lucide="map-pin" class="icon icon--sm" aria-hidden="true"></i>Minta utca 1., 1000 Budapest</span></li>
+      </ul>
+      <div class="socials"><button type="button" class="social-btn" aria-label="Facebook (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-facebook"/></svg></button><button type="button" class="social-btn" aria-label="Instagram (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-instagram"/></svg></button><button type="button" class="social-btn" aria-label="LinkedIn (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-linkedin"/></svg></button></div>
     </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ FINAL CTA / CONTACT ============ -->
-<section class="cta-final" id="kapcsolat">
-  <div class="container cta-final__inner">
-    <div class="cta-final__card">
-      <form class="contact-card" data-reveal="left" data-demo="Köszönjük! Ez egy demó oldal, az üzenet nem került elküldésre.">
-        <h3>Díjmentes konzultáció</h3>
-        <input type="hidden" name="purpose" id="contactPurpose">
-
-        <div class="contact-card__step contact-card__step--1">
-          <p class="contact-card__prompt">A kezdéshez válasszon a „Vásárolnék”, „Eladnék” vagy „Bérelnék” lehetőségek közül.</p>
-        </div>
-
-        <div class="contact-card__step contact-card__step--2">
-          <button type="button" class="contact-card__back">← Vissza</button>
-          <label>Teljes név
-            <input type="text" placeholder="Az Ön neve" required>
-          </label>
-          <label>E-mail
-            <input type="email" placeholder="nev@example.com" required>
-          </label>
-          <label>Telefonszám
-            <input type="tel" placeholder="+36 30 000 0000">
-          </label>
-          <label>Üzenet
-            <textarea rows="3" placeholder="Meséljen az elképzeléseiről..."></textarea>
-          </label>
-          <button type="submit" class="btn btn--bento btn--block">Üzenet küldése</button>
-          <p class="form-status" role="status"></p>
-        </div>
-      </form>
-
-      <div class="cta-final__text">
-        <p class="eyebrow" data-reveal="eyebrow" data-delay="0">Vegye fel velünk a kapcsolatot</p>
-        <h2 data-reveal="curtain" data-delay="150">Találjuk meg együtt <br>álmai otthonát</h2>
-        <div class="contact-card__chips" data-reveal="up" data-delay="200">
-          <button type="button" class="contact-card__chip" data-purpose="Vásárolnék"><i data-lucide="house" class="icon icon--sm"></i> Vásárolnék</button>
-          <button type="button" class="contact-card__chip" data-purpose="Eladnék"><i data-lucide="banknote" class="icon icon--sm"></i> Eladnék</button>
-          <button type="button" class="contact-card__chip" data-purpose="Bérelnék"><i data-lucide="key-round" class="icon icon--sm"></i> Bérelnék</button>
-        </div>
-        <div class="cta-final__social" data-reveal="up" data-delay="250">
-          <button type="button" class="social-btn" aria-label="Facebook (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-facebook"/></svg></button>
-          <button type="button" class="social-btn" aria-label="Instagram (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-instagram"/></svg></button>
-          <button type="button" class="social-btn" aria-label="LinkedIn (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-linkedin"/></svg></button>
-        </div>
-        <div class="cta-final__actions" data-reveal="up" data-delay="380">
-          <a href="tel:+36300000000" class="cta-final__action"><i data-lucide="phone" class="icon icon--sm"></i> +36 30 000 0000</a>
-          <a href="mailto:info@example.com" class="cta-final__action"><i data-lucide="mail" class="icon icon--sm"></i> info@example.com</a>
-          <span class="cta-final__action cta-final__action--static"><i data-lucide="map-pin" class="icon icon--sm"></i> Minta utca 1., 1000 Budapest</span>
-        </div>
-      </div>
-    </div>
+    <form class="panel" data-demo="Köszönjük! Ez egy demó oldal, az üzenet nem került elküldésre." data-rise>
+      <h3>Díjmentes konzultáció</h3>
+      <fieldset class="chips">
+        <legend>Miben segíthetünk?</legend>
+        <label><input type="radio" name="purpose" value="Vásárolnék" checked><span><i data-lucide="house" class="icon icon--sm" aria-hidden="true"></i>Vásárolnék</span></label>
+        <label><input type="radio" name="purpose" value="Eladnék"><span><i data-lucide="banknote" class="icon icon--sm" aria-hidden="true"></i>Eladnék</span></label>
+        <label><input type="radio" name="purpose" value="Bérelnék"><span><i data-lucide="key-round" class="icon icon--sm" aria-hidden="true"></i>Bérelnék</span></label>
+      </fieldset>
+      <label>Teljes név<input type="text" name="name" placeholder="Az Ön neve" autocomplete="name" required></label>
+      <label>E-mail<input type="email" name="email" placeholder="nev@example.com" autocomplete="email" required></label>
+      <label>Telefonszám<input type="tel" name="tel" placeholder="+36 30 000 0000" autocomplete="tel"></label>
+      <label>Üzenet<textarea name="message" rows="3" placeholder="Meséljen az elképzeléseiről…"></textarea></label>
+      <button type="submit" class="btn btn--green">Üzenet küldése</button>
+      <p class="form-status" role="status"></p>
+    </form>
   </div>
 </section>
 
 </main>
 
-<!-- ============ FOOTER ============ -->
 <footer class="footer">
-  <div class="container footer__grid">
-    <div class="footer__brand">
-      <a href="#fooldal" class="brand brand--footer">
-        <span class="brand__mark"><img src="images/leonlogo.png" alt="" class="brand__mark-img"></span>
-        <span class="brand__name">Othon Kft.</span>
-      </a>
-      <p>Prémium ingatlanközvetítés Budapesten és országszerte — vásárlás, bérlés és befektetés egy megbízható partnerrel.</p>
-      <div class="footer__social">
-        <button type="button" class="social-btn" aria-label="Facebook (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-facebook"/></svg></button>
-        <button type="button" class="social-btn" aria-label="Instagram (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-instagram"/></svg></button>
-        <button type="button" class="social-btn" aria-label="LinkedIn (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-linkedin"/></svg></button>
-      </div>
+  <div class="wrap footer__grid">
+    <div>
+      <a href="#fooldal" class="brand"><span class="brand__mark"><i data-lucide="door-open" class="icon" aria-hidden="true"></i></span><span class="brand__name">Othon Kft.</span></a>
+      <p>Ingatlanközvetítés Budapesten és országszerte: vásárlás, bérlés és befektetés egy megbízható partnerrel.</p>
+      <div class="socials"><button type="button" class="social-btn" aria-label="Facebook (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-facebook"/></svg></button><button type="button" class="social-btn" aria-label="Instagram (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-instagram"/></svg></button><button type="button" class="social-btn" aria-label="LinkedIn (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-linkedin"/></svg></button></div>
     </div>
-
-    <div class="footer__col">
-      <h4>Gyorslinkek</h4>
-      <a href="#fooldal">Főoldal</a>
-      <a href="#ingatlanok">Ingatlanok</a>
-      <a href="#szolgaltatasok">Szolgáltatások</a>
-      <a href="#rolunk">Rólunk</a>
-      <a href="#gyik">GYIK</a>
-    </div>
-
-    <div class="footer__col">
-      <h4>Szolgáltatások</h4>
-      <a href="#ingatlanok">Ingatlanvásárlás</a>
-      <a href="#ingatlanok">Ingatlanbérlés</a>
-      <a href="#gyik">Értékbecslés</a>
-      <a href="#kapcsolat">Befektetési tanácsadás</a>
-      <a href="#szolgaltatasok">Jogi ügyintézés</a>
-    </div>
-
-    <div class="footer__col footer__col--newsletter">
-      <h4>Iratkozzon fel</h4>
+    <nav aria-labelledby="f-links">
+      <h2 id="f-links">Gyorslinkek</h2>
+      <a href="#fooldal">Főoldal</a><a href="#ingatlanok">Ingatlanok</a><a href="#szolgaltatasok">Szolgáltatások</a><a href="#rolunk">Rólunk</a><a href="#gyik">GYIK</a>
+    </nav>
+    <nav aria-labelledby="f-services">
+      <h2 id="f-services">Szolgáltatások</h2>
+      <a href="#ingatlanok">Ingatlanvásárlás</a><a href="#ingatlanok">Ingatlanbérlés</a><a href="#gyik">Értékbecslés</a><a href="#kapcsolat">Befektetési tanácsadás</a><a href="#szolgaltatasok">Jogi ügyintézés</a>
+    </nav>
+    <div>
+      <h2>Iratkozzon fel</h2>
       <p>Legyen az első, aki értesül új, kiemelt ingatlanjainkról.</p>
-      <form class="footer__form" data-demo="Köszönjük! Ez egy demó oldal, a feliratkozás nem került elküldésre.">
-        <input type="email" placeholder="nev@example.com" aria-label="E-mail-cím a hírlevélhez" required>
-        <button type="submit" aria-label="Feliratkozás"><i data-lucide="send" class="icon icon--sm"></i></button>
+      <form class="newsletter" data-demo="Köszönjük! Ez egy demó oldal, a feliratkozás nem került elküldésre.">
+        <input type="email" name="email" placeholder="nev@example.com" aria-label="E-mail-cím a hírlevélhez" autocomplete="email" required>
+        <button type="submit" aria-label="Feliratkozás"><i data-lucide="send" class="icon icon--sm" aria-hidden="true"></i></button>
       </form>
       <p class="form-status" role="status"></p>
     </div>
   </div>
-
-  <div class="container footer__bottom">
-    <p>© <span id="year"></span> Othon Kft. Minden jog fenntartva.</p>
-    <p class="footer__concept">Ez egy koncepció weboldal: a cég, az elérhetőségek, a vélemények és a számadatok fiktívek.</p>
+  <div class="wrap footer__bottom">
+    <p>© <span id="year">2026</span> Othon Kft. Minden jog fenntartva.</p>
+    <p>Ez egy koncepció weboldal: a cég, az elérhetőségek, a vélemények és a számadatok fiktívek.</p>
     <a class="made-by" href="https://varbro.pro" target="_blank" rel="noopener">Made by VarBro</a>
   </div>
 </footer>
 
-<button class="to-top" id="toTop" aria-label="Vissza a lap tetejére">
-  <i data-lucide="arrow-up" class="icon"></i>
-</button>
+<button class="to-top" id="toTop" type="button" aria-label="Vissza a lap tetejére"><i data-lucide="arrow-up" class="icon" aria-hidden="true"></i></button>
 
-<script src="https://unpkg.com/lucide@1.84.0/dist/umd/lucide.js"></script>
-<script src="vendor/gsap.min.js"></script>
-<script src="vendor/ScrollTrigger.min.js"></script>
-<script src="vendor/lenis.min.js"></script>
-<script src="js/motion.js?v=1"></script>
-<script src="js/script.js?v=5"></script>
+<script src="https://unpkg.com/lucide@1.84.0/dist/umd/lucide.js" defer></script>
+<script src="js/script.js?v=6" defer></script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="js/motion.js?v=2" defer></script>
 </body>
 </html>
