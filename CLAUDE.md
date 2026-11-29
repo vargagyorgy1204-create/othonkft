@@ -20,3 +20,10 @@ deployed to GitHub Pages from `main` (root).
 - GSAP, ScrollTrigger and Lenis are self-hosted in `vendor/` and load on the first interaction.
 - All photos are our own (no Unsplash). Originals go in `images/` (git-ignored); the site uses
   WebP copies in `images/web/`. Reviews have initials, not photos.
+
+## Branch redesign-lift (concept "Lift", not merged until approved)
+
+- One ride down a tower: floors 24, 18, 12, 8, 1, 0. Floor indicator top right opens the floor menu.
+- Files: `css/lift.css`, `js/lift.js` (page features), `js/lift-motion.js` (scroll ride).
+- Scene originals in `images/lift/` (git-ignored), WebP copies in `images/web/lift/`.
+- Fonts: Archivo (display), Atkinson Hyperlegible Next (text). One accent: amber `#FFB547`.
