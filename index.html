@@ -24,7 +24,7 @@
 <link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="images/web/lift/rooftop-phone.webp" media="(max-width: 820px) and (orientation: portrait)" fetchpriority="high">
 <link rel="preload" as="image" media="not all and (max-width: 820px) and (orientation: portrait)" imagesrcset="images/web/lift/rooftop-900.webp 900w, images/web/lift/rooftop-1600.webp 1600w, images/web/lift/rooftop-2400.webp 2400w" imagesizes="100vw" fetchpriority="high">
-<link rel="stylesheet" href="css/lift.css?v=6">
+<link rel="stylesheet" href="css/lift.css?v=8">
 </head>
 <body>
 
@@ -101,14 +101,20 @@
   </div>
 </section>
 
-<!-- the ride down the facade, into one window -->
+<!-- the ride down the facade, then through one window -->
 <div class="ride ride--descent" aria-hidden="true">
   <div class="ride__stage">
     <div class="facade" id="facade">
       <img src="images/web/lift/facade-720.webp" srcset="images/web/lift/facade-720.webp 720w, images/web/lift/facade-1440.webp 1440w" sizes="(max-width: 820px) 50vw, 100vw" width="1440" height="2880" alt="" loading="lazy" decoding="async">
     </div>
     <div class="clouds clouds--part"><span class="cloud cloud--left"></span><span class="cloud cloud--right"></span></div>
-    <picture class="scene scene--to"><source media="(max-width: 820px) and (orientation: portrait)" srcset="images/web/lift/penthouse-phone.webp" width="720" height="1280"><img src="images/web/lift/penthouse-1600.webp" srcset="images/web/lift/penthouse-900.webp 900w, images/web/lift/penthouse-1600.webp 1600w, images/web/lift/penthouse-2400.webp 2400w" sizes="100vw" width="1600" height="904" alt="" loading="lazy" decoding="async"></picture>
+    <div class="portal">
+      <picture class="portal__win"><source media="(max-width: 820px)" srcset="images/web/lift/window-closeup-phone.webp" width="900" height="908"><img src="images/web/lift/window-closeup-1280.webp" srcset="images/web/lift/window-closeup-1280.webp 1280w, images/web/lift/window-closeup-2200.webp 2200w" sizes="100vw" width="2200" height="1242" alt="" loading="lazy" decoding="async"></picture>
+      <div class="portal__room"><picture class="scene"><source media="(max-width: 820px) and (orientation: portrait)" srcset="images/web/lift/penthouse-phone.webp" width="720" height="1280"><img src="images/web/lift/penthouse-1600.webp" srcset="images/web/lift/penthouse-900.webp 900w, images/web/lift/penthouse-1600.webp 1600w, images/web/lift/penthouse-2400.webp 2400w" sizes="100vw" width="1600" height="904" alt="" loading="lazy" decoding="async"></picture></div>
+      <picture class="portal__glass"><source media="(max-width: 820px)" srcset="images/web/lift/window-closeup-phone.webp" width="900" height="908"><img src="images/web/lift/window-closeup-1280.webp" srcset="images/web/lift/window-closeup-1280.webp 1280w, images/web/lift/window-closeup-2200.webp 2200w" sizes="100vw" width="2200" height="1242" alt="" loading="lazy" decoding="async"></picture>
+      <span class="portal__sweep"></span>
+      <span class="cloud portal__cloud"></span>
+    </div>
   </div>
 </div>
 
@@ -136,7 +142,7 @@
   <div class="ride__stage">
     
     <picture class="scene scene--to"><source media="(max-width: 820px) and (orientation: portrait)" srcset="images/web/lift/office-phone.webp" width="720" height="1280"><img src="images/web/lift/office-1600.webp" srcset="images/web/lift/office-900.webp 900w, images/web/lift/office-1600.webp 1600w, images/web/lift/office-2400.webp 2400w" sizes="100vw" width="1600" height="904" alt="" loading="lazy" decoding="async"></picture>
-    <div class="door door--left"></div><div class="door door--right"></div>
+    <div class="door door--left"><picture><source media="(orientation: portrait)" srcset="images/web/lift/doors-tall-720.webp 720w, images/web/lift/doors-tall-1100.webp 1100w" sizes="100vw" width="1100" height="1949"><img src="images/web/lift/doors-wide-1280.webp" srcset="images/web/lift/doors-wide-1280.webp 1280w, images/web/lift/doors-wide-2200.webp 2200w" sizes="100vw" width="2200" height="1242" alt="" loading="lazy" decoding="async"></picture><span class="door__shine"></span></div><div class="door door--right"><picture><source media="(orientation: portrait)" srcset="images/web/lift/doors-tall-720.webp 720w, images/web/lift/doors-tall-1100.webp 1100w" sizes="100vw" width="1100" height="1949"><img src="images/web/lift/doors-wide-1280.webp" srcset="images/web/lift/doors-wide-1280.webp 1280w, images/web/lift/doors-wide-2200.webp 2200w" sizes="100vw" width="2200" height="1242" alt="" loading="lazy" decoding="async"></picture><span class="door__shine"></span></div>
   </div>
 </div>
 
@@ -229,7 +235,7 @@
   <div class="ride__stage">
     <picture class="scene scene--from"><source media="(max-width: 820px) and (orientation: portrait)" srcset="images/web/lift/office-phone.webp" width="720" height="1280"><img src="images/web/lift/office-1600.webp" srcset="images/web/lift/office-900.webp 900w, images/web/lift/office-1600.webp 1600w, images/web/lift/office-2400.webp 2400w" sizes="100vw" width="1600" height="904" alt="" loading="lazy" decoding="async"></picture>
     <picture class="scene scene--to"><source media="(max-width: 820px) and (orientation: portrait)" srcset="images/web/lift/apartment-phone.webp" width="720" height="1280"><img src="images/web/lift/apartment-1600.webp" srcset="images/web/lift/apartment-900.webp 900w, images/web/lift/apartment-1600.webp 1600w, images/web/lift/apartment-2400.webp 2400w" sizes="100vw" width="1600" height="904" alt="" loading="lazy" decoding="async"></picture>
-    <div class="door door--left"></div><div class="door door--right"></div>
+    <div class="door door--left"><picture><source media="(orientation: portrait)" srcset="images/web/lift/doors-tall-720.webp 720w, images/web/lift/doors-tall-1100.webp 1100w" sizes="100vw" width="1100" height="1949"><img src="images/web/lift/doors-wide-1280.webp" srcset="images/web/lift/doors-wide-1280.webp 1280w, images/web/lift/doors-wide-2200.webp 2200w" sizes="100vw" width="2200" height="1242" alt="" loading="lazy" decoding="async"></picture><span class="door__shine"></span></div><div class="door door--right"><picture><source media="(orientation: portrait)" srcset="images/web/lift/doors-tall-720.webp 720w, images/web/lift/doors-tall-1100.webp 1100w" sizes="100vw" width="1100" height="1949"><img src="images/web/lift/doors-wide-1280.webp" srcset="images/web/lift/doors-wide-1280.webp 1280w, images/web/lift/doors-wide-2200.webp 2200w" sizes="100vw" width="2200" height="1242" alt="" loading="lazy" decoding="async"></picture><span class="door__shine"></span></div>
   </div>
 </div>
 
@@ -422,7 +428,7 @@
   <div class="ride__stage">
     <picture class="scene scene--from"><source media="(max-width: 820px) and (orientation: portrait)" srcset="images/web/lift/apartment-phone.webp" width="720" height="1280"><img src="images/web/lift/apartment-1600.webp" srcset="images/web/lift/apartment-900.webp 900w, images/web/lift/apartment-1600.webp 1600w, images/web/lift/apartment-2400.webp 2400w" sizes="100vw" width="1600" height="904" alt="" loading="lazy" decoding="async"></picture>
     <picture class="scene scene--to"><source media="(max-width: 820px) and (orientation: portrait)" srcset="images/web/lift/commercial-phone.webp" width="720" height="1280"><img src="images/web/lift/commercial-1600.webp" srcset="images/web/lift/commercial-900.webp 900w, images/web/lift/commercial-1600.webp 1600w, images/web/lift/commercial-2400.webp 2400w" sizes="100vw" width="1600" height="904" alt="" loading="lazy" decoding="async"></picture>
-    <div class="door door--left"></div><div class="door door--right"></div>
+    <div class="door door--left"><picture><source media="(orientation: portrait)" srcset="images/web/lift/doors-tall-720.webp 720w, images/web/lift/doors-tall-1100.webp 1100w" sizes="100vw" width="1100" height="1949"><img src="images/web/lift/doors-wide-1280.webp" srcset="images/web/lift/doors-wide-1280.webp 1280w, images/web/lift/doors-wide-2200.webp 2200w" sizes="100vw" width="2200" height="1242" alt="" loading="lazy" decoding="async"></picture><span class="door__shine"></span></div><div class="door door--right"><picture><source media="(orientation: portrait)" srcset="images/web/lift/doors-tall-720.webp 720w, images/web/lift/doors-tall-1100.webp 1100w" sizes="100vw" width="1100" height="1949"><img src="images/web/lift/doors-wide-1280.webp" srcset="images/web/lift/doors-wide-1280.webp 1280w, images/web/lift/doors-wide-2200.webp 2200w" sizes="100vw" width="2200" height="1242" alt="" loading="lazy" decoding="async"></picture><span class="door__shine"></span></div>
   </div>
 </div>
 
@@ -460,7 +466,7 @@
   <div class="ride__stage">
     
     <picture class="scene scene--to"><source media="(max-width: 820px) and (orientation: portrait)" srcset="images/web/lift/street-phone.webp" width="720" height="1280"><img src="images/web/lift/street-1600.webp" srcset="images/web/lift/street-900.webp 900w, images/web/lift/street-1600.webp 1600w, images/web/lift/street-2400.webp 2400w" sizes="100vw" width="1600" height="904" alt="" loading="lazy" decoding="async"></picture>
-    <div class="door door--left"></div><div class="door door--right"></div>
+    <div class="door door--left"><picture><source media="(orientation: portrait)" srcset="images/web/lift/doors-tall-720.webp 720w, images/web/lift/doors-tall-1100.webp 1100w" sizes="100vw" width="1100" height="1949"><img src="images/web/lift/doors-wide-1280.webp" srcset="images/web/lift/doors-wide-1280.webp 1280w, images/web/lift/doors-wide-2200.webp 2200w" sizes="100vw" width="2200" height="1242" alt="" loading="lazy" decoding="async"></picture><span class="door__shine"></span></div><div class="door door--right"><picture><source media="(orientation: portrait)" srcset="images/web/lift/doors-tall-720.webp 720w, images/web/lift/doors-tall-1100.webp 1100w" sizes="100vw" width="1100" height="1949"><img src="images/web/lift/doors-wide-1280.webp" srcset="images/web/lift/doors-wide-1280.webp 1280w, images/web/lift/doors-wide-2200.webp 2200w" sizes="100vw" width="2200" height="1242" alt="" loading="lazy" decoding="async"></picture><span class="door__shine"></span></div>
   </div>
 </div>
 
@@ -602,6 +608,6 @@
   </div>
 </footer>
 
-<script src="js/lift.js?v=5" defer></script>
+<script src="js/lift.js?v=7" defer></script>
 </body>
 </html>

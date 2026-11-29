@@ -142,22 +142,37 @@ section[id],div[id]{scroll-margin-top:0;}
 .ride__stage{position:relative;overflow:hidden;height:62svh;}
 .facade{position:absolute;top:0;left:0;width:100%;}
 .facade img{width:100%;}
-.ride--descent .scene--to{opacity:0;}
 .clouds--part .cloud{width:90vw;height:46vh;background:radial-gradient(closest-side,rgba(255,240,228,.85),rgba(255,220,204,.4) 55%,rgba(255,220,204,0));}
 .cloud--left{top:8%;left:-24vw;}
 .cloud--right{top:22%;right:-28vw;}
-.door{position:absolute;top:0;bottom:0;width:50.5%;
-  background:
-    linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.22) 45%,rgba(255,255,255,0) 70%),
-    repeating-linear-gradient(90deg,#8d8a84 0 2px,#9a968f 2px 3px,#85827c 3px 5px,#928f88 5px 8px),
-    #8f8c85;}
-.door--left{left:0;border-right:2px solid #3b3a37;transform:translateX(-101%);}
-.door--right{right:0;border-left:2px solid #d9d5cc;transform:translateX(101%);}
+/* Doors: one photograph, split down its seam */
+.door{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;}
+.door picture img{position:absolute;top:0;width:200%;max-width:none;height:100%;object-fit:cover;}
+.door--left{left:0;transform:translateX(-102%);}
+.door--left picture img{left:0;}
+.door--right{right:0;transform:translateX(102%);}
+.door--right picture img{right:0;}
+/* depth: shade falling into the meeting edge, then a thin dark gap */
+.door::after{content:"";position:absolute;top:0;bottom:0;width:44px;pointer-events:none;}
+.door--left::after{right:0;background:linear-gradient(90deg,rgba(20,14,8,0),rgba(20,14,8,.38) 88%,rgba(8,6,4,.95) calc(100% - 2px),#050403);}
+.door--right::after{left:0;background:linear-gradient(270deg,rgba(20,14,8,0),rgba(20,14,8,.38) 88%,rgba(8,6,4,.95) calc(100% - 2px),#050403);}
+.door__shine{position:absolute;top:-10%;bottom:-10%;left:0;width:45%;opacity:0;pointer-events:none;background:linear-gradient(100deg,rgba(255,244,220,0),rgba(255,244,220,.34) 50%,rgba(255,244,220,0));}
 .ride--doors .scene--to{opacity:0;}
+
+/* The window portal */
+.portal{position:absolute;inset:0;overflow:hidden;background:var(--night);}
+.portal__win,.portal__glass,.portal__win img,.portal__glass img{position:absolute;inset:0;width:100%;height:100%;}
+.portal__win img,.portal__glass img{object-fit:cover;}
+.portal__room{position:absolute;inset:0;}
+.portal__sweep{position:absolute;top:0;left:0;width:0;height:0;display:none;pointer-events:none;background:linear-gradient(100deg,rgba(255,226,170,0),rgba(255,240,205,.75) 50%,rgba(255,226,170,0));}
+.portal__cloud{top:14%;left:0;width:95vw;height:70vh;opacity:0;background:radial-gradient(closest-side,rgba(255,244,234,.96),rgba(255,226,208,.62) 55%,rgba(255,220,204,0));}
+/* until the motion arrives the glass simply shows its reflection */
+.portal__glass{clip-path:inset(0 0 0 0);}
 @media (prefers-reduced-motion:no-preference){
   /* Desktop: the stage holds still while the scroll drives it */
   @media (min-width:821px){
-    .ride--descent{height:260svh;}
+    .ride--descent{height:330svh;}
+    .ride--descent .portal{transform:translateY(101%);}
     .ride--doors{height:200svh;}
     .ride__stage{position:sticky;top:0;height:100svh;}
     /* The next floor lies over the last screen of the ride, so its photo is never seen twice */
@@ -177,7 +192,12 @@ section[id],div[id]{scroll-margin-top:0;}
 }
 /* Phones: the facade is a short strip; the doors sit on the next floor and open onto it */
 @media (max-width:820px){
-  .ride--descent .scene--to{display:none;}
+  /* Phones: no facade ride, just the window opening onto the room */
+  .ride--descent .facade,.ride--descent .clouds{display:none;}
+  .ride--descent .ride__stage{height:calc(100vw * 908 / 900);}
+  #f18 .scene,#f18 .stage__pin::after{display:none;}
+  #f18 .stage__pin{min-height:0;background:var(--night);}
+  #f18 .stage__inner{padding-block:88px 40px;}
   .ride--doors{height:0;z-index:3;background:none;pointer-events:none;}
   .ride--doors .ride__stage{position:absolute;top:0;left:0;right:0;height:68svh;}
   .ride--doors .scene{display:none;}
@@ -195,6 +215,8 @@ section[id],div[id]{scroll-margin-top:0;}
 
 .stage__pin{position:relative;min-height:100svh;display:flex;align-items:center;overflow:clip;}
 .stage__pin::after,.band::after{content:"";position:absolute;inset:0;}
+.stage__pin::after{opacity:var(--shade,1);}
+.band::after{opacity:var(--shade,1);}
 .stage__pin::after{background:linear-gradient(90deg,rgba(20,22,26,.82) 0%,rgba(20,22,26,.5) 45%,rgba(20,22,26,.2) 100%);}
 .stage__inner{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:48px;align-items:center;padding-block:96px 48px;}
 #f1 .stage__inner{grid-template-columns:minmax(0,1fr) minmax(0,640px);}
@@ -348,6 +370,13 @@ section[id],div[id]{scroll-margin-top:0;}
 /* Reduced motion: still scenes, content only fades in */
 .fade{opacity:0;transition:opacity .6s ease !important;}
 .fade.is-in{opacity:1;}
+.fade.fade--quick{transition-duration:.35s !important;}
+@media (prefers-reduced-motion:reduce){
+  /* the portal becomes a plain fade from the window to the room */
+  .portal__glass,.portal__sweep,.portal__cloud{display:none;}
+  .portal__room{opacity:0;transition:opacity .8s ease;}
+  .ride--descent.is-in .portal__room{opacity:1;}
+}
 
 /* ---------------------------------------------------------------- smaller screens */
 @media (max-width:1000px){
@@ -379,7 +408,6 @@ section[id],div[id]{scroll-margin-top:0;}
   .finder{padding:14px;}
   .sentence{font-size:1.05rem;gap:8px;}
   .finder__go{width:100%;margin:4px 0 0;}
-  .ride--descent .ride__stage{height:56svh;}
   .band{height:68svh;}
   .band__inner{padding-bottom:28px;}
   .plate h2{font-size:2.6rem;}

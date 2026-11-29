@@ -103,13 +103,17 @@
       }
       if (y <= end || i === floors.length - 1) { number = floors[i].no; current = floors[i]; break; }
     }
+    if (held !== null) {
+      number = held;
+      floors.forEach(function (f) { if (f.no === held) current = f; });
+    }
     if (number !== shown) { shown = number; show(number); }
     if (current !== atFloor) {
       atFloor = current;
       $("liftName").textContent = current.name;
       floors.forEach(function (f) { f.link.setAttribute("aria-current", f === current ? "true" : "false"); });
     }
-    if (number === current.no && current.dinged !== true) {
+    if (held === null && number === current.no && current.dinged !== true) {
       floors.forEach(function (f) { f.dinged = false; });
       current.dinged = true;
       ding();
@@ -121,6 +125,16 @@
       moving = setTimeout(function () { lift.classList.remove("is-moving"); }, 220);
       lastY = y;
     }
+  };
+  // While the doors are shut the display already shows the next floor, and dings.
+  var held = null;
+  window.liftHold = function (no) {
+    if (no === held) return;
+    held = no;
+    measure();
+    if (no === null) return;
+    floors.forEach(function (f) { f.dinged = f.no === no; });
+    ding();
   };
   var queued = false;
   var onScroll = function () {
@@ -278,6 +292,12 @@
       all(CONTENT).forEach(function (el) {
         if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add("fade"); io.observe(el); }
       });
+      // Instead of doors, the next floor fades in quickly.
+      all("#f18 .stage__pin, #f12 .band, #f8 .band, #f1 .stage__pin, #f0 .band").forEach(function (el) {
+        el.classList.add("fade", "fade--quick");
+        io.observe(el);
+      });
+      io.observe(document.querySelector(".ride--descent"));
     }
     return;
   }
@@ -288,7 +308,7 @@
     signs.forEach(function (name) { window.removeEventListener(name, loadMotion); });
     var files = ["vendor/gsap.min.js", "vendor/ScrollTrigger.min.js"];
     if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) files.push("vendor/lenis.min.js");
-    files.push("js/lift-motion.js?v=4");
+    files.push("js/lift-motion.js?v=6");
     files.forEach(function (src) {
       var s = document.createElement("script");
       s.src = src;
