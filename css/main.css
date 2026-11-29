@@ -45,7 +45,7 @@ section[id]{scroll-margin-top:8px;}
 .skip:focus{top:12px;}
 .wrap{width:100%;max-width:1328px;margin-inline:auto;padding-inline:24px;}
 
-/* Icons: reserve space before Lucide replaces the placeholder */
+/* Icons (Lucide, inline) */
 .icon{display:inline-block;flex-shrink:0;width:24px;height:24px;vertical-align:middle;}
 .icon--sm{width:18px;height:18px;}
 .icon--lg{width:32px;height:32px;}
@@ -114,6 +114,7 @@ section[id]{scroll-margin-top:8px;}
 .street__home--flat{height:92%;}
 .street__home--lake{height:80%;}
 .street__photo{position:absolute;inset:0;overflow:hidden;border-radius:4px 4px 0 0;background:var(--stone);}
+.street__photo picture{display:contents;}
 .street__photo img{width:100%;height:100%;object-fit:cover;}
 .street__home--flat img{object-position:40% 50%;}
 .street__home--lake img{object-position:72% 50%;}
@@ -279,10 +280,15 @@ section[id]{scroll-margin-top:8px;}
 .to-top{position:fixed;right:16px;bottom:16px;z-index:900;display:grid;place-items:center;width:48px;height:48px;border-radius:10px;background:var(--ink);color:#fff;border:1px solid #fff6;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s ease;}
 .to-top.is-visible{opacity:1;visibility:visible;}
 
-/* Parallax needs a little spare photo; only when motion runs */
-.motion [data-parallax] img{height:112%;margin-top:-6%;will-change:transform;}
-.motion .street__photo img{height:112%;margin-top:0;position:relative;top:-6%;}
-.motion .card__media img,.motion .service__media img,.motion .featured__media img,.motion .viewing__media img{height:112%;margin-top:0;position:relative;top:-6%;}
+/* Motion. Photos carry a little spare height for the parallax; the three homes
+   rise from the ground line on arrival without waiting for any script. */
+@media (prefers-reduced-motion:no-preference){
+  .street__photo img,.card__media img,.service__media img,.featured__media img,.viewing__media img{height:112%;position:relative;top:-6%;}
+  .street__home{animation:rise .8s cubic-bezier(.215,.61,.355,1) backwards;}
+  .street__home--house{animation-delay:.09s;}
+  .street__home--lake{animation-delay:.18s;}
+}
+@keyframes rise{from{transform:translateY(56px);}to{transform:none;}}
 
 /* ---------------------------------------------------------------- responsive */
 @media (max-width:1100px){

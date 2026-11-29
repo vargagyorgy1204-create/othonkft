@@ -4,8 +4,6 @@
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (id) { return document.getElementById(id); };
 
-  // Lucide (deferred before this file): size comes from the .icon classes.
-  if (window.lucide) lucide.createIcons({ attrs: { "stroke-width": 1.75 } });
 
   $("year").textContent = new Date().getFullYear();
 
@@ -35,7 +33,8 @@
     link.addEventListener("click", function () { if (isOpen()) setMenu(false, false); });
   });
   drawerQuery.addEventListener("change", function () { setMenu(false, false); });
-  setMenu(false, false);
+  // On load only the closed drawer needs marking; a full setMenu would restyle the whole page.
+  nav.inert = drawerQuery.matches;
 
   /* Back to top */
   var toTop = $("toTop");
@@ -169,5 +168,25 @@
     $("calcResult").textContent = Math.round(payment).toLocaleString("hu-HU") + " Ft";
   };
   inputs.forEach(function (el) { el.addEventListener("input", updateCalc); });
-  updateCalc();
+  // The browser may restore earlier values on reload.
+  if (inputs.some(function (el) { return el.value !== el.defaultValue; })) updateCalc();
+
+  /* Scroll motion is fetched on the first sign of a visitor, so it never delays the first view.
+     The hero's own entrance is plain CSS. */
+  if (!reduceMotion) {
+    var signs = ["pointerdown", "pointermove", "touchstart", "wheel", "scroll", "keydown"];
+    var loadMotion = function () {
+      signs.forEach(function (name) { window.removeEventListener(name, loadMotion); });
+      var files = ["vendor/gsap.min.js", "vendor/ScrollTrigger.min.js"];
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) files.push("vendor/lenis.min.js");
+      files.push("js/motion.js?v=3");
+      files.forEach(function (src) {
+        var s = document.createElement("script");
+        s.src = src;
+        s.async = false; // keep order
+        document.body.appendChild(s);
+      });
+    };
+    signs.forEach(function (name) { window.addEventListener(name, loadMotion, { passive: true }); });
+  }
 })();

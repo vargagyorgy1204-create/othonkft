@@ -28,17 +28,29 @@
 
   // Rise: clipped at its own baseline, moving up into place. The negative
   // insets in the end state keep focus rings from being cut off.
+  // This file arrives after the page is on screen, so whatever is already
+  // visible stays put and only replays when the visitor comes back to it.
   var seen = new Map();
   gsap.utils.toArray("[data-rise]").forEach(function (el) {
     var i = seen.get(el.parentElement) || 0;
     seen.set(el.parentElement, i + 1);
-    gsap.fromTo(el,
+    var tween = gsap.fromTo(el,
       { y: 40, clipPath: "inset(100% -24px 0px -24px)" },
       {
         y: 0, clipPath: "inset(-24px -24px -24px -24px)",
-        duration: DURATION, ease: EASE, delay: (i % 4) * STEP,
-        scrollTrigger: { trigger: el, start: "top 96%", end: "bottom 4%", toggleActions: "play none restart reset" }
+        duration: DURATION, ease: EASE, delay: (i % 4) * STEP, paused: true, immediateRender: false
       });
+    if (el.getBoundingClientRect().top < window.innerHeight) tween.progress(1);
+    else tween.progress(0);
+    // The hero's CSS entrance would otherwise override the transform.
+    el.style.animation = "none";
+    ScrollTrigger.create({
+      trigger: el, start: "top 96%", end: "bottom 4%",
+      onEnter: function () { tween.play(); },
+      onEnterBack: function () { tween.restart(true); },
+      onLeaveBack: function () { tween.pause(0); }
+    });
+    el.addEventListener("focusin", function () { tween.progress(1); });
   });
 
   // Parallax: three speeds, never more than the spare 6% of the photo.
@@ -46,19 +58,12 @@
     var photo = frame.querySelector("img");
     if (!photo) return;
     var shift = [2.5, 4, 5][i % 3];
-    gsap.fromTo(photo, { yPercent: -shift }, {
+    var aboveFold = frame.getBoundingClientRect().top + window.scrollY < window.innerHeight;
+    gsap.fromTo(photo, { yPercent: aboveFold ? 0 : -shift }, {
       yPercent: shift, ease: "none",
-      scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: true }
+      scrollTrigger: { trigger: frame, start: aboveFold ? 0 : "top bottom", end: "bottom top", scrub: true }
     });
   });
 
-  // Keyboard users must never land on something still below its ground line.
-  document.addEventListener("focusin", function (e) {
-    var host = e.target.closest("[data-rise]");
-    if (!host) return;
-    gsap.getTweensOf(host).forEach(function (t) { t.progress(1); });
-  });
-
   document.addEventListener("layout-changed", function () { ScrollTrigger.refresh(); });
-  window.addEventListener("load", function () { ScrollTrigger.refresh(); });
 })();

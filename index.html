@@ -24,8 +24,9 @@
 <link rel="preload" href="fonts/bricolage-grotesque-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" imagesrcset="images/web/otthon-lakas-480.webp 480w, images/web/otthon-lakas-900.webp 900w, images/web/otthon-lakas-1200.webp 1200w" imagesizes="(max-width: 940px) 92vw, 520px" fetchpriority="high">
-<link rel="stylesheet" href="css/main.css?v=2">
+<link rel="preload" as="image" href="images/web/otthon-lakas-phone.webp" media="(max-width: 640px)" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 641px)" imagesrcset="images/web/otthon-lakas-480.webp 480w, images/web/otthon-lakas-900.webp 900w, images/web/otthon-lakas-1200.webp 1200w" imagesizes="(max-width: 940px) 92vw, 520px" fetchpriority="high">
+<link rel="stylesheet" href="css/main.css?v=5">
 </head>
 <body>
 
@@ -40,10 +41,10 @@
 
 <header class="header">
   <div class="wrap header__inner">
-    <a href="#fooldal" class="brand"><span class="brand__mark"><i data-lucide="door-open" class="icon" aria-hidden="true"></i></span><span class="brand__name">Othon Kft.</span></a>
+    <a href="#fooldal" class="brand"><span class="brand__mark"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 21H2" /><path d="M10 3H7a2 2 0 00-2 2v16" /><path d="M14 12h.01" /><path d="M19 21V5a2 2 0 00-1.675-1.974l-6.163-1.013A1 1 0 0010 3v18a1 1 0 001.124.992z" /><path d="M22 21h-3" /></svg></span><span class="brand__name">Othon Kft.</span></a>
     <div class="nav-backdrop" id="navBackdrop"></div>
     <nav class="nav" id="mainNav" aria-label="Fő navigáció">
-      <button class="nav__close" id="navClose" type="button" aria-label="Menü bezárása"><i data-lucide="x" class="icon" aria-hidden="true"></i></button>
+      <button class="nav__close" id="navClose" type="button" aria-label="Menü bezárása"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
       <a href="#fooldal">Főoldal</a>
       <a href="#ingatlanok">Ingatlanok</a>
       <a href="#exkluziv">Exkluzív</a>
@@ -52,7 +53,7 @@
     </nav>
     <div class="header__actions">
       <a href="#kapcsolat" class="btn btn--line header__cta">Kapcsolat</a>
-      <button class="hamburger" id="hamburger" type="button" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="mainNav"><i data-lucide="menu" class="icon" aria-hidden="true"></i></button>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="mainNav"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg></button>
     </div>
   </div>
 </header>
@@ -86,19 +87,19 @@
         <span class="sentence__price">legfeljebb
           <input name="price" type="text" inputmode="decimal" placeholder="összeg" size="5" autocomplete="off" aria-label="Legmagasabb ár, millió forint">
           <span class="unit-sale">millió forintért.</span><span class="unit-rent">ezer forintért havonta.</span></span>
-        <button class="btn btn--ink finder__go" type="submit"><i data-lucide="search" class="icon icon--sm" aria-hidden="true"></i>Keresés</button>
+        <button class="btn btn--ink finder__go" type="submit"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>Keresés</button>
       </p>
     </form>
 
     <div class="street">
       <button type="button" class="street__home street__home--flat" data-search-type="lakas" data-search-loc="" data-rise>
-        <span class="street__photo" data-parallax><img src="images/web/otthon-lakas-480.webp" srcset="images/web/otthon-lakas-480.webp 480w, images/web/otthon-lakas-900.webp 900w, images/web/otthon-lakas-1200.webp 1200w" sizes="(max-width: 940px) 92vw, 520px" width="1200" height="900" alt="" fetchpriority="high"></span><span class="street__label">Lakás a városban</span>
+        <span class="street__photo" data-parallax><picture><source media="(max-width: 640px)" srcset="images/web/otthon-lakas-phone.webp" width="750" height="300"><img src="images/web/otthon-lakas-480.webp" srcset="images/web/otthon-lakas-480.webp 480w, images/web/otthon-lakas-900.webp 900w, images/web/otthon-lakas-1200.webp 1200w" sizes="(max-width: 940px) 92vw, 520px" width="1200" height="900" alt="" fetchpriority="high"></picture></span><span class="street__label">Lakás a városban</span>
       </button>
       <button type="button" class="street__home street__home--house" data-search-type="haz" data-search-loc="" data-rise>
-        <span class="street__photo" data-parallax><img src="images/web/otthon-haz-480.webp" srcset="images/web/otthon-haz-480.webp 480w, images/web/otthon-haz-900.webp 900w, images/web/otthon-haz-1200.webp 1200w" sizes="(max-width: 940px) 92vw, 520px" width="1200" height="900" alt="" decoding="async"></span><span class="street__label">Családi ház</span>
+        <span class="street__photo" data-parallax><picture><source media="(max-width: 640px)" srcset="images/web/otthon-haz-phone.webp" width="750" height="300"><img src="images/web/otthon-haz-480.webp" srcset="images/web/otthon-haz-480.webp 480w, images/web/otthon-haz-900.webp 900w, images/web/otthon-haz-1200.webp 1200w" sizes="(max-width: 940px) 92vw, 520px" width="1200" height="900" alt="" decoding="async"></picture></span><span class="street__label">Családi ház</span>
       </button>
       <button type="button" class="street__home street__home--lake" data-search-type="" data-search-loc="Balaton" data-rise>
-        <span class="street__photo" data-parallax><img src="images/web/otthon-nyaralo-480.webp" srcset="images/web/otthon-nyaralo-480.webp 480w, images/web/otthon-nyaralo-900.webp 900w, images/web/otthon-nyaralo-1200.webp 1200w" sizes="(max-width: 940px) 92vw, 520px" width="1200" height="900" alt="" decoding="async"></span><span class="street__label">Otthon a Balatonnál</span>
+        <span class="street__photo" data-parallax><picture><source media="(max-width: 640px)" srcset="images/web/otthon-nyaralo-phone.webp" width="750" height="300"><img src="images/web/otthon-nyaralo-480.webp" srcset="images/web/otthon-nyaralo-480.webp 480w, images/web/otthon-nyaralo-900.webp 900w, images/web/otthon-nyaralo-1200.webp 1200w" sizes="(max-width: 940px) 92vw, 520px" width="1200" height="900" alt="" decoding="async"></picture></span><span class="street__label">Otthon a Balatonnál</span>
       </button>
     </div>
 
@@ -122,15 +123,15 @@
         <div class="card__media" data-parallax>
           <img src="images/web/lakas-loft-440.webp" srcset="images/web/lakas-loft-440.webp 440w, images/web/lakas-loft-800.webp 800w" sizes="(max-width: 640px) 90vw, (max-width: 980px) 45vw, 400px" width="800" height="600" alt="Világos nappali kanapéval, étkezőasztallal és növényekkel" loading="lazy" decoding="async">
           <span class="badge">Kiadó</span>
-          <button type="button" class="like" aria-pressed="false" aria-label="Kedvencekhez adás: Design loft a belvárosban"><i data-lucide="heart" class="icon icon--sm" aria-hidden="true"></i></button>
+          <button type="button" class="like" aria-pressed="false" aria-label="Kedvencekhez adás: Design loft a belvárosban"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg></button>
         </div>
         <div class="card__body">
           <h3>Design loft a belvárosban</h3>
-          <p class="card__loc"><i data-lucide="map-pin" class="icon icon--sm" aria-hidden="true"></i>Budapest, VI. kerület</p>
+          <p class="card__loc"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>Budapest, VI. kerület</p>
           <ul class="card__specs">
-            <li><i data-lucide="bed-double" class="icon icon--sm" aria-hidden="true"></i>2 hálószoba</li>
-            <li><i data-lucide="bath" class="icon icon--sm" aria-hidden="true"></i>1 fürdő</li>
-            <li><i data-lucide="maximize-2" class="icon icon--sm" aria-hidden="true"></i>85 m²</li>
+            <li><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8" /><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" /><path d="M12 4v6" /><path d="M2 18h20" /></svg>2 hálószoba</li>
+            <li><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4 8 6" /><path d="M17 19v2" /><path d="M2 12h20" /><path d="M7 19v2" /><path d="M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5" /></svg>1 fürdő</li>
+            <li><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" /><path d="m21 3-7 7" /><path d="m3 21 7-7" /><path d="M9 21H3v-6" /></svg>85 m²</li>
           </ul>
           <div class="card__foot">
             <p class="card__price">480 E Ft<span>/hó</span></p>
@@ -140,17 +141,17 @@
       </article>
       <article class="card" data-tags="elado villa" data-price="210" data-rise>
         <div class="card__media">
-          <div class="ph" role="img" aria-label="Fotó hamarosan: Balatoni villa panorámával"><i data-lucide="image" class="icon icon--lg" aria-hidden="true"></i><span>Fotó hamarosan</span></div>
+          <div class="ph" role="img" aria-label="Fotó hamarosan: Balatoni villa panorámával"><svg class="icon icon--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg><span>Fotó hamarosan</span></div>
           <span class="badge badge--sale">Eladó</span>
-          <button type="button" class="like" aria-pressed="false" aria-label="Kedvencekhez adás: Balatoni villa panorámával"><i data-lucide="heart" class="icon icon--sm" aria-hidden="true"></i></button>
+          <button type="button" class="like" aria-pressed="false" aria-label="Kedvencekhez adás: Balatoni villa panorámával"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg></button>
         </div>
         <div class="card__body">
           <h3>Balatoni villa panorámával</h3>
-          <p class="card__loc"><i data-lucide="map-pin" class="icon icon--sm" aria-hidden="true"></i>Balatonfüred</p>
+          <p class="card__loc"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>Balatonfüred</p>
           <ul class="card__specs">
-            <li><i data-lucide="bed-double" class="icon icon--sm" aria-hidden="true"></i>6 hálószoba</li>
-            <li><i data-lucide="bath" class="icon icon--sm" aria-hidden="true"></i>4 fürdő</li>
-            <li><i data-lucide="maximize-2" class="icon icon--sm" aria-hidden="true"></i>320 m²</li>
+            <li><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8" /><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" /><path d="M12 4v6" /><path d="M2 18h20" /></svg>6 hálószoba</li>
+            <li><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4 8 6" /><path d="M17 19v2" /><path d="M2 12h20" /><path d="M7 19v2" /><path d="M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5" /></svg>4 fürdő</li>
+            <li><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" /><path d="m21 3-7 7" /><path d="m3 21 7-7" /><path d="M9 21H3v-6" /></svg>320 m²</li>
           </ul>
           <div class="card__foot">
             <p class="card__price">210 M Ft</p>
@@ -162,15 +163,15 @@
         <div class="card__media" data-parallax>
           <img src="images/web/lakas-ujepitesu-440.webp" srcset="images/web/lakas-ujepitesu-440.webp 440w, images/web/lakas-ujepitesu-800.webp 800w" sizes="(max-width: 640px) 90vw, (max-width: 980px) 45vw, 400px" width="800" height="600" alt="Modern, többemeletes társasház erkélyekkel" loading="lazy" decoding="async">
           <span class="badge badge--sale">Eladó</span>
-          <button type="button" class="like" aria-pressed="false" aria-label="Kedvencekhez adás: Új építésű lakás a belvárosban"><i data-lucide="heart" class="icon icon--sm" aria-hidden="true"></i></button>
+          <button type="button" class="like" aria-pressed="false" aria-label="Kedvencekhez adás: Új építésű lakás a belvárosban"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg></button>
         </div>
         <div class="card__body">
           <h3>Új építésű lakás a belvárosban</h3>
-          <p class="card__loc"><i data-lucide="map-pin" class="icon icon--sm" aria-hidden="true"></i>Debrecen</p>
+          <p class="card__loc"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>Debrecen</p>
           <ul class="card__specs">
-            <li><i data-lucide="bed-double" class="icon icon--sm" aria-hidden="true"></i>3 hálószoba</li>
-            <li><i data-lucide="bath" class="icon icon--sm" aria-hidden="true"></i>2 fürdő</li>
-            <li><i data-lucide="maximize-2" class="icon icon--sm" aria-hidden="true"></i>78 m²</li>
+            <li><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8" /><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" /><path d="M12 4v6" /><path d="M2 18h20" /></svg>3 hálószoba</li>
+            <li><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4 8 6" /><path d="M17 19v2" /><path d="M2 12h20" /><path d="M7 19v2" /><path d="M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5" /></svg>2 fürdő</li>
+            <li><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" /><path d="m21 3-7 7" /><path d="m3 21 7-7" /><path d="M9 21H3v-6" /></svg>78 m²</li>
           </ul>
           <div class="card__foot">
             <p class="card__price">62 M Ft</p>
@@ -182,15 +183,15 @@
         <div class="card__media" data-parallax>
           <img src="images/web/lakas-tarsashazi-440.webp" srcset="images/web/lakas-tarsashazi-440.webp 440w, images/web/lakas-tarsashazi-800.webp 800w" sizes="(max-width: 640px) 90vw, (max-width: 980px) 45vw, 400px" width="800" height="600" alt="Nappali étkezővel, piros fotellel és nagy ablakkal" loading="lazy" decoding="async">
           <span class="badge">Kiadó</span>
-          <button type="button" class="like" aria-pressed="false" aria-label="Kedvencekhez adás: Elegáns társasházi lakás"><i data-lucide="heart" class="icon icon--sm" aria-hidden="true"></i></button>
+          <button type="button" class="like" aria-pressed="false" aria-label="Kedvencekhez adás: Elegáns társasházi lakás"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg></button>
         </div>
         <div class="card__body">
           <h3>Elegáns társasházi lakás</h3>
-          <p class="card__loc"><i data-lucide="map-pin" class="icon icon--sm" aria-hidden="true"></i>Budapest, II. kerület</p>
+          <p class="card__loc"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>Budapest, II. kerület</p>
           <ul class="card__specs">
-            <li><i data-lucide="bed-double" class="icon icon--sm" aria-hidden="true"></i>2 hálószoba</li>
-            <li><i data-lucide="bath" class="icon icon--sm" aria-hidden="true"></i>1 fürdő</li>
-            <li><i data-lucide="maximize-2" class="icon icon--sm" aria-hidden="true"></i>68 m²</li>
+            <li><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8" /><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" /><path d="M12 4v6" /><path d="M2 18h20" /></svg>2 hálószoba</li>
+            <li><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4 8 6" /><path d="M17 19v2" /><path d="M2 12h20" /><path d="M7 19v2" /><path d="M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5" /></svg>1 fürdő</li>
+            <li><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" /><path d="m21 3-7 7" /><path d="m3 21 7-7" /><path d="M9 21H3v-6" /></svg>68 m²</li>
           </ul>
           <div class="card__foot">
             <p class="card__price">350 E Ft<span>/hó</span></p>
@@ -200,17 +201,17 @@
       </article>
       <article class="card" data-tags="elado haz" data-price="98" data-rise>
         <div class="card__media">
-          <div class="ph" role="img" aria-label="Fotó hamarosan: Családi ház kertes udvarral"><i data-lucide="image" class="icon icon--lg" aria-hidden="true"></i><span>Fotó hamarosan</span></div>
+          <div class="ph" role="img" aria-label="Fotó hamarosan: Családi ház kertes udvarral"><svg class="icon icon--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg><span>Fotó hamarosan</span></div>
           <span class="badge badge--sale">Eladó</span>
-          <button type="button" class="like" aria-pressed="false" aria-label="Kedvencekhez adás: Családi ház kertes udvarral"><i data-lucide="heart" class="icon icon--sm" aria-hidden="true"></i></button>
+          <button type="button" class="like" aria-pressed="false" aria-label="Kedvencekhez adás: Családi ház kertes udvarral"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg></button>
         </div>
         <div class="card__body">
           <h3>Családi ház kertes udvarral</h3>
-          <p class="card__loc"><i data-lucide="map-pin" class="icon icon--sm" aria-hidden="true"></i>Szeged</p>
+          <p class="card__loc"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>Szeged</p>
           <ul class="card__specs">
-            <li><i data-lucide="bed-double" class="icon icon--sm" aria-hidden="true"></i>4 hálószoba</li>
-            <li><i data-lucide="bath" class="icon icon--sm" aria-hidden="true"></i>2 fürdő</li>
-            <li><i data-lucide="maximize-2" class="icon icon--sm" aria-hidden="true"></i>165 m²</li>
+            <li><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8" /><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" /><path d="M12 4v6" /><path d="M2 18h20" /></svg>4 hálószoba</li>
+            <li><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4 8 6" /><path d="M17 19v2" /><path d="M2 12h20" /><path d="M7 19v2" /><path d="M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5" /></svg>2 fürdő</li>
+            <li><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" /><path d="m21 3-7 7" /><path d="m3 21 7-7" /><path d="M9 21H3v-6" /></svg>165 m²</li>
           </ul>
           <div class="card__foot">
             <p class="card__price">98 M Ft</p>
@@ -222,15 +223,15 @@
         <div class="card__media" data-parallax>
           <img src="images/web/nyaralo-listing-440.webp" srcset="images/web/nyaralo-listing-440.webp 440w, images/web/nyaralo-listing-800.webp 800w" sizes="(max-width: 640px) 90vw, (max-width: 980px) 45vw, 400px" width="800" height="600" alt="Kivilágított, meredek tetős nyaraló kerttel este" loading="lazy" decoding="async">
           <span class="badge">Kiadó</span>
-          <button type="button" class="like" aria-pressed="false" aria-label="Kedvencekhez adás: Modern nyaraló a Balatonnál"><i data-lucide="heart" class="icon icon--sm" aria-hidden="true"></i></button>
+          <button type="button" class="like" aria-pressed="false" aria-label="Kedvencekhez adás: Modern nyaraló a Balatonnál"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg></button>
         </div>
         <div class="card__body">
           <h3>Modern nyaraló a Balatonnál</h3>
-          <p class="card__loc"><i data-lucide="map-pin" class="icon icon--sm" aria-hidden="true"></i>Siófok</p>
+          <p class="card__loc"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>Siófok</p>
           <ul class="card__specs">
-            <li><i data-lucide="bed-double" class="icon icon--sm" aria-hidden="true"></i>3 hálószoba</li>
-            <li><i data-lucide="bath" class="icon icon--sm" aria-hidden="true"></i>2 fürdő</li>
-            <li><i data-lucide="maximize-2" class="icon icon--sm" aria-hidden="true"></i>110 m²</li>
+            <li><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8" /><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" /><path d="M12 4v6" /><path d="M2 18h20" /></svg>3 hálószoba</li>
+            <li><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4 8 6" /><path d="M17 19v2" /><path d="M2 12h20" /><path d="M7 19v2" /><path d="M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5" /></svg>2 fürdő</li>
+            <li><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" /><path d="m21 3-7 7" /><path d="m3 21 7-7" /><path d="M9 21H3v-6" /></svg>110 m²</li>
           </ul>
           <div class="card__foot">
             <p class="card__price">620 E Ft<span>/hó</span></p>
@@ -247,7 +248,7 @@
   <div class="wrap featured">
     <div class="featured__media" data-parallax data-rise>
       <img src="images/web/villa-budapest-640.webp" srcset="images/web/villa-budapest-640.webp 640w, images/web/villa-budapest-1200.webp 1200w" sizes="(max-width: 800px) 92vw, 720px" width="1200" height="800" alt="Modern, fehér villa medencével és kerttel" loading="lazy" decoding="async">
-      <button type="button" class="like" aria-pressed="false" aria-label="Kedvencekhez adás: Modern építészetű luxusvilla"><i data-lucide="heart" class="icon icon--sm" aria-hidden="true"></i></button>
+      <button type="button" class="like" aria-pressed="false" aria-label="Kedvencekhez adás: Modern építészetű luxusvilla"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg></button>
     </div>
     <div class="featured__text" data-rise>
       <h2 id="h-exkluziv">Exkluzív ajánlatunk</h2>
@@ -268,23 +269,23 @@
     <div class="head" data-rise><h2 id="h-szolg">Miért az Othon Kft.</h2><p>Otthonvásárlás egyszerűen és megbízhatóan.</p></div>
     <div class="services">
       <article class="service" data-rise>
-        <div class="service__media"><div class="ph" role="img" aria-label="Fotó hamarosan: Okos keresés"><i data-lucide="image" class="icon icon--lg" aria-hidden="true"></i><span>Fotó hamarosan</span></div></div>
-        <h3><i data-lucide="search" class="icon icon--sm" aria-hidden="true"></i>Okos keresés</h3>
+        <div class="service__media"><div class="ph" role="img" aria-label="Fotó hamarosan: Okos keresés"><svg class="icon icon--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg><span>Fotó hamarosan</span></div></div>
+        <h3><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>Okos keresés</h3>
         <p>Testreszabott szűrők és pontos piaci adatok segítenek gyorsan megtalálni az Ön igényeihez illő otthont.</p>
       </article>
       <article class="service" data-rise>
-        <div class="service__media"><div class="ph" role="img" aria-label="Fotó hamarosan: Szakértő ügynökök"><i data-lucide="image" class="icon icon--lg" aria-hidden="true"></i><span>Fotó hamarosan</span></div></div>
-        <h3><i data-lucide="users" class="icon icon--sm" aria-hidden="true"></i>Szakértő ügynökök</h3>
+        <div class="service__media"><div class="ph" role="img" aria-label="Fotó hamarosan: Szakértő ügynökök"><svg class="icon icon--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg><span>Fotó hamarosan</span></div></div>
+        <h3><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg>Szakértő ügynökök</h3>
         <p>Több mint 10 év tapasztalattal rendelkező tanácsadóink minden lépésnél az Ön érdekeit képviselik.</p>
       </article>
       <article class="service" data-rise>
-        <div class="service__media"><div class="ph" role="img" aria-label="Fotó hamarosan: Reális árazás"><i data-lucide="image" class="icon icon--lg" aria-hidden="true"></i><span>Fotó hamarosan</span></div></div>
-        <h3><i data-lucide="tags" class="icon icon--sm" aria-hidden="true"></i>Reális árazás</h3>
+        <div class="service__media"><div class="ph" role="img" aria-label="Fotó hamarosan: Reális árazás"><svg class="icon icon--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg><span>Fotó hamarosan</span></div></div>
+        <h3><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.172 2a2 2 0 0 1 1.414.586l6.71 6.71a2.4 2.4 0 0 1 0 3.408l-4.592 4.592a2.4 2.4 0 0 1-3.408 0l-6.71-6.71A2 2 0 0 1 6 9.172V3a1 1 0 0 1 1-1z" /><path d="M2 7v6.172a2 2 0 0 0 .586 1.414l6.71 6.71a2.4 2.4 0 0 0 3.191.193" /><circle cx="10.5" cy="6.5" r=".5" fill="currentColor" /></svg>Reális árazás</h3>
         <p>Naprakész piaci elemzés és tárgyalási tapasztalat segít, hogy Ön megalapozott döntést hozhasson.</p>
       </article>
       <article class="service" data-rise>
         <div class="service__media" data-parallax><img src="images/web/szolgaltatas-biztonsag-400.webp" srcset="images/web/szolgaltatas-biztonsag-400.webp 400w, images/web/szolgaltatas-biztonsag-700.webp 700w" sizes="(max-width: 640px) 90vw, 300px" width="700" height="467" alt="Házmakett kulccsal egy asztalon" loading="lazy" decoding="async"></div>
-        <h3><i data-lucide="shield-check" class="icon icon--sm" aria-hidden="true"></i>Biztonságos folyamat</h3>
+        <h3><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg>Biztonságos folyamat</h3>
         <p>Átlátható szerződések és jogi háttértámogatás, hogy Ön nyugodtan dönthessen.</p>
       </article>
     </div>
@@ -347,27 +348,27 @@
     <div class="head" data-rise><h2 id="h-velemeny">Elégedett ügyfeleink</h2><p>Ügyfeleink mondták.</p></div>
     <div class="reviews">
       <figure class="review" data-rise>
-        <div class="review__top"><span class="stars" role="img" aria-label="5 csillagos értékelés"><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i></span><span class="review__tag">Ingatlanvásárlás</span></div>
+        <div class="review__top"><span class="stars" role="img" aria-label="5 csillagos értékelés"><svg class="icon icon--sm icon--fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="icon icon--sm icon--fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="icon icon--sm icon--fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="icon icon--sm icon--fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="icon icon--sm icon--fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg></span><span class="review__tag">Ingatlanvásárlás</span></div>
         <blockquote>„Az Othon Kft. gyorsan és stresszmentesen segített új otthonra találnunk, pontosan olyanra, amiről álmodtunk.”</blockquote>
         <figcaption><span class="initials" aria-hidden="true">KR</span><span><strong>Kovács Róbert</strong>Vevő, Budapest, <time datetime="2026-08-14">2026. augusztus 14.</time></span></figcaption>
       </figure>
       <figure class="review" data-rise>
-        <div class="review__top"><span class="stars" role="img" aria-label="5 csillagos értékelés"><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i></span><span class="review__tag">Lakáseladás</span></div>
+        <div class="review__top"><span class="stars" role="img" aria-label="5 csillagos értékelés"><svg class="icon icon--sm icon--fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="icon icon--sm icon--fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="icon icon--sm icon--fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="icon icon--sm icon--fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="icon icon--sm icon--fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg></span><span class="review__tag">Lakáseladás</span></div>
         <blockquote>„Fantasztikus élmény volt velük dolgozni! Az ingatlan eladása mindössze 2 hetet vett igénybe a vártnál magasabb áron.”</blockquote>
         <figcaption><span class="initials" aria-hidden="true">NE</span><span><strong>Nagy Eszter</strong>Eladó, Győr, <time datetime="2026-08-02">2026. augusztus 2.</time></span></figcaption>
       </figure>
       <figure class="review" data-rise>
-        <div class="review__top"><span class="stars" role="img" aria-label="5 csillagos értékelés"><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i></span><span class="review__tag">Befektetési tanácsadás</span></div>
+        <div class="review__top"><span class="stars" role="img" aria-label="5 csillagos értékelés"><svg class="icon icon--sm icon--fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="icon icon--sm icon--fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="icon icon--sm icon--fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="icon icon--sm icon--fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="icon icon--sm icon--fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg></span><span class="review__tag">Befektetési tanácsadás</span></div>
         <blockquote>„Befektetőként kiemelten fontos számomra a megbízhatóság és a pontos piaci elemzés. Csak ajánlani tudom őket!”</blockquote>
         <figcaption><span class="initials" aria-hidden="true">TB</span><span><strong>Tóth Bence</strong>Befektető, Szeged, <time datetime="2026-07-28">2026. július 28.</time></span></figcaption>
       </figure>
       <figure class="review" data-rise>
-        <div class="review__top"><span class="stars" role="img" aria-label="5 csillagos értékelés"><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i></span><span class="review__tag">Projektmenedzsment</span></div>
+        <div class="review__top"><span class="stars" role="img" aria-label="5 csillagos értékelés"><svg class="icon icon--sm icon--fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="icon icon--sm icon--fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="icon icon--sm icon--fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="icon icon--sm icon--fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="icon icon--sm icon--fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg></span><span class="review__tag">Projektmenedzsment</span></div>
         <blockquote>„Nagyon alapos és figyelmes kiszolgálásban volt részünk. Az építészeti tanácsadásuk rengeteg pénzt spórolt meg nekünk.”</blockquote>
         <figcaption><span class="initials" aria-hidden="true">SA</span><span><strong>Szabó Anna</strong>Építész, Pécs, <time datetime="2026-07-19">2026. július 19.</time></span></figcaption>
       </figure>
       <figure class="review" data-rise>
-        <div class="review__top"><span class="stars" role="img" aria-label="5 csillagos értékelés"><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i><i data-lucide="star" class="icon icon--sm icon--fill" aria-hidden="true"></i></span><span class="review__tag">Hitel és otthonteremtés</span></div>
+        <div class="review__top"><span class="stars" role="img" aria-label="5 csillagos értékelés"><svg class="icon icon--sm icon--fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="icon icon--sm icon--fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="icon icon--sm icon--fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="icon icon--sm icon--fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="icon icon--sm icon--fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg></span><span class="review__tag">Hitel és otthonteremtés</span></div>
         <blockquote>„Az első pillanattól kezdve éreztük a profizmust. A hitelügyintézésben is segítettek, ami hatalmas könnyebbség volt.”</blockquote>
         <figcaption><span class="initials" aria-hidden="true">FJ</span><span><strong>Fekete Judit</strong>Vevő, Debrecen, <time datetime="2026-07-10">2026. július 10.</time></span></figcaption>
       </figure>
@@ -383,7 +384,7 @@
         <img src="images/web/nappali-640.webp" srcset="images/web/nappali-640.webp 640w, images/web/nappali-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 740px" width="1200" height="800" alt="Tágas, világos nappali konyhával" loading="lazy" decoding="async">
         <span class="badge badge--sale">Új ingatlan</span>
       </div>
-      <ul class="facts"><li><i data-lucide="map-pin" class="icon icon--sm" aria-hidden="true"></i>Budapest, V. kerület</li><li><i data-lucide="calendar-check" class="icon icon--sm" aria-hidden="true"></i>Nyílt hét</li><li><i data-lucide="check-circle-2" class="icon icon--sm" aria-hidden="true"></i>Azonnal költözhető</li><li><i data-lucide="landmark" class="icon icon--sm" aria-hidden="true"></i>Hitelezhető</li><li><i data-lucide="hammer" class="icon icon--sm" aria-hidden="true"></i>2026-os építésű</li></ul>
+      <ul class="facts"><li><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>Budapest, V. kerület</li><li><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="m9 15 2 2 4-4" /></svg>Nyílt hét</li><li><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></svg>Azonnal költözhető</li><li><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 18v-7" /><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /><path d="M14 18v-7" /><path d="M18 18v-7" /><path d="M3 22h18" /><path d="M6 18v-7" /></svg>Hitelezhető</li><li><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9" /><path d="m18 15 4-4" /><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5" /></svg>2026-os építésű</li></ul>
     </div>
     <form class="panel" id="bookingForm" data-demo="Köszönjük! Ez egy demó oldal, a foglalás nem került elküldésre." data-rise>
       <h3>Foglaljon időpontot a megtekintésre</h3>
@@ -411,7 +412,7 @@
     </div>
     <ul class="banks" aria-label="Partner bankok" data-rise><li>Duna Hitelpont</li><li>Alföld Bank</li><li>Pannon Lakáshitel</li><li>Mátra Pénzház</li><li>Bakony Hitel</li></ul>
     <div class="calc" data-rise>
-      <h3><i data-lucide="calculator" class="icon icon--sm" aria-hidden="true"></i>Hiteltörlesztő kalkulátor</h3>
+      <h3><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></svg>Hiteltörlesztő kalkulátor</h3>
       <div class="calc__body">
         <label>Hitelösszeg (M Ft)<input type="number" id="calcAmount" value="30" min="1" max="500" step="1" inputmode="decimal"></label>
         <label>Futamidő (év)<input type="number" id="calcYears" value="20" min="1" max="35" step="1" inputmode="numeric"></label>
@@ -430,13 +431,13 @@
       <p>Az ingatlanvásárlással és -eladással kapcsolatos leggyakoribb kérdéseket gyűjtöttük össze, hogy már a döntés előtt tiszta képet kapjon a folyamatról, a díjakról és a határidőkről. Ha olyasmire kíváncsi, ami itt nem szerepel, keressen minket bizalommal, csapatunk szívesen válaszol személyesen is.</p>
     </div>
     <div>
-      <details data-rise><summary>Mennyi idő alatt találhatok megfelelő ingatlant?<i data-lucide="plus" class="icon icon--sm" aria-hidden="true"></i></summary><p>Ügyfeleink átlagosan 3–6 hét alatt találják meg a számukra ideális otthont, hiszen szűrt, előzetesen ellenőrzött kínálatot mutatunk be igényeik alapján.</p></details>
-      <details data-rise><summary>Milyen díjakkal kell számolnom ingatlanközvetítés esetén?<i data-lucide="plus" class="icon icon--sm" aria-hidden="true"></i></summary><p>A jutalék mértékéről minden esetben az első, díjmentes konzultáción tájékoztatjuk. Nincsenek rejtett költségek, minden szerződésben rögzítésre kerül.</p></details>
-      <details data-rise><summary>Segítenek a hitelügyintézésben is?<i data-lucide="plus" class="icon icon--sm" aria-hidden="true"></i></summary><p>Igen, partner pénzügyi tanácsadóinkkal együttműködve segítünk a legkedvezőbb hitelkonstrukció megtalálásában és a teljes ügyintézésben.</p></details>
-      <details data-rise><summary>Vidéki ingatlanokkal is foglalkoznak?<i data-lucide="plus" class="icon icon--sm" aria-hidden="true"></i></summary><p>Igen. Budapest mellett Debrecenben, a Balaton régióban és több nagyvárosban is aktívan közvetítünk lakó- és befektetési ingatlanokat.</p></details>
-      <details data-rise><summary>Hogyan zajlik az otthonom értékesítése Önökkel?<i data-lucide="plus" class="icon icon--sm" aria-hidden="true"></i></summary><p>Ingyenes értékbecsléssel indulunk, majd professzionális fotózás, célzott marketing és szűrt érdeklődői kör segítségével gyorsítjuk fel az értékesítést.</p></details>
-      <details data-rise><summary>Van lehetőség videós vagy online bemutatóra?<i data-lucide="plus" class="icon icon--sm" aria-hidden="true"></i></summary><p>Igen, távolról érdeklődő ügyfeleinknek élő videóhívásos bemutatót és részletes felvételeket is biztosítunk.</p></details>
-      <details data-rise><summary>Mennyi előleget kell fizetni egy ingatlan lefoglalásakor?<i data-lucide="plus" class="icon icon--sm" aria-hidden="true"></i></summary><p>Jellemzően a vételár 5–10%-át kérjük foglalóként, amelyet a végleges adásvételi szerződésben rögzítünk.</p></details>
+      <details data-rise><summary>Mennyi idő alatt találhatok megfelelő ingatlant?<svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg></summary><p>Ügyfeleink átlagosan 3–6 hét alatt találják meg a számukra ideális otthont, hiszen szűrt, előzetesen ellenőrzött kínálatot mutatunk be igényeik alapján.</p></details>
+      <details data-rise><summary>Milyen díjakkal kell számolnom ingatlanközvetítés esetén?<svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg></summary><p>A jutalék mértékéről minden esetben az első, díjmentes konzultáción tájékoztatjuk. Nincsenek rejtett költségek, minden szerződésben rögzítésre kerül.</p></details>
+      <details data-rise><summary>Segítenek a hitelügyintézésben is?<svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg></summary><p>Igen, partner pénzügyi tanácsadóinkkal együttműködve segítünk a legkedvezőbb hitelkonstrukció megtalálásában és a teljes ügyintézésben.</p></details>
+      <details data-rise><summary>Vidéki ingatlanokkal is foglalkoznak?<svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg></summary><p>Igen. Budapest mellett Debrecenben, a Balaton régióban és több nagyvárosban is aktívan közvetítünk lakó- és befektetési ingatlanokat.</p></details>
+      <details data-rise><summary>Hogyan zajlik az otthonom értékesítése Önökkel?<svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg></summary><p>Ingyenes értékbecsléssel indulunk, majd professzionális fotózás, célzott marketing és szűrt érdeklődői kör segítségével gyorsítjuk fel az értékesítést.</p></details>
+      <details data-rise><summary>Van lehetőség videós vagy online bemutatóra?<svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg></summary><p>Igen, távolról érdeklődő ügyfeleinknek élő videóhívásos bemutatót és részletes felvételeket is biztosítunk.</p></details>
+      <details data-rise><summary>Mennyi előleget kell fizetni egy ingatlan lefoglalásakor?<svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg></summary><p>Jellemzően a vételár 5–10%-át kérjük foglalóként, amelyet a végleges adásvételi szerződésben rögzítünk.</p></details>
     </div>
   </div>
 </section>
@@ -447,9 +448,9 @@
       <h2 id="h-kapcsolat">Találjuk meg együtt álmai otthonát</h2>
       <p>Vegye fel velünk a kapcsolatot.</p>
       <ul class="contact__list">
-        <li><a href="tel:+36300000000"><i data-lucide="phone" class="icon icon--sm" aria-hidden="true"></i>+36 30 000 0000</a></li>
-        <li><a href="mailto:info@example.com"><i data-lucide="mail" class="icon icon--sm" aria-hidden="true"></i>info@example.com</a></li>
-        <li><span><i data-lucide="map-pin" class="icon icon--sm" aria-hidden="true"></i>Minta utca 1., 1000 Budapest</span></li>
+        <li><a href="tel:+36300000000"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>+36 30 000 0000</a></li>
+        <li><a href="mailto:info@example.com"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg>info@example.com</a></li>
+        <li><span><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>Minta utca 1., 1000 Budapest</span></li>
       </ul>
       <div class="socials"><button type="button" class="social-btn" aria-label="Facebook (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-facebook"/></svg></button><button type="button" class="social-btn" aria-label="Instagram (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-instagram"/></svg></button><button type="button" class="social-btn" aria-label="LinkedIn (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-linkedin"/></svg></button></div>
     </div>
@@ -457,9 +458,9 @@
       <h3>Díjmentes konzultáció</h3>
       <fieldset class="chips">
         <legend>Miben segíthetünk?</legend>
-        <label><input type="radio" name="purpose" value="Vásárolnék" checked><span><i data-lucide="house" class="icon icon--sm" aria-hidden="true"></i>Vásárolnék</span></label>
-        <label><input type="radio" name="purpose" value="Eladnék"><span><i data-lucide="banknote" class="icon icon--sm" aria-hidden="true"></i>Eladnék</span></label>
-        <label><input type="radio" name="purpose" value="Bérelnék"><span><i data-lucide="key-round" class="icon icon--sm" aria-hidden="true"></i>Bérelnék</span></label>
+        <label><input type="radio" name="purpose" value="Vásárolnék" checked><span><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>Vásárolnék</span></label>
+        <label><input type="radio" name="purpose" value="Eladnék"><span><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2" /><circle cx="12" cy="12" r="2" /><path d="M6 12h.01M18 12h.01" /></svg>Eladnék</span></label>
+        <label><input type="radio" name="purpose" value="Bérelnék"><span><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg>Bérelnék</span></label>
       </fieldset>
       <label>Teljes név<input type="text" name="name" placeholder="Az Ön neve" autocomplete="name" required></label>
       <label>E-mail<input type="email" name="email" placeholder="nev@example.com" autocomplete="email" required></label>
@@ -476,7 +477,7 @@
 <footer class="footer">
   <div class="wrap footer__grid">
     <div>
-      <a href="#fooldal" class="brand"><span class="brand__mark"><i data-lucide="door-open" class="icon" aria-hidden="true"></i></span><span class="brand__name">Othon Kft.</span></a>
+      <a href="#fooldal" class="brand"><span class="brand__mark"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 21H2" /><path d="M10 3H7a2 2 0 00-2 2v16" /><path d="M14 12h.01" /><path d="M19 21V5a2 2 0 00-1.675-1.974l-6.163-1.013A1 1 0 0010 3v18a1 1 0 001.124.992z" /><path d="M22 21h-3" /></svg></span><span class="brand__name">Othon Kft.</span></a>
       <p>Ingatlanközvetítés Budapesten és országszerte: vásárlás, bérlés és befektetés egy megbízható partnerrel.</p>
       <div class="socials"><button type="button" class="social-btn" aria-label="Facebook (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-facebook"/></svg></button><button type="button" class="social-btn" aria-label="Instagram (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-instagram"/></svg></button><button type="button" class="social-btn" aria-label="LinkedIn (demó)"><svg class="icon icon--sm icon--brand" aria-hidden="true"><use href="#brand-linkedin"/></svg></button></div>
     </div>
@@ -493,7 +494,7 @@
       <p>Legyen az első, aki értesül új, kiemelt ingatlanjainkról.</p>
       <form class="newsletter" data-demo="Köszönjük! Ez egy demó oldal, a feliratkozás nem került elküldésre.">
         <input type="email" name="email" placeholder="nev@example.com" aria-label="E-mail-cím a hírlevélhez" autocomplete="email" required>
-        <button type="submit" aria-label="Feliratkozás"><i data-lucide="send" class="icon icon--sm" aria-hidden="true"></i></button>
+        <button type="submit" aria-label="Feliratkozás"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /><path d="m21.854 2.147-10.94 10.939" /></svg></button>
       </form>
       <p class="form-status" role="status"></p>
     </div>
@@ -505,13 +506,8 @@
   </div>
 </footer>
 
-<button class="to-top" id="toTop" type="button" aria-label="Vissza a lap tetejére"><i data-lucide="arrow-up" class="icon" aria-hidden="true"></i></button>
+<button class="to-top" id="toTop" type="button" aria-label="Vissza a lap tetejére"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg></button>
 
-<script src="https://unpkg.com/lucide@1.84.0/dist/umd/lucide.js" defer></script>
-<script src="js/script.js?v=6" defer></script>
-<script src="vendor/gsap.min.js" defer></script>
-<script src="vendor/ScrollTrigger.min.js" defer></script>
-<script src="vendor/lenis.min.js" defer></script>
-<script src="js/motion.js?v=2" defer></script>
+<script src="js/script.js?v=8" defer></script>
 </body>
 </html>
