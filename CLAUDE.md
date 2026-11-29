@@ -18,5 +18,5 @@ deployed to GitHub Pages from `main` (root).
 - One company name: "Othon Kft.". Formal Hungarian (Ön), sentence case. One accent: `#1D6B4A`.
 - Icons are inline SVG copied from `lucide-static@1.84.0` (no icon script, for performance).
 - GSAP, ScrollTrigger and Lenis are self-hosted in `vendor/` and load on the first interaction.
-- Photo originals go in `images/` (git-ignored); the site uses WebP copies in `images/web/`.
-  Slots still waiting for a photo show a "Fotó hamarosan" placeholder.
+- All photos are our own (no Unsplash). Originals go in `images/` (git-ignored); the site uses
+  WebP copies in `images/web/`. Reviews have initials, not photos.
