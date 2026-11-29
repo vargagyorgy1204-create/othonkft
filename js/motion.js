@@ -1,9 +1,17 @@
-/* Hero motion. Everything rests in its final state without this file,
-   and nothing moves when the visitor asks for reduced motion. */
+/* One motion system: "homes rising from the ground line".
+   - [data-rise] items rise out of their baseline, with one ease and duration.
+   - [data-parallax] photos drift at slightly different speeds.
+   - Rises replay when you come back to them.
+   Reduced motion, or no JavaScript: everything simply stands still. */
 (function () {
   "use strict";
   if (!window.gsap || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   gsap.registerPlugin(ScrollTrigger);
+  document.documentElement.classList.add("motion");
+
+  var EASE = "power3.out";
+  var DURATION = 0.8;
+  var STEP = 0.09;
 
   // Smooth scrolling only for mouse users; touch keeps native scrolling.
   if (window.Lenis && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
@@ -12,25 +20,45 @@
     gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
     gsap.ticker.lagSmoothing(0);
     window.__lenis = lenis;
-    // Hold the page still while the phone/tablet menu is open.
     new MutationObserver(function () {
       if (document.body.classList.contains("menu-open")) lenis.stop();
       else lenis.start();
     }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   }
 
-  // Entrance: the three homes rise from the ground line, one after another.
-  gsap.from(".street__home", {
-    clipPath: "inset(100% 0 0 0)", duration: 0.9, stagger: 0.14, delay: 0.15,
-    ease: "power3.out", clearProps: "clipPath"
+  // Rise: clipped at its own baseline, moving up into place. The negative
+  // insets in the end state keep focus rings from being cut off.
+  var seen = new Map();
+  gsap.utils.toArray("[data-rise]").forEach(function (el) {
+    var i = seen.get(el.parentElement) || 0;
+    seen.set(el.parentElement, i + 1);
+    gsap.fromTo(el,
+      { y: 40, clipPath: "inset(100% -24px 0px -24px)" },
+      {
+        y: 0, clipPath: "inset(-24px -24px -24px -24px)",
+        duration: DURATION, ease: EASE, delay: (i % 4) * STEP,
+        scrollTrigger: { trigger: el, start: "top 96%", end: "bottom 4%", toggleActions: "play none restart reset" }
+      });
   });
 
-  // Scroll: the homes pass at slightly different speeds, like walking a street.
-  gsap.utils.toArray(".street__home img").forEach(function (img, i) {
-    gsap.to(img, {
-      yPercent: [5, -4, 3][i], ease: "none",
-      scrollTrigger: { trigger: "#fooldal", start: "top top", end: "bottom top", scrub: true }
+  // Parallax: three speeds, never more than the spare 6% of the photo.
+  gsap.utils.toArray("[data-parallax]").forEach(function (frame, i) {
+    var photo = frame.querySelector("img");
+    if (!photo) return;
+    var shift = [2.5, 4, 5][i % 3];
+    gsap.fromTo(photo, { yPercent: -shift }, {
+      yPercent: shift, ease: "none",
+      scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: true }
     });
   });
 
+  // Keyboard users must never land on something still below its ground line.
+  document.addEventListener("focusin", function (e) {
+    var host = e.target.closest("[data-rise]");
+    if (!host) return;
+    gsap.getTweensOf(host).forEach(function (t) { t.progress(1); });
+  });
+
+  document.addEventListener("layout-changed", function () { ScrollTrigger.refresh(); });
+  window.addEventListener("load", function () { ScrollTrigger.refresh(); });
 })();
