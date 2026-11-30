@@ -102,6 +102,7 @@
       a.setAttribute("aria-current", Number(a.dataset.go) === f.no ? "true" : "false");
     });
     ding(lift);
+    if (galleries && galleries[i]) galleries[i].warm();
     clearTimeout(sayTimer);
     sayTimer = setTimeout(function () { $("liftSay").textContent = "Emelet " + f.no + ", " + f.name; }, 350);
   };
@@ -336,30 +337,42 @@
   };
 
   /* ---------------------------------------------------------------- floor galleries */
-  // A floor's other photos come from the same list as its detail view. They are only built, and
-  // fetched, once someone asks for them.
-  var PORTRAIT = "(max-width: 820px) and (orientation: portrait)";
+  // A floor's other photos come from the list in its template (the detail view reads the same one).
+  // A picture is built early but only gets its address when it is next in line.
   var navIcons = $("navIcons").content.querySelectorAll("svg");
   var slideOf = function (photo) {
-    var base = "images/web/lift/" + photo.name;
     var picture = document.createElement("picture");
     picture.className = "scene slide";
     picture.setAttribute("aria-hidden", "true");
-    var source = document.createElement("source");
-    source.media = PORTRAIT;
-    source.srcset = base + "-phone.webp";
     var img = document.createElement("img");
     img.alt = photo.alt;
-    img.sizes = "100vw";
-    img.srcset = base + "-900.webp 900w, " + base + "-1600.webp 1600w";
-    img.src = base + "-1600.webp";
-    picture.appendChild(source);
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.width = photo.width;
+    img.height = photo.height;
+    img.style.objectPosition = photo.focus + " 50%";
     picture.appendChild(img);
+    picture.fetch = function () {
+      if (img.getAttribute("src")) return;
+      img.sizes = photo.sizes;
+      img.srcset = photo.srcset;
+      img.src = photo.src;
+    };
+    // resolves when it can be painted, so nothing empty is ever faded in
+    picture.ready = function () {
+      picture.fetch();
+      img.loading = "eager";
+      var decoded = img.decode ? img.decode().catch(function () {}) : Promise.resolve();
+      return Promise.race([decoded, new Promise(function (done) { setTimeout(done, 4000); })]);
+    };
     return picture;
   };
   var galleries = floors.map(function (f) {
     var more = f.el.querySelector("template.more");
-    var photos = more ? all("img[data-full]", more.content).map(function (img) { return { name: img.dataset.full, alt: img.alt }; }) : [];
+    var photos = more ? all("img[data-full]", more.content).map(function (img) {
+      var get = function (name) { return img.getAttribute(name); };
+      return { src: get("src"), srcset: get("srcset"), sizes: get("sizes"), width: get("width"), height: get("height"), alt: img.alt, focus: img.dataset.focus || "50%" };
+    }) : [];
     if (f.no === 24 || f.no === 0 || !photos.length) return null;
     var main = f.el.querySelector(".scene");
     var total = photos.length + 1;
@@ -395,22 +408,31 @@
       nav.style.setProperty("--card-h", card.offsetHeight + "px");
     }).observe(card);
 
-    var show = function (to, dir) {
-      if (!slides) {
-        slides = photos.map(slideOf);
-        var after = main;
-        slides.forEach(function (slide) { f.el.insertBefore(slide, after.nextSibling); after = slide; });
-      }
-      var from = at;
-      at = (to + total) % total;
-      counter.textContent = (at + 1) + " / " + total;
-      say.textContent = (at + 1) + ". kép, összesen " + total + ": " + (at ? photos[at - 1].alt : main.querySelector("img").alt);
-      main.setAttribute("aria-hidden", at ? "true" : "false");
+    var build = function () {
+      if (slides) return;
+      slides = photos.map(slideOf);
+      var after = main;
+      slides.forEach(function (slide) { f.el.insertBefore(slide, after.nextSibling); after = slide; });
+    };
+    // fetch one picture ahead (index 0 is the floor's own photo, already there)
+    var ahead = function (k) {
+      k = (k + total) % total;
+      if (!k) return;
+      build();
+      slides[k - 1].fetch();
+    };
+    var visible = 0;
+    var turn = 0;
+    var paint = function (to, dir) {
+      var from = visible;
+      visible = to;
+      counter.textContent = (to + 1) + " / " + total;
+      say.textContent = (to + 1) + ". kép, összesen " + total + ": " + (to ? photos[to - 1].alt : main.querySelector("img").alt);
+      main.setAttribute("aria-hidden", to ? "true" : "false");
       clearTimeout(hide);
       slides.forEach(function (slide, k) {
-        var now = k + 1 === at;
-        var before = k + 1 === from;
-        slide.classList.toggle("is-prev", before && at !== 0);
+        var now = k + 1 === to;
+        slide.classList.toggle("is-prev", k + 1 === from && from !== to && to !== 0);
         slide.style.setProperty("--from", (dir * 3) + "%");
         slide.classList.toggle("is-shown", now);
         slide.setAttribute("aria-hidden", now ? "false" : "true");
@@ -418,10 +440,22 @@
       // the one underneath goes once the new one has covered it
       hide = setTimeout(function () { slides.forEach(function (slide) { slide.classList.remove("is-prev"); }); }, 500);
     };
+    var show = function (to, dir) {
+      build();
+      at = (to + total) % total;
+      var mine = ++turn;
+      var then = function () {
+        if (mine !== turn) return;
+        paint(at, dir);
+        ahead(at + dir);
+      };
+      if (at) slides[at - 1].ready().then(then);
+      else then();
+    };
     var step = function (dir) { show(at + dir, dir); };
     prev.addEventListener("click", function () { step(-1); });
     next.addEventListener("click", function () { step(1); });
-    return { step: step };
+    return { step: step, warm: function () { ahead(at + 1); } };
   });
 
   // arrow keys browse the floor on screen
@@ -576,8 +610,8 @@
     // features that only the detail view has room for
     all("li", more).forEach(function (li) { $("d-features").appendChild(li.cloneNode(true)); });
     var scene = stop.querySelector(".scene:not(.slide) img");
-    var photos = [{ src: scene.currentSrc || scene.src, alt: scene.alt }].concat(all("img", more).map(function (img) {
-      return { src: img.getAttribute("src"), alt: img.alt };
+    var photos = [{ src: scene.currentSrc || scene.src, thumb: scene.currentSrc || scene.src, alt: scene.alt }].concat(all("img", more).map(function (img) {
+      return { src: img.dataset.full || img.getAttribute("src"), thumb: img.getAttribute("src"), alt: img.alt };
     }));
     var main = $("d-main");
     var thumbs = $("d-thumbs");
@@ -592,7 +626,7 @@
       b.type = "button";
       b.setAttribute("aria-label", (k + 1) + ". kép: " + photo.alt);
       var img = document.createElement("img");
-      img.src = photo.src;
+      img.src = photo.thumb;
       img.alt = "";
       b.appendChild(img);
       b.addEventListener("click", function () { choose(k); });
