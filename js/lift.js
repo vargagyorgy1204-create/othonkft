@@ -93,7 +93,9 @@
   var arrive = function (i) {
     if (i === settled) return;
     lift.classList.toggle("is-up", i < settled);
+    if (galleries && galleries[settled] && galleries[settled].reset) galleries[settled].reset();
     settled = i;
+    if (galleries && galleries[i]) galleries[i].warm();
     var f = floors[i];
     setDigits(iconSegs, f.no);
     $("liftNo").textContent = f.no + ". emelet,";
@@ -102,7 +104,6 @@
       a.setAttribute("aria-current", Number(a.dataset.go) === f.no ? "true" : "false");
     });
     ding(lift);
-    if (galleries && galleries[i]) galleries[i].warm();
     clearTimeout(sayTimer);
     sayTimer = setTimeout(function () { $("liftSay").textContent = "Emelet " + f.no + ", " + f.name; }, 350);
   };
@@ -367,15 +368,47 @@
     };
     return picture;
   };
+  // Our office has more to say than photographs: each of its slides carries a panel. The panels are
+  // clones of the sections in the "Irodánk" sheet, so there is only one copy of the text.
+  var PANELS = {
+    9: [
+      { name: "Rólunk", from: "rolunk", pick: [":scope > div", ":scope > .stats"], kind: "about" },
+      { name: "Így dolgozunk", from: "szolgaltatasok", pick: [":scope > h3", ":scope > .steps"], kind: "steps" },
+      { name: "Csapatunk", from: "team", pick: [":scope > h3", ":scope > .grid4"], kind: "team", drop: "blockquote" },
+      { name: "Vélemények", from: "velemenyek", pick: [":scope > h3", ":scope > .block__lead", ":scope > .reviews"], kind: "reviews" }
+    ]
+  };
+  var panelOf = function (spec, id) {
+    var panel = document.createElement("section");
+    panel.className = "floor-panel floor-panel--" + spec.kind;
+    var source = $(spec.from);
+    spec.pick.forEach(function (selector) { panel.appendChild(source.querySelector(selector).cloneNode(true)); });
+    all("[id]", panel).forEach(function (el) { el.removeAttribute("id"); });
+    if (spec.drop) all(spec.drop, panel).forEach(function (el) { el.remove(); });
+    all(".person__photo img", panel).forEach(function (img) { img.sizes = "220px"; });
+    panel.querySelector("h3").id = id;
+    panel.setAttribute("aria-labelledby", id);
+    return panel;
+  };
+  var plainSlide = function () {
+    var plain = document.createElement("div");
+    plain.className = "scene slide slide--plain";
+    plain.setAttribute("aria-hidden", "true");
+    plain.fetch = function () {};
+    plain.ready = function () { return Promise.resolve(); };
+    return plain;
+  };
   var galleries = floors.map(function (f) {
     var more = f.el.querySelector("template.more");
     var photos = more ? all("img[data-full]", more.content).map(function (img) {
       var get = function (name) { return img.getAttribute(name); };
       return { src: get("src"), srcset: get("srcset"), sizes: get("sizes"), width: get("width"), height: get("height"), alt: img.alt, focus: img.dataset.focus || "50%" };
     }) : [];
-    if (f.no === 24 || f.no === 0 || !photos.length) return null;
+    var specs = PANELS[f.no] || null;
+    if (f.no === 24 || f.no === 0 || (!photos.length && !specs)) return null;
+    var extra = Math.max(photos.length, specs ? specs.length : 0);
     var main = f.el.querySelector(".scene");
-    var total = photos.length + 1;
+    var total = extra + 1;
     var at = 0;
     var slides = null;
     var hide = null;
@@ -390,8 +423,8 @@
       nav.appendChild(b);
       return b;
     };
-    var prev = button("Előző kép", "prev", 0);
-    var next = button("Következő kép", "next", 1);
+    var prev = button(specs ? "Előző" : "Előző kép", "prev", 0);
+    var next = button(specs ? "Következő" : "Következő kép", "next", 1);
     var counter = document.createElement("p");
     counter.className = "gallery__count";
     counter.setAttribute("aria-hidden", "true");
@@ -404,13 +437,45 @@
     f.el.appendChild(nav);
     f.nav = nav;
     var card = f.el.querySelector(".card");
-    if (window.ResizeObserver) new ResizeObserver(function () {
-      nav.style.setProperty("--card-h", card.offsetHeight + "px");
-    }).observe(card);
+    var panels = [];
+    var front = card; // the card or the panel on screen
+    var measureFront = function () {
+      if (!front.offsetHeight) return;
+      nav.style.setProperty("--card-h", front.offsetHeight + "px");
+      if (front === card) return;
+      // only a panel that really scrolls becomes a scroll stop for keys and fingers
+      var scrolls = front.scrollHeight > front.clientHeight + 1;
+      front.classList.toggle("is-scroll", scrolls);
+      if (scrolls) front.setAttribute("tabindex", "0");
+      else front.removeAttribute("tabindex");
+    };
+    var watch = window.ResizeObserver ? new ResizeObserver(measureFront) : null;
+    if (watch) watch.observe(card);
+    var showPanel = function (to) {
+      if (!specs) return;
+      if (to && !panels[to - 1]) {
+        var panel = panelOf(specs[to - 1], "panel-" + f.no + "-" + to);
+        panels[to - 1] = panel;
+        f.inner.appendChild(panel);
+        if (watch) watch.observe(panel);
+      }
+      card.hidden = to !== 0;
+      card.inert = to !== 0;
+      panels.forEach(function (panel, k) {
+        panel.hidden = k + 1 !== to;
+        panel.inert = k + 1 !== to;
+      });
+      front = to ? panels[to - 1] : card;
+      front.scrollTop = 0;
+      f.el.classList.toggle("has-panel", to > 0);
+      f.el.classList.toggle("has-plain", to > 0 && !photos[to - 1]);
+      measureFront();
+    };
 
     var build = function () {
       if (slides) return;
-      slides = photos.map(slideOf);
+      slides = [];
+      for (var k = 0; k < extra; k++) slides.push(photos[k] ? slideOf(photos[k]) : plainSlide());
       var after = main;
       slides.forEach(function (slide) { f.el.insertBefore(slide, after.nextSibling); after = slide; });
     };
@@ -427,7 +492,10 @@
       var from = visible;
       visible = to;
       counter.textContent = (to + 1) + " / " + total;
-      say.textContent = (to + 1) + ". kép, összesen " + total + ": " + (to ? photos[to - 1].alt : main.querySelector("img").alt);
+      say.textContent = specs
+        ? (to + 1) + ". dia, összesen " + total + ": " + (to ? specs[to - 1].name : f.name)
+        : (to + 1) + ". kép, összesen " + total + ": " + (to ? photos[to - 1].alt : main.querySelector("img").alt);
+      showPanel(to);
       main.setAttribute("aria-hidden", to ? "true" : "false");
       clearTimeout(hide);
       slides.forEach(function (slide, k) {
@@ -455,7 +523,13 @@
     var step = function (dir) { show(at + dir, dir); };
     prev.addEventListener("click", function () { step(-1); });
     next.addEventListener("click", function () { step(1); });
-    return { step: step, warm: function () { ahead(at + 1); } };
+    // our office starts again from the first slide each time the lift has left it
+    var reset = function () {
+      turn++;
+      at = 0;
+      if (slides) paint(0, -1);
+    };
+    return { step: step, warm: function () { ahead(at + 1); }, reset: specs ? reset : null };
   });
 
   // arrow keys browse the floor on screen
@@ -893,13 +967,15 @@
       });
     });
   });
-  all(".social-btn").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      btn.classList.remove("is-popping");
-      void btn.offsetWidth;
-      btn.classList.add("is-popping");
-    });
-    btn.addEventListener("animationend", function () { btn.classList.remove("is-popping"); });
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest(".social-btn");
+    if (!btn) return;
+    btn.classList.remove("is-popping");
+    void btn.offsetWidth;
+    btn.classList.add("is-popping");
+  });
+  document.addEventListener("animationend", function (e) {
+    if (e.target.classList.contains("social-btn")) e.target.classList.remove("is-popping");
   });
 
   /* ---------------------------------------------------------------- loan calculator */

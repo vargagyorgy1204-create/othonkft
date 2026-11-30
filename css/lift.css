@@ -573,3 +573,71 @@ dialog::backdrop{overflow:hidden;overscroll-behavior:contain;background:rgba(8,9
   .card--teaser .card__foot{margin-top:6px;padding-top:6px;}
   .finder{margin-top:8px;padding:10px;}
 }
+
+/* ---------------------------------------------------------------- floor 9: the office slides */
+.floor-panel{width:min(60vw,900px);max-height:calc(60svh - 36px - clamp(16px,4svh,40px));overflow-y:auto;padding:20px 22px;border-radius:14px;color:#fff;background:rgba(20,22,26,.92);border:1px solid rgba(255,255,255,.16);touch-action:pan-y pinch-zoom;}
+.floor-panel[hidden],.card[hidden]{display:none;}
+.floor-panel h3{font-size:clamp(1.4rem,2.4vw,2rem);margin-bottom:12px;}
+.floor-panel h4{font-size:1.05rem;}
+.floor-panel p,.floor-panel .person p{color:var(--mist);}
+/* slides 2 to 4: a darker floor under the panel */
+.stop.has-panel::after{z-index:1;background:linear-gradient(0deg,rgba(10,11,14,.82) 0%,rgba(10,11,14,.45) 55%,rgba(10,11,14,.15) 100%),linear-gradient(180deg,rgba(20,22,26,.4),rgba(20,22,26,0) 24%);}
+
+.floor-panel--about{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center;}
+.floor-panel--about p{font-size:1rem;}
+.floor-panel--about .about__lead{color:#fff;margin-bottom:6px;}
+.floor-panel--about .stats li{padding:12px 14px;background:#000;border:1px solid rgba(255,181,71,.28);font-size:.875rem;}
+.floor-panel--about .stats strong{font-size:1.8rem;}
+
+.floor-panel--steps .steps{gap:18px;}
+.floor-panel--steps .steps li{border-top-color:var(--amber);padding-top:12px;}
+.floor-panel--steps .steps h4{font-size:1.1rem;}
+.floor-panel--steps .steps h4::before{color:var(--amber);}
+
+.floor-panel--team .grid4{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
+.floor-panel--team .person{gap:4px;}
+.floor-panel--team .person__photo{aspect-ratio:16/10;margin-bottom:4px;background:#000;}
+.floor-panel--team .person__role{font-size:.875rem;line-height:1.35;}
+.floor-panel--team .social-btn{color:#fff;border-color:rgba(255,255,255,.3);}
+.floor-panel--team .social-btn:hover{color:var(--night);border-color:var(--amber);}
+
+/* slide 5: no photo, a dark wall with a little of the lift's amber */
+.slide--plain{background:radial-gradient(70% 55% at 85% 0%,rgba(255,181,71,.2),rgba(255,181,71,0) 70%),radial-gradient(50% 40% at 0% 100%,rgba(255,181,71,.1),rgba(255,181,71,0) 70%),var(--night);}
+.stop.has-plain::after{background:none;}
+.floor-panel--reviews{border-top:3px solid var(--amber);}
+@media (min-width:821px){
+  /* it has the screen to itself, between the two arrows */
+  .floor-panel--reviews{align-self:stretch;width:auto;max-height:calc(100svh - 96px - 44px - clamp(16px,4svh,40px));margin:auto 56px 44px;}
+}
+.floor-panel--reviews .block__lead{margin-bottom:12px;font-size:1rem;color:var(--mist);}
+.floor-panel--reviews .reviews{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.floor-panel--reviews .review{grid-column:auto;gap:10px;padding:16px;}
+.floor-panel--reviews .review blockquote{font-size:1rem;}
+.floor-panel--reviews .initials{width:40px;height:40px;}
+
+@media (prefers-reduced-motion:no-preference){
+  .floor-panel:not([hidden]){animation:menuIn .35s ease;}
+}
+@media (min-width:821px) and (max-height:760px){
+  .floor-panel{padding:14px 18px;}
+  .floor-panel h3{font-size:1.35rem;margin-bottom:8px;}
+  .floor-panel--about p{font-size:.9375rem;line-height:1.4;}
+  .floor-panel--about .stats li{padding:8px 12px;}
+  .floor-panel--about .stats strong{font-size:1.4rem;}
+  .floor-panel--team .person__photo{aspect-ratio:21/9;}
+  .floor-panel--reviews .review{padding:12px;gap:6px;}
+  .floor-panel--reviews .review blockquote{font-size:.9375rem;line-height:1.4;}
+}
+@media (max-width:820px){
+  .floor-panel{width:100%;max-width:520px;max-height:calc(60svh - 76px);align-self:center;padding:16px;}
+  /* a finger scrolling the panel stays in the panel */
+  .floor-panel.is-scroll{overscroll-behavior:contain;}
+  .floor-panel--about{display:block;}
+  .floor-panel--about .stats{margin-top:14px;}
+  .floor-panel--steps .steps{grid-template-columns:minmax(0,1fr);gap:12px;}
+  .floor-panel--team .grid4,.floor-panel--reviews .reviews{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .floor-panel--reviews .reviews{grid-template-columns:minmax(0,1fr);}
+}
+@media (max-width:820px) and (max-height:700px){
+  #f9 .faces,#f9 .card__title + p{display:none;}
+}

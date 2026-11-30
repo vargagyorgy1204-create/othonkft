@@ -35,6 +35,10 @@ deployed to GitHub Pages from `main` (root).
   next picture is fetched ahead. Originals `images/lift/gal-*.jpg` stay out of git. Retouched in the
   WebP copies, redo on re-export: monitor labels (03-1), laptop logos (05-1), corner sparkle
   trimmed off (18-2, 22-0). Floors 22 and 21 use `gal-XX-0` as their main photo.
+- Floor 9 is a five-slide office slider: its panels are cloned at run time from the sections of
+  `#dlg-house` (`PANELS` in js/lift.js), so edit the text there only. Main photo `office-*` comes
+  from `images/lift/office-v2.jpg` (two laptop logos retouched; the phone file is a wider slice
+  over a darkened reflection so both faces survive narrow screens).
 - The address only ever names a floor. Dialogs never write a hash; each open dialog holds one
   history entry so Back closes it (`showDialog` in js/lift.js: use it, not `showModal`).
 - Demo forms use their own Hungarian messages (`CHECKS`, `novalidate` set by script).
