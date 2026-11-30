@@ -23,7 +23,13 @@ deployed to GitHub Pages from `main` (root).
 
 ## Branch redesign-lift (concept "Lift", not merged until approved)
 
-- One ride down a tower: floors 24, 18, 12, 8, 1, 0. Floor indicator top right opens the floor menu.
-- Files: `css/lift.css`, `js/lift.js` (page features), `js/lift-motion.js` (scroll ride).
-- Scene originals in `images/lift/` (git-ignored), WebP copies in `images/web/lift/`.
+- The lift icon (top right) is the only menu and also the transition between floors.
+- Floors: 24 hero, 23 penthouse, 22 extra offer, 21-15 homes, 11 calculator and advisor, 10 our
+  office (services, steps, about, team, partners), 9-7 offices, 2-1 shops, 0 street (reviews, FAQ,
+  booking, contact, footer). Each listing is one full-screen floor with a card and a detail dialog.
+- Files: `index.html`, `css/lift.css`, `js/lift.js`. No libraries: `position: sticky` pins, one
+  scroll-driven render function does the ride (the menu plays the same function on a timer).
+- Photos in `images/web/lift/`, originals in `images/lift/` and `images/` (git-ignored). Only
+  floors next to the current one load their photo.
+- Clouds and the door photo start on the first interaction (clouds during load cost ~25 Lighthouse points).
 - Fonts: Archivo (display), Atkinson Hyperlegible Next (text). One accent: amber `#FFB547`.

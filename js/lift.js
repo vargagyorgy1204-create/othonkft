@@ -1,157 +1,461 @@
+/* One lift. The icon is the menu, and between two floors it grows into the car that takes you there.
+   The tower is pinned with position: sticky; a ride is a pure function of the scroll position, so it
+   runs backwards for free. The floor menu plays the same function on a timer. */
 (function () {
   "use strict";
 
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var phone = window.matchMedia("(max-width: 820px)");
   var $ = function (id) { return document.getElementById(id); };
   var all = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+  var seg = function (p, a, b) { return clamp((p - a) / (b - a)); };
+  var mix = function (a, b, t) { return a + (b - a) * t; };
+  var smooth = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  var expo = function (t) { return t <= 0 ? 0 : t >= 1 ? 1 : t < 0.5 ? Math.pow(2, 20 * t - 10) / 2 : (2 - Math.pow(2, -20 * t + 10)) / 2; };
 
-  // Layout position, ignoring the transforms the ride applies while it moves.
-  var pageTop = function (el) {
-    var y = 0;
-    for (; el; el = el.offsetParent) y += el.offsetTop;
-    return y;
+  var tower = $("tower");
+  var shaft = $("shaft");
+  var stops = all(".stop");
+  var floors = stops.map(function (el) { return { el: el, no: Number(el.dataset.floor), name: el.dataset.name, inner: el.querySelector(".stop__inner") }; });
+  var last = floors.length - 1;
+  var indexOf = function (no) { for (var i = 0; i <= last; i++) if (floors[i].no === no) return i; return -1; };
+
+  /* ---------------------------------------------------------------- geometry */
+  var vh = 0, ride = 0, dwell = 0, step = 1;
+  var towerTop = function () { return tower.getBoundingClientRect().top + window.scrollY; };
+  var anchor = function (i) { return towerTop() + i * step; };
+  var measure = function () {
+    vh = shaft.offsetHeight;
+    ride = reduce ? 0 : vh * (phone.matches ? 0.75 : 1.3); // phones: about one swipe
+    dwell = vh * (reduce ? 0.7 : 0.35);
+    step = ride + dwell;
+    tower.style.height = Math.round(vh + last * step) + "px";
   };
-  var scrollToEl = function (el) {
-    var y = Math.max(0, pageTop(el) - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0));
-    if (window.__lenis) window.__lenis.scrollTo(y);
-    else window.scrollTo({ top: y, behavior: reduceMotion ? "auto" : "smooth" });
+  // Where the scroll position is: on floor i, p of the way to floor i + 1.
+  var locate = function (t) {
+    if (t >= last * step) return { i: last, p: 0 };
+    t = Math.max(0, t);
+    if (reduce) return { i: Math.round(t / step), p: 0 };
+    var i = Math.floor(t / step);
+    return { i: i, p: clamp((t - i * step - dwell / 2) / ride) };
   };
-  document.addEventListener("click", function (e) {
-    var link = e.target.closest('a[href^="#"]');
-    var target = link && document.getElementById(link.getAttribute("href").slice(1));
-    if (!target) return;
-    e.preventDefault();
-    // after the menu has released the page
-    requestAnimationFrame(function () {
-      scrollToEl(target);
-      history.replaceState(null, "", "#" + target.id);
-      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
-      target.focus({ preventScroll: true });
+
+  /* ---------------------------------------------------------------- the floors */
+  var onStage = -1;
+  var showStop = function (i, near) {
+    floors.forEach(function (f, k) {
+      f.el.classList.toggle("is-on", k === i);
+      // only floors next to us fetch their photo
+      f.el.classList.toggle("is-near", Math.abs(k - i) <= 1 || near.indexOf(k) !== -1);
+    });
+    onStage = i;
+  };
+
+  /* ---------------------------------------------------------------- the icon */
+  var lift = $("lift");
+  var iconSegs = all(".seg", lift);
+  var setDigits = function (segs, n) {
+    var text = String(n);
+    segs[0].dataset.d = text.length > 1 ? text[0] : "";
+    segs[1].dataset.d = text[text.length - 1];
+  };
+  var settled = 0;
+  var sayTimer = null;
+  var ding = function (el) {
+    el.classList.remove("is-ding");
+    void el.offsetWidth;
+    el.classList.add("is-ding");
+  };
+  var arrive = function (i) {
+    if (i === settled) return;
+    lift.classList.toggle("is-up", i < settled);
+    settled = i;
+    var f = floors[i];
+    setDigits(iconSegs, f.no);
+    $("liftNo").textContent = f.no + ". emelet,";
+    $("liftName").textContent = f.name;
+    all("#menu a[data-go]").forEach(function (a) {
+      a.setAttribute("aria-current", Number(a.dataset.go) === f.no ? "true" : "false");
+    });
+    ding(lift);
+    clearTimeout(sayTimer);
+    sayTimer = setTimeout(function () { $("liftSay").textContent = "Emelet " + f.no + ", " + f.name; }, 350);
+  };
+
+  /* ---------------------------------------------------------------- the car */
+  var cab = $("cab");
+  var q = function (sel) { return cab.querySelector(sel); };
+  var box = q(".cab__box"), clip = q(".cab__clip"), shade = q(".cab__shade"), glass = q(".cab__glass");
+  var doorL = q(".cab__door--left"), doorR = q(".cab__door--right");
+  var shines = all(".cab__shine", cab);
+  var strips = q(".cab__strips"), bars = all("i", strips);
+  var panel = q(".cab__panel"), display = $("cabDisplay"), cabSegs = all(".seg", display), cabName = q(".cab__name");
+  var keys = {};
+  all("[data-key]", cab).forEach(function (k) { keys[k.dataset.key] = k; });
+  var cabOn = false, route = "", rect = null, dinged = false;
+
+  var doorsWanted = function () {
+    all("img[data-lazy]", cab).forEach(function (img) { img.loading = "eager"; img.removeAttribute("data-lazy"); });
+  };
+  var openCab = function () {
+    doorsWanted();
+    cabOn = true;
+    cab.classList.add("is-on");
+    var icon = lift.getBoundingClientRect();
+    var margin = phone.matches ? 0 : window.innerWidth * 0.04;
+    var marginY = phone.matches ? window.innerWidth * 0.02 : margin;
+    var W = cab.offsetWidth, H = cab.offsetHeight;
+    box.style.inset = marginY + "px " + margin + "px";
+    var digits = display.querySelector(".cab__digits");
+    var dw = display.offsetWidth, dh = digits.offsetHeight;
+    var small = lift.querySelector(".lift__digits").getBoundingClientRect();
+    var big = Math.min(phone.matches ? 2.6 : 5, H * 0.16 / dh, (W - 2 * margin - 32) / dw);
+    rect = {
+      icon: icon, margin: margin, marginY: marginY, W: W, H: H,
+      from: { x: small.left + small.width / 2, y: small.top + small.height / 2, s: small.height / dh },
+      to: { x: W / 2, y: marginY + 20 + dh * big / 2, s: big },
+      cx: dw / 2, cy: digits.offsetTop + dh / 2
+    };
+  };
+  var closeCab = function () {
+    if (!cabOn) return;
+    cabOn = false;
+    route = "";
+    dinged = false;
+    cab.classList.remove("is-on");
+    lift.classList.remove("is-away");
+  };
+
+  var setRoute = function (a, b) {
+    var id = a + ">" + b;
+    if (id === route) return;
+    route = id;
+    Object.keys(keys).forEach(function (k) {
+      keys[k].classList.toggle("is-from", Number(k) === floors[a].no);
+      keys[k].classList.toggle("is-to", Number(k) === floors[b].no);
+    });
+    q(".cab__from").textContent = floors[a].no + " " + floors[a].name;
+    q(".cab__to").textContent = floors[b].no + " " + floors[b].name;
+    cab.classList.toggle("is-up", floors[b].no > floors[a].no);
+  };
+
+  // i → j, p of the way. "back" means the visitor is riding this stretch the other way round.
+  var render = function (i, j, p, back) {
+    if (p <= 0.001 || p >= 0.999) {
+      var at = p < 0.5 ? i : j;
+      closeCab();
+      if (onStage !== at) showStop(at, []);
+      floors.forEach(function (f) { f.inner.style.opacity = ""; });
+      arrive(at);
+      return;
+    }
+    if (!cabOn) openCab();
+    var here = p < 0.5 ? i : j;
+    if (onStage !== here) showStop(here, [i, j]);
+
+    var grow = smooth(seg(p, 0, 0.14)) * (1 - smooth(seg(p, 0.85, 1)));
+    var shut = expo(seg(p, 0.18, 0.34)) * (1 - expo(seg(p, 0.66, 0.84)));
+    var travel = seg(p, 0.34, 0.66);
+
+    // the card of the floor we leave goes, the next one comes as the car shrinks
+    floors[i].inner.style.opacity = 1 - seg(p, 0, 0.1);
+    floors[j].inner.style.opacity = seg(p, 0.88, 1);
+
+    // the car grows out of the icon
+    var r = rect.icon, m = rect.margin, my = rect.marginY;
+    clip.style.clipPath = "inset(" +
+      mix(r.top, my, grow) + "px " + mix(rect.W - r.right, m, grow) + "px " +
+      mix(rect.H - r.bottom, my, grow) + "px " + mix(r.left, m, grow) + "px round " + mix(12, 24, grow) + "px)";
+    // the room we leave stays visible as the doors close; the next one is clear as they open
+    var open = p < 0.5 ? 0 : seg(p, 0.66, 0.84);
+    shade.style.opacity = grow * 0.7 * (1 - open * 0.85);
+    glass.style.opacity = 1 - open;
+
+    // doors, with light sliding over the metal while they move
+    doorL.style.transform = "translate3d(" + (-101 * (1 - shut)) + "%,0,0)";
+    doorR.style.transform = "translate3d(" + (101 * (1 - shut)) + "%,0,0)";
+    shines.forEach(function (s) {
+      s.style.opacity = shut > 0.01 && shut < 0.99 ? 1 : 0;
+      s.style.transform = "translate3d(" + (-120 + shut * 440) + "%,0,0)";
+    });
+
+    // the ride: light streaks run past, the car trembles, the digits count
+    var going = Math.sin(Math.PI * travel);
+    var down = floors[j].no < floors[i].no;
+    strips.style.opacity = going;
+    bars.forEach(function (bar, k) {
+      var run = (travel * (3 + k % 3) + k * 0.23) % 1;
+      bar.style.transform = "translate3d(0," + (down ? 100 - run * 200 : run * 200 - 100) + "%,0)";
+    });
+    var shake = travel > 0 && travel < 1 ? going : 0;
+    box.style.transform = "translate3d(" + (Math.sin(travel * 95) * 1.3 * shake) + "px," + (Math.cos(travel * 131) * 1.7 * shake) + "px,0)";
+
+    var n = Math.round(mix(floors[i].no, floors[j].no, smooth(travel)));
+    setDigits(cabSegs, n);
+    setRoute(back ? j : i, back ? i : j);
+    var target = back ? i : j;
+    var reading = floors[travel > 0.5 ? j : i];
+    cabName.textContent = reading.name;
+    var there = back ? travel <= 0.02 : travel >= 0.98;
+    if (there && !dinged && shut > 0.9) { ding(display); dinged = true; }
+    else if (travel > 0.2 && travel < 0.8) { dinged = false; display.classList.remove("is-ding"); }
+    keys[floors[target].no].classList.toggle("is-there", there);
+    q(".cab__chevrons").style.transform = "translate3d(0," + ((travel * 8) % 1 - 0.5) * (floors[target].no < floors[back ? j : i].no ? 14 : -14) + "px,0)";
+
+    // the big display travels from the icon to the head of the car and back
+    var a = rect.from, b = rect.to;
+    var s = mix(a.s, b.s, grow);
+    display.style.transform = "translate3d(" + (mix(a.x, b.x, grow) - rect.cx * s) + "px," + (mix(a.y, b.y, grow) - rect.cy * s) + "px,0) scale(" + s + ")";
+    display.style.setProperty("--grow", grow);
+    panel.style.opacity = seg(p, 0.07, 0.16) * (1 - seg(p, 0.84, 0.92));
+    lift.classList.toggle("is-away", grow > 0.03);
+  };
+
+  /* ---------------------------------------------------------------- scroll drives it */
+  var current = 0;   // eased tower offset
+  var target = 0;
+  var lastShown = 0;
+  var back = false;
+  var express = false;
+  var running = false;
+
+  var draw = function () {
+    var at = locate(current);
+    if (current !== lastShown) {
+      back = current < lastShown;
+      lastShown = current;
+    }
+    if (reduce || at.i >= last) {
+      closeCab();
+      if (onStage !== at.i) showStop(at.i, []);
+      floors.forEach(function (f) { f.inner.style.opacity = ""; });
+      arrive(at.i);
+      return;
+    }
+    render(at.i, at.i + 1, at.p, back && at.p > 0 && at.p < 1);
+  };
+  var before = 0;
+  var frame = function (now) {
+    var dt = Math.min(64, now - before || 16);
+    before = now;
+    if (!express) {
+      var gap = target - current;
+      // a little weight for wheels; touch screens have their own
+      if (reduce || phone.matches || Math.abs(gap) > step * 1.5 || Math.abs(gap) < 0.6) current = target;
+      else current += gap * (1 - Math.pow(0.8, dt / 16));
+      draw();
+    }
+    if (express || current !== target) requestAnimationFrame(frame);
+    else running = false;
+  };
+  var wake = function () {
+    if (!running) { running = true; before = 0; requestAnimationFrame(frame); }
+  };
+  var onScroll = function () {
+    target = window.scrollY - towerTop();
+    wake();
+  };
+  var snap = function () {
+    target = current = lastShown = window.scrollY - towerTop();
+    back = false;
+    draw();
+  };
+  var jumpTo = function (y) {
+    window.scrollTo({ top: y, behavior: "instant" });
+  };
+
+  /* ---------------------------------------------------------------- the express ride (menu, links) */
+  var focusIn = function (el) {
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+    el.focus({ preventScroll: true });
+  };
+  // element is set when the destination sits below the tower
+  var travelTo = function (i, element) {
+    var y = function () {
+      if (!element) return anchor(i);
+      return element.getBoundingClientRect().top + window.scrollY - 96;
+    };
+    var land = function () {
+      jumpTo(y());
+      express = false;
+      snap();
+      focusIn(element || floors[i].el);
+    };
+    var from = settled;
+    if (reduce || from === i || express) { land(); return; }
+    express = true;
+    wake();
+    var start = null, moved = false;
+    var total = 1500;
+    var go = function (now) {
+      if (start === null) start = now;
+      var p = clamp((now - start) / total);
+      if (p >= 0.5 && !moved) { moved = true; jumpTo(y()); }
+      render(from, i, Math.min(p, 0.9995), false);
+      if (p < 1) requestAnimationFrame(go);
+      else land();
+    };
+    requestAnimationFrame(go);
+  };
+
+  /* ---------------------------------------------------------------- dialogs and links */
+  var menu = $("menu");
+  lift.addEventListener("click", function () {
+    menu.showModal();
+    lift.setAttribute("aria-expanded", "true");
+    var here = menu.querySelector('[aria-current="true"]');
+    if (here) here.focus();
+  });
+  menu.addEventListener("close", function () { lift.setAttribute("aria-expanded", "false"); });
+  // click outside closes, also where closedby is not supported
+  all("dialog.menu").forEach(function (d) {
+    d.addEventListener("click", function (e) {
+      if (e.target !== d) return;
+      var r = d.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
     });
   });
 
-  $("year").textContent = new Date().getFullYear();
+  var openDetail = function (stop) {
+    var card = stop.querySelector(".card");
+    var copy = function (to, sel) {
+      var node = card.querySelector(sel);
+      $(to).innerHTML = node ? node.innerHTML : "";
+    };
+    $("d-title").textContent = card.querySelector(".card__title").textContent;
+    $("d-meta").textContent = card.querySelector(".card__floor").textContent + ", " + card.querySelector(".badge").textContent.toLowerCase();
+    copy("d-price", ".card__price");
+    copy("d-specs", ".card__specs");
+    copy("d-features", ".card__features");
+    $("d-loc").innerHTML = card.querySelector(".card__loc").outerHTML;
+    var more = stop.querySelector("template.more").content;
+    $("d-text").innerHTML = more.querySelector("p").outerHTML;
+    var scene = stop.querySelector(".scene img");
+    var photos = [{ src: scene.currentSrc || scene.src, alt: scene.alt }].concat(all("img", more).map(function (img) {
+      return { src: img.getAttribute("src"), alt: img.alt };
+    }));
+    var main = $("d-main");
+    var thumbs = $("d-thumbs");
+    thumbs.textContent = "";
+    var choose = function (k) {
+      main.src = photos[k].src;
+      main.alt = photos[k].alt;
+      all("button", thumbs).forEach(function (b, n) { b.setAttribute("aria-pressed", n === k ? "true" : "false"); });
+    };
+    photos.forEach(function (photo, k) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", (k + 1) + ". kép: " + photo.alt);
+      var img = document.createElement("img");
+      img.src = photo.src;
+      img.alt = "";
+      b.appendChild(img);
+      b.addEventListener("click", function () { choose(k); });
+      thumbs.appendChild(b);
+    });
+    choose(0);
+  };
+  var openSheet = function (id, stop) {
+    var d = $(id);
+    if (id === "detail") openDetail(stop);
+    d.showModal();
+    d.scrollTop = 0;
+  };
 
-  /* ---------------- floor menu (indicator and burger open the same panel) */
-  var menu = $("floorMenu");
-  var openers = [$("lift"), $("burger")];
-  var behind = all("main, .footer, .top, .skip");
-  var opener = null;
-  var setMenu = function (open, returnFocus) {
-    document.body.classList.toggle("menu-open", open);
-    document.body.style.overflow = open ? "hidden" : "";
-    menu.inert = !open;
-    behind.forEach(function (el) { el.inert = open; });
-    openers.forEach(function (b) { b.setAttribute("aria-expanded", open ? "true" : "false"); });
-    if (open) $("floorClose").focus({ preventScroll: true });
-    else if (returnFocus && opener) opener.focus({ preventScroll: true });
+  // anchors that now live on a floor or inside a sheet
+  var PLACES = { ingatlanok: "f21", exkluziv: "f22", kalkulator: "f11" };
+  var SHEETS = { szolgaltatasok: "dlg-house", rolunk: "dlg-house", team: "dlg-house", partnerbankok: "dlg-money" };
+  var goTo = function (id) {
+    if (id === "tartalom") { focusIn($("tartalom")); return true; }
+    if (SHEETS[id]) {
+      var i = indexOf(SHEETS[id] === "dlg-house" ? 10 : 11);
+      travelTo(i);
+      setTimeout(function () { openSheet(SHEETS[id]); $(id).scrollIntoView(); }, reduce ? 0 : 1600);
+      return true;
+    }
+    var el = $(PLACES[id] || id);
+    if (!el) return false;
+    var stop = el.closest(".stop");
+    if (stop) travelTo(stops.indexOf(stop));
+    else travelTo(last, el);
+    return true;
   };
-  openers.forEach(function (btn) {
-    btn.addEventListener("click", function () { opener = btn; setMenu(true); });
-  });
-  $("floorClose").addEventListener("click", function () { setMenu(false, true); });
-  $("floorBackdrop").addEventListener("click", function () { setMenu(false, true); });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && document.body.classList.contains("menu-open")) setMenu(false, true);
-  });
-  all("a", menu).forEach(function (link) {
-    link.addEventListener("click", function () { setMenu(false, false); });
+
+  document.addEventListener("click", function (e) {
+    var opener = e.target.closest("[data-open]");
+    if (opener) { openSheet(opener.dataset.open, opener.closest(".stop")); return; }
+    var link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    var id = link.getAttribute("href").slice(1);
+    if (!$(PLACES[id] || id) && !SHEETS[id]) return;
+    e.preventDefault();
+    var dialog = link.closest("dialog");
+    if (dialog) dialog.close();
+    // after the dialog has given the focus back
+    requestAnimationFrame(function () {
+      goTo(id);
+      if (id !== "tartalom") history.replaceState(null, "", "#" + id);
+    });
   });
 
-  /* ---------------- floor indicator: 24 down to 0 with the scroll */
-  var floors = all("[data-floor]").map(function (el) {
-    return { el: el, no: Number(el.dataset.floor), name: "" };
+  // tabbing onto another floor takes the page there
+  tower.addEventListener("focusin", function (e) {
+    var stop = e.target.closest(".stop");
+    if (!stop || express) return;
+    var i = stops.indexOf(stop);
+    if (i === settled && !cabOn) return;
+    jumpTo(anchor(i));
+    snap();
   });
-  all("a[data-go]", menu).forEach(function (a) {
-    floors.forEach(function (f) { if (f.no === Number(a.dataset.go)) { f.name = a.querySelector("span").textContent; f.link = a; } });
-  });
-  var lift = $("lift");
-  var segments = all(".seg", lift);
-  var shown = 24;
-  var atFloor = floors[0];
-  var lastY = window.scrollY;
-  var moving = null;
-  var show = function (n) {
-    var text = String(n);
-    segments[0].dataset.d = text.length > 1 ? text[0] : "";
-    segments[1].dataset.d = text[text.length - 1];
-  };
-  var ding = function () {
-    lift.classList.add("is-ding");
-    clearTimeout(ding.timer);
-    ding.timer = setTimeout(function () { lift.classList.remove("is-ding"); }, 900);
-  };
-  var measure = function () {
-    var vh = window.innerHeight;
-    var y = window.scrollY;
-    var number = floors[floors.length - 1].no;
-    var current = floors[floors.length - 1];
-    // A floor "holds" while its section fills the screen; between two floors the display counts.
-    for (var i = 0; i < floors.length; i++) {
-      var top = pageTop(floors[i].el);
-      var start = top - vh * 0.35;
-      var end = top + floors[i].el.offsetHeight - vh * 0.75;
-      // floors overlap during a ride: let go before the next one arrives
-      if (i < floors.length - 1) end = Math.min(end, pageTop(floors[i + 1].el) - vh * 0.5);
-      if (y < start && i > 0) {
-        var before = floors[i - 1];
-        var from = Math.min(pageTop(before.el) + before.el.offsetHeight - vh * 0.75, top - vh * 0.5);
-        var part = Math.min(1, Math.max(0, (y - from) / Math.max(1, start - from)));
-        number = Math.round(before.no + (floors[i].no - before.no) * part);
-        current = part < 0.5 ? before : floors[i];
-        break;
-      }
-      if (y <= end || i === floors.length - 1) { number = floors[i].no; current = floors[i]; break; }
-    }
-    if (held !== null) {
-      number = held;
-      floors.forEach(function (f) { if (f.no === held) current = f; });
-    }
-    if (number !== shown) { shown = number; show(number); }
-    if (current !== atFloor) {
-      atFloor = current;
-      $("liftName").textContent = current.name;
-      floors.forEach(function (f) { f.link.setAttribute("aria-current", f === current ? "true" : "false"); });
-    }
-    if (held === null && number === current.no && current.dinged !== true) {
-      floors.forEach(function (f) { f.dinged = false; });
-      current.dinged = true;
-      ding();
-    }
-    if (y !== lastY) {
-      lift.classList.toggle("is-up", y < lastY);
-      lift.classList.add("is-moving");
-      clearTimeout(moving);
-      moving = setTimeout(function () { lift.classList.remove("is-moving"); }, 220);
-      lastY = y;
-    }
-  };
-  // While the doors are shut the display already shows the next floor, and dings.
-  var held = null;
-  window.liftHold = function (no) {
-    if (no === held) return;
-    held = no;
-    measure();
-    if (no === null) return;
-    floors.forEach(function (f) { f.dinged = f.no === no; });
-    ding();
-  };
-  var queued = false;
-  var onScroll = function () {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(function () { queued = false; measure(); });
-  };
-  floors[0].dinged = true;
-  floors[0].link.setAttribute("aria-current", "true");
+
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
-  if (window.scrollY > 0) onScroll();
+  var resize = function () {
+    var at = settled;
+    var inTower = window.scrollY - towerTop() <= last * step + 2;
+    closeCab();
+    measure();
+    if (inTower && window.scrollY > 0) jumpTo(anchor(at));
+    snap();
+  };
+  var width = window.innerWidth, height = 0;
+  window.addEventListener("resize", function () {
+    // a phone's toolbar sliding away is not a new layout
+    if (window.innerWidth === width && Math.abs(shaft.offsetHeight - height) < 2) return;
+    width = window.innerWidth;
+    height = shaft.offsetHeight;
+    resize();
+  });
 
-  /* ---------------- search: the sentence filters the listing cards */
+  measure();
+  height = vh;
+  showStop(0, []);
+  snap();
+  if (location.hash.length > 1) {
+    var id = location.hash.slice(1);
+    var el = $(PLACES[id] || id);
+    if (el) {
+      var stop = el.closest(".stop");
+      jumpTo(stop ? anchor(stops.indexOf(stop)) : el.getBoundingClientRect().top + window.scrollY - 96);
+      snap();
+    }
+  }
+
+  // The clouds are costly to draw during page load, so they start drifting on the first sign of a
+  // visitor. The door photo is fetched then too, ready for the first ride.
+  var signs = ["pointerdown", "pointermove", "touchstart", "wheel", "scroll", "keydown"];
+  var visitor = function () {
+    signs.forEach(function (name) { window.removeEventListener(name, visitor); });
+    document.documentElement.classList.add("is-visited");
+    if (!reduce) doorsWanted();
+  };
+  signs.forEach(function (name) { window.addEventListener(name, visitor, { passive: true }); });
+  if (window.scrollY > 0) visitor();
+
+  /* ---------------------------------------------------------------- search: matches are floors to ride to */
+  $("year").textContent = new Date().getFullYear();
   var form = $("searchForm");
   var fields = form.elements;
-  var cards = all("#listingsGrid .card");
   var fold = function (text) {
     return text.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
   };
@@ -160,46 +464,54 @@
     form.classList.toggle("is-rent", rent);
     fields.price.setAttribute("aria-label", rent ? "Legmagasabb bérleti díj, ezer forint havonta" : "Legmagasabb ár, millió forint");
   };
-  var applySearch = function () {
-    var deal = fields.deal.value;
-    var type = fields.type.value;
-    var place = fold(fields.loc.value);
-    var max = parseFloat(fields.price.value.replace(",", ".").replace(/[^0-9.]/g, ""));
-    if (deal === "kiado") max = max / 1000; // rent is asked in thousand Ft
-    var filtered = Boolean(deal || type || place || !isNaN(max));
-    var found = 0;
-    cards.forEach(function (card) {
-      var tags = card.getAttribute("data-tags").split(" ");
-      var text = fold(card.querySelector(".card__title").textContent + " " + card.querySelector(".card__loc").textContent);
-      var match =
-        (!deal || tags.indexOf(deal) !== -1) &&
-        (!type || tags.indexOf(type) !== -1) &&
-        (!place || text.indexOf(place) !== -1) &&
-        (isNaN(max) || parseFloat(card.getAttribute("data-price")) <= max);
-      card.classList.toggle("is-hidden", !match);
-      if (match) found++;
-    });
-    $("listingsEmpty").hidden = found !== 0;
-    $("listingsCount").textContent = filtered ? found + " találat" : "";
-    $("listingsReset").hidden = !filtered;
-    document.dispatchEvent(new CustomEvent("layout-changed"));
-  };
   form.addEventListener("change", function (e) {
     if (e.target.name === "deal") { fields.price.value = ""; syncUnit(); }
   });
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    applySearch();
-    scrollToEl($("ingatlanok"));
-  });
-  $("listingsReset").addEventListener("click", function () {
-    form.reset();
-    syncUnit();
-    applySearch();
+    var deal = fields.deal.value;
+    var type = fields.type.value;
+    var place = fold(fields.loc.value);
+    var max = parseFloat(fields.price.value.replace(",", ".").replace(/[^0-9.]/g, ""));
+    if (deal === "kiado") max = max / 1000; // rent is asked in thousand Ft
+    var found = all(".stop[data-tags]").filter(function (stop) {
+      var tags = stop.dataset.tags.split(" ");
+      var text = fold(stop.querySelector(".card__title").textContent + " " + stop.querySelector(".card__loc").textContent);
+      return (!deal || tags.indexOf(deal) !== -1) &&
+        (!type || tags.indexOf(type) !== -1) &&
+        (!place || text.indexOf(place) !== -1) &&
+        (isNaN(max) || parseFloat(stop.dataset.price) <= max);
+    });
+    var list = $("resultsList");
+    list.textContent = "";
+    found.forEach(function (stop) {
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = "#" + stop.id;
+      var no = document.createElement("b");
+      no.textContent = stop.dataset.floor;
+      var text = document.createElement("span");
+      text.textContent = stop.querySelector(".card__title").textContent;
+      var small = document.createElement("small");
+      small.textContent = stop.querySelector(".card__loc").textContent.trim() + ", " + stop.querySelector(".card__price").textContent;
+      text.appendChild(small);
+      a.appendChild(no);
+      a.appendChild(text);
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    if (!found.length) {
+      var li = document.createElement("li");
+      li.className = "results__empty";
+      li.textContent = "Nincs a szűrésnek megfelelő ingatlan. Próbáljon más keresési feltételeket.";
+      list.appendChild(li);
+    }
+    $("results").showModal();
+    $("r-title").textContent = found.length + " találat";
   });
   syncUnit();
 
-  /* ---------------- booking: no past dates */
+  /* ---------------------------------------------------------------- booking: no past dates */
   var date = $("bookingDate");
   var now = new Date();
   date.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -210,7 +522,7 @@
   date.addEventListener("input", checkDate);
   date.addEventListener("change", checkDate);
 
-  /* ---------------- demo forms, hearts, social buttons */
+  /* ---------------------------------------------------------------- demo forms, hearts, social buttons */
   all("form[data-demo]").forEach(function (f) {
     var status = f.querySelector(".form-status") || f.parentElement.querySelector(".form-status");
     f.addEventListener("submit", function (e) {
@@ -234,7 +546,7 @@
     btn.addEventListener("animationend", function () { btn.classList.remove("is-popping"); });
   });
 
-  /* ---------------- loan calculator */
+  /* ---------------------------------------------------------------- loan calculator */
   var inputs = [$("calcAmount"), $("calcYears"), $("calcRate")];
   var updateCalc = function () {
     var principal = (parseFloat(inputs[0].value) || 0) * 1000000;
@@ -250,8 +562,8 @@
   inputs.forEach(function (el) { el.addEventListener("input", updateCalc); });
   if (inputs.some(function (el) { return el.value !== el.defaultValue; })) updateCalc();
 
-  /* ---------------- FAQ: answers open with a smooth height change */
-  if (!reduceMotion && Element.prototype.animate) {
+  /* ---------------------------------------------------------------- FAQ: answers open with a smooth height change */
+  if (!reduce && Element.prototype.animate) {
     all(".faq details").forEach(function (item) {
       var summary = item.querySelector("summary");
       var running = null;
@@ -274,48 +586,8 @@
           running = null;
           item.classList.remove("is-closing");
           item.style.overflow = "";
-          document.dispatchEvent(new CustomEvent("layout-changed"));
         };
       });
     });
   }
-
-  /* ---------------- reduced motion: simple fades, still scenes */
-  var CONTENT = ".plate, .featured, .units, .service, .steps li, .person, .card, .calc, .advisor, .review, .faq details, .viewing > *, .contact > *";
-  if (reduceMotion) {
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) { entry.target.classList.add("is-in"); io.unobserve(entry.target); }
-        });
-      });
-      all(CONTENT).forEach(function (el) {
-        if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add("fade"); io.observe(el); }
-      });
-      // Instead of doors, the next floor fades in quickly.
-      all("#f18 .stage__pin, #f12 .band, #f8 .band, #f1 .stage__pin, #f0 .band").forEach(function (el) {
-        el.classList.add("fade", "fade--quick");
-        io.observe(el);
-      });
-      io.observe(document.querySelector(".ride--descent"));
-    }
-    return;
-  }
-
-  /* ---------------- motion is fetched on the first sign of a visitor */
-  var signs = ["pointerdown", "pointermove", "touchstart", "wheel", "scroll", "keydown"];
-  var loadMotion = function () {
-    signs.forEach(function (name) { window.removeEventListener(name, loadMotion); });
-    var files = ["vendor/gsap.min.js", "vendor/ScrollTrigger.min.js"];
-    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) files.push("vendor/lenis.min.js");
-    files.push("js/lift-motion.js?v=6");
-    files.forEach(function (src) {
-      var s = document.createElement("script");
-      s.src = src;
-      s.async = false;
-      document.body.appendChild(s);
-    });
-  };
-  signs.forEach(function (name) { window.addEventListener(name, loadMotion, { passive: true }); });
-  if (window.scrollY > 0) loadMotion();
 })();
