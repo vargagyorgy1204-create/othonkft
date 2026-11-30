@@ -650,7 +650,7 @@
       return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : "Kérem, érvényes e-mail-címet adjon meg.";
     },
     tel: function (v) {
-      if (!v.trim()) return "Kérem, adja meg a telefonszámát.";
+      if (!v.trim()) return ""; // optional
       return /^\+?[\d\s()\/-]+$/.test(v.trim()) && v.replace(/\D/g, "").length >= 7 ? "" : "Kérem, érvényes telefonszámot adjon meg.";
     },
     date: function (v, el) {
@@ -662,7 +662,8 @@
   var errors = 0;
   all("form[data-demo]").forEach(function (f) {
     var status = f.querySelector(".form-status") || f.parentElement.querySelector(".form-status");
-    var fields = all("input[required]", f);
+    // required fields, and the phone number, which is only checked when filled in
+    var fields = all("input[required], input[type=tel]", f);
     var dirty = [];
     var sending = false; // the send button is being pressed: don't move it away with a message
     var say = document.createElement("p");
