@@ -384,7 +384,8 @@
 
   document.addEventListener("click", function (e) {
     var opener = e.target.closest("[data-open]");
-    if (opener) { openSheet(opener.dataset.open, opener.closest(".stop")); return; }
+    // the teaser on the roof opens the details of another floor
+    if (opener) { openSheet(opener.dataset.open, $(opener.dataset.stop) || opener.closest(".stop")); return; }
     var link = e.target.closest('a[href^="#"]');
     if (!link) return;
     var id = link.getAttribute("href").slice(1);
