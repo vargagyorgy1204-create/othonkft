@@ -484,16 +484,25 @@ dialog::backdrop{overflow:hidden;overscroll-behavior:contain;background:rgba(8,9
 .footer .field-error{margin-top:8px;color:#ffb4ab;}
 .footer .field-error:empty{margin:0;}
 .newsletter [aria-invalid="true"][aria-invalid]{border:2px solid #ffb4ab;}
-.footer__bottom{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.18);text-align:center;font-size:.9375rem;}
-/* ride back up: 32px of air above (24 of the section's own), 24 below */
-.to-roof{margin:8px 0 20px;}
+.footer__bottom{display:flex;flex-direction:column;align-items:center;row-gap:8px;margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.18);text-align:center;font-size:.9375rem;}
+/* ride back up: an outline button, so that only one amber block sits at the foot */
+.btn.to-roof{margin-top:24px;border:1px solid var(--amber);background:transparent;color:var(--amber);}
+.btn.to-roof:hover{background:var(--amber);color:var(--night);}
 .to-roof .icon{transition:transform .2s ease-out;}
 @media (hover:hover){.to-roof:hover .icon{transform:translateY(-3px);}}
 .to-roof:focus-visible{outline:3px solid var(--amber);outline-offset:3px;}
-@media (prefers-reduced-motion:reduce){.to-roof .icon{transition:none;}}
-@media (max-width:640px){.to-roof{width:100%;max-width:320px;}}
-.made-by{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:700;}
-.footer a.made-by:hover{background:var(--amber);border-color:var(--amber);color:var(--night);text-decoration:none;}
+@media (max-width:640px){
+  /* the whole foot stacks down the middle */
+  .footer__grid{text-align:center;}
+  .footer .socials,.footer nav a{justify-content:center;}
+  .btn.to-roof{width:100%;max-width:320px;}
+}
+/* the signature: amber like the logo's square */
+.footer__bottom p{margin:0;}
+.made-by{display:inline-flex;align-items:center;min-height:44px;margin-bottom:12px;padding:0 22px;border-radius:999px;background:var(--amber);color:var(--night);font-weight:700;transition:background-color .2s ease,transform .2s ease;}
+.footer a.made-by:hover{background:#ffc66f;color:var(--night);text-decoration:none;transform:translateY(-1px);}
+.made-by:focus-visible{outline:3px solid var(--amber);outline-offset:3px;}
+@media (prefers-reduced-motion:reduce){.to-roof .icon,.made-by{transition:none;}}
 
 
 /* Reduced motion: no ride, floors fade into one another */
