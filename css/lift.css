@@ -1,4 +1,4 @@
-/* Othon Kft. (concept), "Lift": one ride down a Budapest tower.
+/* Budai Torony (concept), "Lift": one ride down a Budapest tower.
    Night, concrete and one accent, the amber of a lift display.
    Radius by role: 4 photos, 8 controls, 14 panels. */
 
@@ -55,7 +55,7 @@ h1,h2,h3,h4{font-family:var(--display);font-stretch:112%;font-weight:650;line-he
 .top > *{pointer-events:auto;}
 .brand{display:inline-flex;align-items:center;gap:10px;min-height:48px;color:#fff;}
 .top .brand{padding:6px 14px 6px 6px;border-radius:10px;background:rgba(20,22,26,.82);}
-.brand__mark{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;background:var(--amber);color:var(--night);}
+.brand__mark{flex-shrink:0;width:40px;height:40px;}
 .brand__name{font-family:var(--display);font-stretch:112%;font-weight:700;font-size:1.15rem;white-space:nowrap;}
 .lift{display:grid;grid-template-columns:auto auto;align-items:center;justify-items:center;column-gap:10px;min-width:112px;padding:10px 14px 8px;border-radius:12px;color:#fff;background:linear-gradient(160deg,rgba(40,44,52,.94),rgba(12,13,16,.95));border:1px solid rgba(255,255,255,.2);}
 .lift:hover{border-color:var(--amber);}

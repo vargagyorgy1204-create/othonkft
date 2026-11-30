@@ -1,4 +1,4 @@
-# Othon Kft. demo
+# Budai Torony demo
 
 VarBro portfolio **concept** site, not a real client. Static HTML/CSS/JS, no build step,
 deployed to GitHub Pages from `main` (root).
@@ -15,7 +15,9 @@ deployed to GitHub Pages from `main` (root).
 
 ## Site notes (concept "Lift")
 
-- One company name: "Othon Kft.". Formal Hungarian (Ön), sentence case.
+- One company name: "Budai Torony" (rebranded from "Othon Kft."; the repo and URL keep the old name).
+- Logo: `images/brand/budai-torony-mark.svg`, and `-small.svg` for 16-32px. The PNG artwork is not committed.
+- Formal Hungarian (Ön), sentence case.
 - Icons are inline SVG copied from `lucide-static@1.84.0` (no icon script, for performance).
 - All photos are our own (no Unsplash). Reviews have initials, not photos.
 - Keep `noindex`, the footer concept sentence and the "Made by VarBro" pill.
