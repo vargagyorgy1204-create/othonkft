@@ -643,18 +643,46 @@ dialog::backdrop{overflow:hidden;overscroll-behavior:contain;background:rgba(8,9
 }
 
 /* ---------------------------------------------------------------- lift call buttons, touch screens */
-.tower{position:relative;}
-.snap{position:absolute;left:0;width:1px;height:1px;pointer-events:none;}
 .calls{display:none;}
 @media (max-width:820px),(pointer:coarse){
-  /* one swipe, one floor */
-  /* switched on by script once the floors are marked: before that the footer is the only mark */
-  .js.is-snapping{scroll-snap-type:y mandatory;}
-  .snap{scroll-snap-align:start;scroll-snap-stop:always;}
-  .is-snapping .footer{scroll-snap-align:start;}
   /* a steady width, so the buttons under it never move */
   .lift{min-width:108px;}
-  .js .calls{position:fixed;z-index:1110;top:calc(var(--panel-bottom,72px) + 8px);right:var(--panel-right,10px);width:var(--panel-width,108px);display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;}
+  /* one row, centred under the indicator */
+  .js .calls{position:fixed;z-index:1110;top:calc(var(--panel-bottom,72px) + 9px);right:var(--panel-right,10px);width:var(--panel-width,108px);display:flex;justify-content:center;gap:9px;pointer-events:none;}
+}
+
+/* ---------------------------------------------------------------- touch screens: one screen, no floor scroll */
+/* pulling down must not reload the page by accident */
+html.is-flat{overscroll-behavior-y:none;}
+.is-flat .tower{height:100vh;height:100svh;height:100dvh;}
+.is-flat .shaft{position:relative;height:100%;}
+/* a finger swipes left and right through photos; up and down does nothing */
+.js.is-flat .stop{touch-action:pinch-zoom;}
+/* only the street scrolls: down to the footer */
+.js.is-flat .stop--street{touch-action:pan-y pinch-zoom;}
+.is-flat .footer{display:none;content-visibility:visible;}
+.is-flat.on-ground .footer{display:block;}
+.is-flat .stop__inner{padding-bottom:max(16px,env(safe-area-inset-bottom));}
+.is-flat .floor-panel{max-height:calc(60vh - 76px);max-height:calc(60dvh - 76px);}
+@media (max-width:820px){
+  .is-flat .gallery{padding-bottom:calc(var(--card-h,320px) + max(16px,env(safe-area-inset-bottom)) + 8px);}
+}
+@media (min-width:821px){
+  .is-flat .floor-panel{max-height:calc(60dvh - 36px - 16px);}
+  .is-flat .floor-panel--reviews{max-height:calc(100dvh - 96px - 60px);}
+}
+/* a phone on its side: what does not fit scrolls inside the floor */
+@media (max-height:500px){
+  .js.is-flat .stop__inner{overflow-y:auto;justify-content:flex-start;touch-action:pan-y pinch-zoom;padding-top:100px;}
+  /* the street must hand the swipe on to the page, for the footer */
+  .js.is-flat .stop--street .stop__inner{overflow:visible;}
+  .is-flat .stop__inner > :first-child{margin-top:auto;}
+  .is-flat .stop__inner > *{flex-shrink:0;}
+  /* the arrows go below the call buttons, the lift's panel to the other side */
+  .is-flat .gallery__btn{top:62%;}
+  /* the card stands clear of the left arrow */
+  .is-flat .stop:has(.gallery) .stop__inner{padding-inline:96px;}
+  .is-flat .cab__panel{right:auto;left:12px;}
 }
 body:has(dialog[open]) .calls{visibility:hidden;}
 .call{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:var(--amber);background:linear-gradient(160deg,rgba(40,44,52,.94),rgba(12,13,16,.95));border:1.5px solid rgba(255,181,71,.65);pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:box-shadow .25s ease,background-color .25s ease,border-color .25s ease,transform .12s ease,opacity .25s ease;}
@@ -673,12 +701,4 @@ body:has(dialog[open]) .calls{visibility:hidden;}
 @media (prefers-reduced-motion:reduce){
   .calls.is-hint .call{animation:none;}
   .call{transition:none;}
-}
-/* a phone on its side has no room under the indicator: the two sit beside it */
-@media (orientation:landscape) and (max-height:520px) and (pointer:coarse){
-  .js .calls{top:var(--panel-top,10px);right:calc(var(--panel-right,10px) + var(--panel-width,108px) + 10px);width:auto;flex-direction:row;}
-}
-/* short phones: the headline keeps clear of the call buttons */
-@media (max-width:820px) and (max-height:700px){
-  .roof h1{padding-right:72px;}
 }

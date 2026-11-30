@@ -39,9 +39,9 @@ deployed to GitHub Pages from `main` (root).
   `#dlg-house` (`PANELS` in js/lift.js), so edit the text there only. Main photo `office-*` comes
   from `images/lift/office-v2.jpg` (two laptop logos retouched; the phone file is a wider slice
   over a darkened reflection so both faces survive narrow screens).
-- Touch and narrow screens: two lift call buttons under the indicator (same express ride as the
-  menu), root scroll snapping to `.snap` marks (one swipe, one floor), a first-visit pulse
-  remembered in localStorage `bt-liftHint`.
+- Touch and narrow screens (`html.is-flat`): the tower is one 100dvh screen, floors change only by
+  the two call buttons under the indicator, the menu and links; vertical swipes do nothing. Only the
+  street scrolls (to the footer). First-visit button pulse remembered in `bt-liftHint`.
 - The address only ever names a floor. Dialogs never write a hash; each open dialog holds one
   history entry so Back closes it (`showDialog` in js/lift.js: use it, not `showModal`).
 - Demo forms use their own Hungarian messages (`CHECKS`, `novalidate` set by script).
