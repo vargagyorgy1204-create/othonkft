@@ -270,17 +270,13 @@
     if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
     el.focus({ preventScroll: true });
   };
-  // element is set when the destination sits below the tower
-  var travelTo = function (i, element) {
-    var y = function () {
-      if (!element) return anchor(i);
-      return element.getBoundingClientRect().top + window.scrollY - 96;
-    };
+  var travelTo = function (i) {
+    var y = function () { return anchor(i); };
     var land = function () {
       jumpTo(y());
       express = false;
       snap();
-      focusIn(element || floors[i].el);
+      focusIn(floors[i].el);
     };
     var from = settled;
     if (reduce || from === i || express) { land(); return; }
@@ -301,19 +297,61 @@
 
   /* ---------------------------------------------------------------- dialogs and links */
   var menu = $("menu");
-  lift.addEventListener("click", function () {
+  var menuBody = menu.querySelector(".menu__body");
+  var closing = false;
+  var motions = [];
+  // the panel's outline when it is still the icon: both hang from the same top right corner
+  var asIcon = function () {
+    var panel = menu.getBoundingClientRect();
+    var small = lift.getBoundingClientRect();
+    return "inset(0px 0px " + Math.max(0, panel.height - small.height) + "px " + Math.max(0, panel.width - small.width) + "px round 12px)";
+  };
+  var asPanel = "inset(0px 0px 0px 0px round 14px)";
+  var openMenu = function () {
+    var from = lift.getBoundingClientRect();
+    setDigits(all("#menuDisplay .seg"), floors[settled].no);
+    menu.querySelector("#menuDisplay .lift__name").textContent = floors[settled].name;
     menu.showModal();
+    menu.scrollTop = 0;
     lift.setAttribute("aria-expanded", "true");
-    var here = menu.querySelector('[aria-current="true"]');
-    if (here) here.focus();
+    var here = menu.querySelector('[aria-current="true"]') || menu.querySelector("a[data-go]");
+    here.focus({ preventScroll: true });
+    if (reduce || !menu.animate || !from.width) return;
+    motions = [
+      menu.animate([{ clipPath: asIcon() }, { clipPath: asPanel }], { duration: 360, easing: "cubic-bezier(.2,.8,.2,1)" }),
+      menuBody.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, delay: 180, fill: "backwards" })
+    ];
+  };
+  // content fades, then the panel shrinks back into the icon
+  var closeMenu = function () {
+    if (!menu.open || closing) return;
+    if (reduce || !menu.animate) { menu.close(); return; }
+    closing = true;
+    menu.scrollTop = 0;
+    motions = [
+      menuBody.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, fill: "forwards" }),
+      menu.animate([{ clipPath: asPanel }, { clipPath: asIcon() }], { duration: 270, delay: 90, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" })
+    ];
+    motions[1].onfinish = function () { menu.close(); };
+  };
+  lift.addEventListener("click", openMenu);
+  $("menuClose").addEventListener("click", closeMenu);
+  menu.addEventListener("cancel", function (e) { e.preventDefault(); closeMenu(); });
+  menu.addEventListener("close", function () {
+    motions.forEach(function (animation) { animation.cancel(); });
+    motions = [];
+    closing = false;
+    lift.setAttribute("aria-expanded", "false");
   });
-  menu.addEventListener("close", function () { lift.setAttribute("aria-expanded", "false"); });
-  // click outside closes, also where closedby is not supported
+  // click outside closes
   all("dialog.menu").forEach(function (d) {
     d.addEventListener("click", function (e) {
       if (e.target !== d) return;
       var r = d.getBoundingClientRect();
-      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
+        if (d === menu) closeMenu();
+        else d.close();
+      }
     });
   });
 
@@ -368,23 +406,24 @@
     d.scrollTop = 0;
   };
 
-  // anchors that now live on a floor or inside a sheet
-  var PLACES = { ingatlanok: "f21", exkluziv: "f22", kalkulator: "f11" };
-  var SHEETS = { szolgaltatasok: "dlg-house", rolunk: "dlg-house", team: "dlg-house", partnerbankok: "dlg-money" };
+  // old and new anchors: a floor, or a place inside a sheet
+  var PLACES = { ingatlanok: "f23" };
+  var SHEETS = {
+    szolgaltatasok: "dlg-house", rolunk: "dlg-house", team: "dlg-house", velemenyek: "dlg-house",
+    finanszirozas: "dlg-house", partnerbankok: "dlg-house", gyik: "dlg-house",
+    kapcsolat: "dlg-contact", megtekintes: "dlg-contact"
+  };
+  var showSheet = function (id) {
+    openSheet(SHEETS[id]);
+    var part = $(id);
+    // the first thing in a sheet is simply its top
+    if (id !== "kapcsolat") part.scrollIntoView({ behavior: "instant", block: "start" });
+  };
   var goTo = function (id) {
-    if (id === "tartalom") { focusIn($("tartalom")); return true; }
-    if (SHEETS[id]) {
-      var i = indexOf(SHEETS[id] === "dlg-house" ? 10 : 11);
-      travelTo(i);
-      setTimeout(function () { openSheet(SHEETS[id]); $(id).scrollIntoView(); }, reduce ? 0 : 1600);
-      return true;
-    }
+    if (id === "tartalom") { focusIn($("tartalom")); return; }
+    if (SHEETS[id]) { showSheet(id); return; }
     var el = $(PLACES[id] || id);
-    if (!el) return false;
-    var stop = el.closest(".stop");
-    if (stop) travelTo(stops.indexOf(stop));
-    else travelTo(last, el);
-    return true;
+    if (el) travelTo(stops.indexOf(el.closest(".stop")));
   };
 
   document.addEventListener("click", function (e) {
@@ -394,7 +433,8 @@
     var link = e.target.closest('a[href^="#"]');
     if (!link) return;
     var id = link.getAttribute("href").slice(1);
-    if (!$(PLACES[id] || id) && !SHEETS[id]) return;
+    var el = $(PLACES[id] || id);
+    if (!SHEETS[id] && id !== "tartalom" && !(el && el.closest(".stop"))) return;
     e.preventDefault();
     var dialog = link.closest("dialog");
     if (dialog) dialog.close();
@@ -440,9 +480,9 @@
   if (location.hash.length > 1) {
     var id = location.hash.slice(1);
     var el = $(PLACES[id] || id);
-    if (el) {
-      var stop = el.closest(".stop");
-      jumpTo(stop ? anchor(stops.indexOf(stop)) : el.getBoundingClientRect().top + window.scrollY - 96);
+    if (SHEETS[id]) setTimeout(function () { showSheet(id); }, 0);
+    else if (el && el.closest(".stop")) {
+      jumpTo(anchor(stops.indexOf(el.closest(".stop"))));
       snap();
     }
   }
@@ -484,7 +524,7 @@
       var tags = stop.dataset.tags.split(" ");
       var text = fold(stop.querySelector(".card__title").textContent + " " + stop.querySelector(".card__loc").textContent);
       return (!deal || tags.indexOf(deal) !== -1) &&
-        (!type || tags.indexOf(type) !== -1) &&
+        tags.indexOf(type) !== -1 &&
         (!place || text.indexOf(place) !== -1) &&
         (isNaN(max) || parseFloat(stop.dataset.price) <= max);
     });

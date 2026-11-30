@@ -20,11 +20,15 @@ deployed to GitHub Pages from `main` (root).
 - All photos are our own (no Unsplash). Reviews have initials, not photos.
 - Keep `noindex`, the footer concept sentence and the "Made by VarBro" pill.
 - The lift icon (top right) is the only menu and also the transition between floors.
-- Floors: 24 roof terrace ("Tetőterasz", hero), 23 penthouse (two-storey, "23–24. emelet"), 22 extra offer, 21-15 homes, 11 calculator and advisor, 10 our
-  office (services, steps, about, team, partners), 9-7 offices, 2-1 shops, 0 street (reviews, FAQ,
-  booking, contact, footer). Each listing is one full-screen floor with a card and a detail dialog.
+- One tower in Budapest XIII. Floors (each one a stop): 24 roof terrace (hero), 23 penthouse
+  (two-storey), 22-20 extra offer, 19/18/15/14/12 apartments, 9 our office, 7/5/3 offices,
+  2 shop, 1 hospitality, 0 street (only the footer below). Other floors are counted past.
+- Floor 9's arrow opens the "Irodánk" sheet (about, how we work, team, reviews, loan calculator,
+  FAQ). "@ Kapcsolat" is a dialog, not a floor (booking, message, phone, e-mail).
+- The floor menu grows out of the lift icon and shrinks back into it.
 - Files: `index.html`, `css/lift.css`, `js/lift.js`. No libraries: `position: sticky` pins, one
   scroll-driven render function does the ride (the menu plays the same function on a timer).
+- Photos still to be replaced: floors 20, 14, 12, 7, 5, 3, 1 (reused, cropped or unfitting).
 - Photos in `images/web/lift/`, originals in `images/lift/` and `images/` (git-ignored). Only
   floors next to the current one load their photo.
 - Clouds and the door photo start on the first interaction (clouds during load cost ~25 Lighthouse points).
