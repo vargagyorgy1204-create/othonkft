@@ -533,9 +533,16 @@
     });
     f.addEventListener("input", function () { status.textContent = ""; });
   });
-  all(".like").forEach(function (btn) {
+  // the same home may have a heart in two places (floor 23 and its teaser on the roof)
+  var hearts = all(".like");
+  hearts.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      btn.setAttribute("aria-pressed", btn.classList.toggle("is-liked") ? "true" : "false");
+      var liked = !btn.classList.contains("is-liked");
+      hearts.forEach(function (other) {
+        if (other.getAttribute("aria-label") !== btn.getAttribute("aria-label")) return;
+        other.classList.toggle("is-liked", liked);
+        other.setAttribute("aria-pressed", liked ? "true" : "false");
+      });
     });
   });
   all(".social-btn").forEach(function (btn) {

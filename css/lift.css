@@ -139,9 +139,14 @@ h1,h2,h3,h4{font-family:var(--display);font-stretch:112%;font-weight:650;line-he
 .roof h1{max-width:13ch;font-size:clamp(2.4rem,min(6vw,10svh),5rem);font-stretch:118%;line-height:1.02;}
 .roof__lead{max-width:34em;margin:clamp(8px,1.6svh,16px) 0;font-size:1.15rem;color:#f1ede6;}
 /* the penthouse, a floor down */
-.card--teaser{align-self:flex-start;width:min(420px,100%);margin:0;padding:14px 16px;}
-.card--teaser .card__title{font-size:1.25rem;margin:8px 0 10px;}
-.teaser__foot{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+/* the floor-23 card at about 85%; the heart and the button keep their 44px touch size */
+.card--teaser{align-self:flex-start;width:min(392px,100%);margin:0;padding:17px 19px;font-size:.9375rem;}
+.card--teaser .card__top{gap:7px 9px;min-height:28px;margin-bottom:5px;}
+.card--teaser .card__kicker,.card--teaser .badge{font-size:.8125rem;}
+.card--teaser .card__title{font-size:clamp(1.2rem,2.04vw,1.7rem);margin-bottom:5px;}
+.card--teaser .card__foot{margin-top:12px;padding-top:10px;}
+.card--teaser .card__price{font-size:1.36rem;}
+.card--teaser .btn{min-height:44px;padding:0 18px;}
 @media (prefers-reduced-motion:no-preference){
   .card--teaser{animation:rise .7s cubic-bezier(.215,.61,.355,1) .35s backwards;}
 }
@@ -483,15 +488,16 @@ dialog::backdrop{overflow:hidden;overscroll-behavior:contain;background:rgba(8,9
 @media (min-width:821px) and (max-height:760px){
   .roof h1{font-size:min(5vw,8.6svh);}
   .roof__lead{margin:6px 0 10px;font-size:1.05rem;}
-  .card--teaser{padding:10px 14px;}
-  .card--teaser .card__title{margin:4px 0 6px;font-size:1.15rem;}
+  .card--teaser{padding:12px 17px;}
+  .card--teaser .card__title{font-size:1.23rem;}
+  .card--teaser .card__foot{margin-top:7px;padding-top:7px;}
   .finder{margin-top:14px;padding:10px 14px;}
 }
 @media (max-width:820px) and (max-height:700px){
   .roof h1{font-size:1.7rem;}
   .roof__lead{display:none;}
   .card--teaser{margin-top:8px;padding:10px 12px;}
-  .card--teaser > p:first-child{display:none;}
-  .card--teaser .card__title{margin:0 0 6px;font-size:1.05rem;}
+  .card--teaser .card__title{margin:0 0 2px;font-size:1.05rem;}
+  .card--teaser .card__foot{margin-top:6px;padding-top:6px;}
   .finder{margin-top:8px;padding:10px;}
 }
