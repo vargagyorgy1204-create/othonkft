@@ -102,12 +102,13 @@ h1,h2,h3,h4{font-family:var(--display);font-stretch:112%;font-weight:650;line-he
 .stop__inner{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:12px;width:100%;max-width:1500px;margin-inline:auto;padding:96px clamp(16px,4vw,56px) clamp(16px,4svh,40px);}
 
 /* the card of a floor */
-.card{width:min(460px,100%);padding:20px 22px;border-radius:14px;background:rgba(20,22,26,.9);border:1px solid rgba(255,255,255,.16);}
+.card{position:relative;width:min(460px,100%);padding:20px 22px;border-radius:14px;background:rgba(20,22,26,.9);border:1px solid rgba(255,255,255,.16);}
 .card__top{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;min-height:32px;margin-bottom:6px;}
 .card__floor{color:var(--amber);font-weight:700;font-variant-numeric:tabular-nums;}
 .card__kicker{color:var(--mist);font-size:.9375rem;}
 .badge{padding:3px 12px;border-radius:6px;background:var(--amber);color:var(--night);font-weight:700;font-size:.875rem;}
-.like{display:grid;place-items:center;width:44px;height:44px;margin:-6px -6px -6px auto;border-radius:50%;border:1px solid rgba(255,255,255,.35);color:#fff;}
+.card__top:has(.like){padding-right:46px;}
+.like{position:absolute;top:14px;right:14px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);color:#fff;}
 .like.is-liked{background:var(--amber);border-color:var(--amber);color:var(--night);}
 .like.is-liked svg{fill:currentColor;}
 .card__title{font-size:clamp(1.4rem,2.4vw,2rem);margin-bottom:6px;}

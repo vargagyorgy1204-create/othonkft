@@ -20,7 +20,7 @@ deployed to GitHub Pages from `main` (root).
 - All photos are our own (no Unsplash). Reviews have initials, not photos.
 - Keep `noindex`, the footer concept sentence and the "Made by VarBro" pill.
 - The lift icon (top right) is the only menu and also the transition between floors.
-- Floors: 24 hero, 23 penthouse, 22 extra offer, 21-15 homes, 11 calculator and advisor, 10 our
+- Floors: 24 roof terrace ("Tetőterasz", hero), 23 penthouse (two-storey, "23–24. emelet"), 22 extra offer, 21-15 homes, 11 calculator and advisor, 10 our
   office (services, steps, about, team, partners), 9-7 offices, 2-1 shops, 0 street (reviews, FAQ,
   booking, contact, footer). Each listing is one full-screen floor with a card and a detail dialog.
 - Files: `index.html`, `css/lift.css`, `js/lift.js`. No libraries: `position: sticky` pins, one

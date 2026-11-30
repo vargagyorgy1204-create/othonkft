@@ -324,13 +324,18 @@
       $(to).innerHTML = node ? node.innerHTML : "";
     };
     $("d-title").textContent = card.querySelector(".card__title").textContent;
-    $("d-meta").textContent = card.querySelector(".card__floor").textContent + ", " + card.querySelector(".badge").textContent.toLowerCase();
+    var meta = [card.querySelector(".card__floor").textContent];
+    if (stop.hasAttribute("data-detail-kicker")) meta.push(card.querySelector(".card__kicker").textContent.toLowerCase());
+    meta.push(card.querySelector(".badge").textContent.toLowerCase());
+    $("d-meta").textContent = meta.join(", ");
     copy("d-price", ".card__price");
     copy("d-specs", ".card__specs");
     copy("d-features", ".card__features");
     $("d-loc").innerHTML = card.querySelector(".card__loc").outerHTML;
     var more = stop.querySelector("template.more").content;
     $("d-text").innerHTML = more.querySelector("p").outerHTML;
+    // features that only the detail view has room for
+    all("li", more).forEach(function (li) { $("d-features").appendChild(li.cloneNode(true)); });
     var scene = stop.querySelector(".scene img");
     var photos = [{ src: scene.currentSrc || scene.src, alt: scene.alt }].concat(all("img", more).map(function (img) {
       return { src: img.getAttribute("src"), alt: img.alt };
