@@ -56,6 +56,8 @@ deployed to GitHub Pages from `main` (root).
 - Demo forms use their own Hungarian messages (`CHECKS`, `novalidate` set by script).
 - Files: `index.html`, `css/lift.css`, `js/lift.js`. No libraries: `position: sticky` pins, one
   scroll-driven render function does the ride (the menu plays the same function on a timer).
+- Phone files of floor 9 (`office-phone`) and floor 1 (`f01-vendeglato-phone`) are a wider slice of
+  the photo over a darkened mirrored fill (under the card), not a plain 9:16 crop.
 - Every floor has its own photo. The 03-coworking and 05-kisiroda originals carry brand marks
   (coffee machine, laptop, monitor) that are retouched in the WebP copies; redo that on re-export.
 - Photos in `images/web/lift/`, originals in `images/lift/` and `images/` (git-ignored). Only
