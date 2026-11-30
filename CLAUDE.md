@@ -34,7 +34,7 @@ deployed to GitHub Pages from `main` (root).
   `template.more` (the detail view reads the same list; `data-focus` aims the phone crop). Only the
   next picture is fetched ahead. Originals `images/lift/gal-*.jpg` stay out of git. Retouched in the
   WebP copies, redo on re-export: monitor labels (03-1), laptop logos (05-1), corner sparkle
-  trimmed off (18-2).
+  trimmed off (18-2, 22-0). Floors 22 and 21 use `gal-XX-0` as their main photo.
 - The address only ever names a floor. Dialogs never write a hash; each open dialog holds one
   history entry so Back closes it (`showDialog` in js/lift.js: use it, not `showModal`).
 - Demo forms use their own Hungarian messages (`CHECKS`, `novalidate` set by script).
