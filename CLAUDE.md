@@ -30,6 +30,9 @@ deployed to GitHub Pages from `main` (root).
 - The floor menu grows out of the lift icon and shrinks back into it.
 - Ride length: extra per ride only with the doors shut. Scroll +20% per floor of distance (when
   over 1); menu 1.5 s, +0.6 s per floor of distance (when over 1), capped at 3.5 s (js/lift.js, top).
+- Floor galleries: the left/right arrows browse the floor photo plus the `data-full` pictures in
+  its `template.more` (full-screen copies in `images/web/lift/`). No arrows with fewer than 2 photos.
+  The extra pictures are still generic (`g-*`): replace them with real photos of each space.
 - The address only ever names a floor. Dialogs never write a hash; each open dialog holds one
   history entry so Back closes it (`showDialog` in js/lift.js: use it, not `showModal`).
 - Demo forms use their own Hungarian messages (`CHECKS`, `novalidate` set by script).

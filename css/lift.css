@@ -128,8 +128,28 @@ h1,h2,h3,h4{font-family:var(--display);font-stretch:112%;font-weight:650;line-he
 .faces{display:flex;gap:8px;margin-top:14px;}
 .faces img{width:56px;height:56px;border-radius:50%;object-fit:cover;}
 .card__actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;}
-.go{position:absolute;right:clamp(16px,3vw,40px);top:50%;display:grid;place-items:center;width:64px;height:64px;margin-top:-32px;border-radius:50%;background:rgba(20,22,26,.86);border:2px solid var(--amber);color:var(--amber);transition:background-color .2s ease,color .2s ease;}
-.go:hover{background:var(--amber);color:var(--night);}
+
+/* ---------------------------------------------------------------- floor galleries */
+.js .stop{touch-action:pan-y pinch-zoom;}
+.slide{opacity:0;visibility:hidden;}
+.slide.is-prev{opacity:1;visibility:visible;}
+.slide.is-shown{opacity:1;visibility:visible;z-index:1;}
+.gallery{position:absolute;inset:0;z-index:3;pointer-events:none;}
+.gallery__btn{position:absolute;top:40%;display:grid;place-items:center;width:56px;height:56px;margin-top:-28px;border-radius:50%;border:2px solid var(--amber);color:var(--amber);background:rgba(20,22,26,.2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 0 1px rgba(20,22,26,.6),inset 0 0 0 1px rgba(20,22,26,.45),0 2px 12px rgba(0,0,0,.35);}
+.stop.is-on .gallery__btn{pointer-events:auto;}
+.gallery__btn--prev{left:clamp(12px,3vw,40px);}
+.gallery__btn--next{right:clamp(12px,3vw,40px);}
+/* the arrow keeps it visible on a bright wall */
+.gallery__btn svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.75));}
+.gallery__count{position:absolute;right:clamp(12px,3vw,40px);bottom:clamp(16px,4svh,40px);padding:4px 12px;border-radius:999px;background:rgba(20,22,26,.78);color:#fff;font-weight:700;font-size:.9375rem;font-variant-numeric:tabular-nums;}
+@media (prefers-reduced-motion:no-preference){
+  .slide{transition:opacity .45s ease,transform .45s ease,visibility .45s;transform:translateX(var(--from,0));}
+  .slide.is-shown,.slide.is-prev{transform:none;}
+  .gallery__btn:hover svg,.gallery__btn:focus-visible svg{animation:nudge .9s ease-in-out infinite;}
+  .gallery__btn--prev{--nudge:-4px;}
+  .gallery__btn--next{--nudge:4px;}
+}
+@keyframes nudge{50%{transform:translateX(var(--nudge,4px));}}
 
 /* ---------------------------------------------------------------- 24: rooftop */
 .roof::after{background:linear-gradient(90deg,rgba(20,22,26,.5),rgba(20,22,26,0) 70%),linear-gradient(180deg,rgba(20,22,26,.35) 0%,rgba(20,22,26,.12) 20%,rgba(20,22,26,.68) 52%,rgba(20,22,26,.92) 100%);}
@@ -513,11 +533,14 @@ dialog::backdrop{overflow:hidden;overscroll-behavior:contain;background:rgba(8,9
 }
 @media (max-width:820px){
   .stop__inner{padding:84px 12px 12px;}
+  .gallery__btn{width:48px;height:48px;margin-top:-24px;}
+  .gallery__btn--prev{left:10px;}
+  .gallery__btn--next{right:10px;}
+  .gallery__count{position:static;width:max-content;margin:0 12px 0 auto;}
+  .gallery{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:calc(var(--card-h,320px) + 20px);}
   .stop__inner.roof__inner{padding-inline:18px;}
   .card{--like-top:10px;--like-right:3px;width:100%;max-width:520px;align-self:center;padding:16px;}
   .card__title{font-size:1.35rem;}
-  /* the arrow sits at the right edge, above the card */
-  .go{position:static;align-self:flex-end;order:-1;width:56px;height:56px;margin:0;flex-shrink:0;}
   .detail{grid-template-columns:minmax(0,1fr);gap:20px;padding:72px 16px 40px;}
   .detail__gallery{position:static;}
   .detail__thumbs button{width:auto;flex:1;}

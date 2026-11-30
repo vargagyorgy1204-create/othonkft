@@ -17,7 +17,11 @@
   var tower = $("tower");
   var shaft = $("shaft");
   var stops = all(".stop");
-  var floors = stops.map(function (el) { return { el: el, no: Number(el.dataset.floor), name: el.dataset.name, inner: el.querySelector(".stop__inner") }; });
+  var floors = stops.map(function (el) { return { el: el, no: Number(el.dataset.floor), name: el.dataset.name, inner: el.querySelector(".stop__inner"), nav: null }; });
+  var veil = function (f, v) {
+    f.inner.style.opacity = v;
+    if (f.nav) f.nav.style.opacity = v;
+  };
   var last = floors.length - 1;
   var indexOf = function (no) { for (var i = 0; i <= last; i++) if (floors[i].no === no) return i; return -1; };
 
@@ -176,7 +180,7 @@
       var at = p < 0.5 ? i : j;
       closeCab();
       if (onStage !== at) showStop(at, []);
-      floors.forEach(function (f) { f.inner.style.opacity = ""; });
+      floors.forEach(function (f) { veil(f, ""); });
       arrive(at);
       return;
     }
@@ -191,8 +195,8 @@
     var pace = (0.32 + (extra || 0)) / 0.32;
 
     // the card of the floor we leave goes, the next one comes as the car shrinks
-    floors[i].inner.style.opacity = 1 - seg(p, 0, 0.1);
-    floors[j].inner.style.opacity = seg(p, 0.88, 1);
+    veil(floors[i], 1 - seg(p, 0, 0.1));
+    veil(floors[j], seg(p, 0.88, 1));
 
     // the car grows out of the icon
     var r = rect.icon, m = rect.margin, my = rect.marginY;
@@ -263,7 +267,7 @@
     if (reduce || at.i >= last) {
       closeCab();
       if (onStage !== at.i) showStop(at.i, []);
-      floors.forEach(function (f) { f.inner.style.opacity = ""; });
+      floors.forEach(function (f) { veil(f, ""); });
       arrive(at.i);
       return;
     }
@@ -331,6 +335,119 @@
     requestAnimationFrame(go);
   };
 
+  /* ---------------------------------------------------------------- floor galleries */
+  // A floor's other photos come from the same list as its detail view. They are only built, and
+  // fetched, once someone asks for them.
+  var PORTRAIT = "(max-width: 820px) and (orientation: portrait)";
+  var navIcons = $("navIcons").content.querySelectorAll("svg");
+  var slideOf = function (photo) {
+    var base = "images/web/lift/" + photo.name;
+    var picture = document.createElement("picture");
+    picture.className = "scene slide";
+    picture.setAttribute("aria-hidden", "true");
+    var source = document.createElement("source");
+    source.media = PORTRAIT;
+    source.srcset = base + "-phone.webp";
+    var img = document.createElement("img");
+    img.alt = photo.alt;
+    img.sizes = "100vw";
+    img.srcset = base + "-900.webp 900w, " + base + "-1600.webp 1600w";
+    img.src = base + "-1600.webp";
+    picture.appendChild(source);
+    picture.appendChild(img);
+    return picture;
+  };
+  var galleries = floors.map(function (f) {
+    var more = f.el.querySelector("template.more");
+    var photos = more ? all("img[data-full]", more.content).map(function (img) { return { name: img.dataset.full, alt: img.alt }; }) : [];
+    if (f.no === 24 || f.no === 0 || !photos.length) return null;
+    var main = f.el.querySelector(".scene");
+    var total = photos.length + 1;
+    var at = 0;
+    var slides = null;
+    var hide = null;
+    var nav = document.createElement("div");
+    nav.className = "gallery";
+    var button = function (label, side, k) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "gallery__btn gallery__btn--" + side;
+      b.setAttribute("aria-label", label);
+      b.appendChild(navIcons[k].cloneNode(true));
+      nav.appendChild(b);
+      return b;
+    };
+    var prev = button("Előző kép", "prev", 0);
+    var next = button("Következő kép", "next", 1);
+    var counter = document.createElement("p");
+    counter.className = "gallery__count";
+    counter.setAttribute("aria-hidden", "true");
+    counter.textContent = "1 / " + total;
+    var say = document.createElement("p");
+    say.className = "sr-only";
+    say.setAttribute("aria-live", "polite");
+    nav.appendChild(counter);
+    nav.appendChild(say);
+    f.el.appendChild(nav);
+    f.nav = nav;
+    var card = f.el.querySelector(".card");
+    if (window.ResizeObserver) new ResizeObserver(function () {
+      nav.style.setProperty("--card-h", card.offsetHeight + "px");
+    }).observe(card);
+
+    var show = function (to, dir) {
+      if (!slides) {
+        slides = photos.map(slideOf);
+        var after = main;
+        slides.forEach(function (slide) { f.el.insertBefore(slide, after.nextSibling); after = slide; });
+      }
+      var from = at;
+      at = (to + total) % total;
+      counter.textContent = (at + 1) + " / " + total;
+      say.textContent = (at + 1) + ". kép, összesen " + total + ": " + (at ? photos[at - 1].alt : main.querySelector("img").alt);
+      main.setAttribute("aria-hidden", at ? "true" : "false");
+      clearTimeout(hide);
+      slides.forEach(function (slide, k) {
+        var now = k + 1 === at;
+        var before = k + 1 === from;
+        slide.classList.toggle("is-prev", before && at !== 0);
+        slide.style.setProperty("--from", (dir * 3) + "%");
+        slide.classList.toggle("is-shown", now);
+        slide.setAttribute("aria-hidden", now ? "false" : "true");
+      });
+      // the one underneath goes once the new one has covered it
+      hide = setTimeout(function () { slides.forEach(function (slide) { slide.classList.remove("is-prev"); }); }, 500);
+    };
+    var step = function (dir) { show(at + dir, dir); };
+    prev.addEventListener("click", function () { step(-1); });
+    next.addEventListener("click", function () { step(1); });
+    return { step: step };
+  });
+
+  // arrow keys browse the floor on screen
+  document.addEventListener("keydown", function (e) {
+    if ((e.key !== "ArrowLeft" && e.key !== "ArrowRight") || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (document.querySelector("dialog[open]") || e.target.closest("input, select, textarea")) return;
+    var gallery = galleries[settled];
+    if (!gallery || cabOn || window.scrollY - towerTop() > starts[last] + vh / 2) return;
+    e.preventDefault();
+    gallery.step(e.key === "ArrowRight" ? 1 : -1);
+  });
+  // and a sideways swipe does the same on touch screens
+  var swipe = null;
+  tower.addEventListener("pointerdown", function (e) {
+    swipe = e.pointerType === "mouse" ? null : { x: e.clientX, y: e.clientY };
+  });
+  tower.addEventListener("pointerup", function (e) {
+    if (!swipe) return;
+    var dx = e.clientX - swipe.x;
+    var dy = e.clientY - swipe.y;
+    swipe = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5 || cabOn) return;
+    if (galleries[settled]) galleries[settled].step(dx < 0 ? 1 : -1);
+  });
+  tower.addEventListener("pointercancel", function () { swipe = null; });
+
   /* ---------------------------------------------------------------- dialogs and history */
   // A dialog never shows in the address. While one is open there is one extra history entry, so the
   // Back button closes it; a reload finds nothing that would open it again.
@@ -339,8 +456,10 @@
   var anyOpen = function () { return !!document.querySelector("dialog[open]"); };
   var leaving = false;
   var nextHash = null; // a floor chosen in a dialog, written once the extra entry is gone
+  var openedAt = 0;    // where the page was when the first dialog opened
   var showDialog = function (d) {
     if (!inEntry()) {
+      openedAt = window.scrollY;
       if (location.hash) history.replaceState(null, "", bare());
       history.scrollRestoration = "manual"; // going back must not move the page
       history.pushState({ dialog: true }, "", bare());
@@ -368,7 +487,13 @@
     }
     all("dialog[open]").forEach(function (d) { d.close(); });
     history.scrollRestoration = "auto";
-    if (nextHash) { history.replaceState(null, "", "#" + nextHash); nextHash = null; }
+    if (nextHash) { history.replaceState(null, "", "#" + nextHash); nextHash = null; return; }
+    // going back must leave the page where it was; after a load with a floor in the address the
+    // browser would otherwise go to the top
+    var y = openedAt;
+    var stay = function () { if (Math.abs(window.scrollY - y) > 2) { jumpTo(y); snap(); } };
+    stay();
+    requestAnimationFrame(stay);
   });
 
   /* ---------------------------------------------------------------- dialogs and links */
@@ -450,7 +575,7 @@
     $("d-text").innerHTML = more.querySelector("p").outerHTML;
     // features that only the detail view has room for
     all("li", more).forEach(function (li) { $("d-features").appendChild(li.cloneNode(true)); });
-    var scene = stop.querySelector(".scene img");
+    var scene = stop.querySelector(".scene:not(.slide) img");
     var photos = [{ src: scene.currentSrc || scene.src, alt: scene.alt }].concat(all("img", more).map(function (img) {
       return { src: img.getAttribute("src"), alt: img.alt };
     }));
