@@ -331,6 +331,46 @@
     requestAnimationFrame(go);
   };
 
+  /* ---------------------------------------------------------------- dialogs and history */
+  // A dialog never shows in the address. While one is open there is one extra history entry, so the
+  // Back button closes it; a reload finds nothing that would open it again.
+  var bare = function () { return location.pathname + location.search; };
+  var inEntry = function () { return !!(history.state && history.state.dialog); };
+  var anyOpen = function () { return !!document.querySelector("dialog[open]"); };
+  var leaving = false;
+  var nextHash = null; // a floor chosen in a dialog, written once the extra entry is gone
+  var showDialog = function (d) {
+    if (!inEntry()) {
+      if (location.hash) history.replaceState(null, "", bare());
+      history.scrollRestoration = "manual"; // going back must not move the page
+      history.pushState({ dialog: true }, "", bare());
+    }
+    d.showModal();
+  };
+  var setFloorHash = function (id) {
+    if (inEntry()) nextHash = id;
+    else history.replaceState(null, "", "#" + id);
+  };
+  all("dialog").forEach(function (d) {
+    d.addEventListener("close", function () {
+      // not at once: one dialog often hands over to another
+      setTimeout(function () {
+        if (!anyOpen() && inEntry() && !leaving) { leaving = true; history.back(); }
+      }, 60);
+    });
+  });
+  window.addEventListener("popstate", function () {
+    leaving = false;
+    if (inEntry()) {
+      // forward again into a dialog that is closed: leave it closed
+      if (!anyOpen()) history.replaceState(null, "", bare());
+      return;
+    }
+    all("dialog[open]").forEach(function (d) { d.close(); });
+    history.scrollRestoration = "auto";
+    if (nextHash) { history.replaceState(null, "", "#" + nextHash); nextHash = null; }
+  });
+
   /* ---------------------------------------------------------------- dialogs and links */
   var menu = $("menu");
   var menuBody = menu.querySelector(".menu__body");
@@ -347,7 +387,7 @@
     var from = lift.getBoundingClientRect();
     setDigits(all("#menuDisplay .seg"), floors[settled].no);
     menu.querySelector("#menuDisplay .lift__name").textContent = floors[settled].name;
-    menu.showModal();
+    showDialog(menu);
     menu.scrollTop = 0;
     lift.setAttribute("aria-expanded", "true");
     var here = menu.querySelector('[aria-current="true"]') || menu.querySelector("a[data-go]");
@@ -438,7 +478,7 @@
   var openSheet = function (id, stop) {
     var d = $(id);
     if (id === "detail") openDetail(stop);
-    d.showModal();
+    showDialog(d);
     d.scrollTop = 0;
   };
 
@@ -477,7 +517,7 @@
     // after the dialog has given the focus back
     requestAnimationFrame(function () {
       goTo(id);
-      if (id !== "tartalom") history.replaceState(null, "", "#" + id);
+      if (id !== "tartalom" && !SHEETS[id]) setFloorHash(id);
     });
   });
 
@@ -513,13 +553,17 @@
   height = vh;
   showStop(0, []);
   snap();
-  if (location.hash.length > 1) {
+  // On load an address can only name a floor: we are simply there. Anything else is cleared.
+  if (inEntry()) history.replaceState(null, "", location.href);
+  history.scrollRestoration = "auto";
+  if (location.hash) {
     var id = location.hash.slice(1);
     var el = $(PLACES[id] || id);
-    if (SHEETS[id]) setTimeout(function () { showSheet(id); }, 0);
-    else if (el && el.closest(".stop")) {
-      jumpTo(anchor(stops.indexOf(el.closest(".stop"))));
+    if (el && el.classList.contains("stop")) {
+      jumpTo(anchor(stops.indexOf(el)));
       snap();
+    } else {
+      history.replaceState(null, "", bare());
     }
   }
 
@@ -588,7 +632,7 @@
       li.textContent = "Nincs a szűrésnek megfelelő ingatlan. Próbáljon más keresési feltételeket.";
       list.appendChild(li);
     }
-    $("results").showModal();
+    showDialog($("results"));
     $("r-title").textContent = found.length + " találat";
   });
   syncUnit();
@@ -597,24 +641,87 @@
   var date = $("bookingDate");
   var now = new Date();
   date.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-  var checkDate = function () {
-    var past = date.value !== "" && date.value < date.min;
-    date.setCustomValidity(past ? "Kérjük, mai vagy későbbi napot válasszon." : "");
-  };
-  date.addEventListener("input", checkDate);
-  date.addEventListener("change", checkDate);
 
-  /* ---------------------------------------------------------------- demo forms, hearts, social buttons */
+  /* ---------------------------------------------------------------- demo forms: our own messages */
+  var CHECKS = {
+    text: function (v) { return v.trim() ? "" : "Kérem, adja meg a nevét."; },
+    email: function (v) {
+      if (!v.trim()) return "Kérem, adja meg az e-mail-címét.";
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : "Kérem, érvényes e-mail-címet adjon meg.";
+    },
+    tel: function (v) {
+      if (!v.trim()) return "Kérem, adja meg a telefonszámát.";
+      return /^\+?[\d\s()\/-]+$/.test(v.trim()) && v.replace(/\D/g, "").length >= 7 ? "" : "Kérem, érvényes telefonszámot adjon meg.";
+    },
+    date: function (v, el) {
+      if (el.validity.badInput) return "Kérem, érvényes napot adjon meg.";
+      if (!v) return "Kérem, válasszon napot.";
+      return v < el.min ? "Kérem, mai vagy későbbi napot válasszon." : "";
+    }
+  };
+  var errors = 0;
   all("form[data-demo]").forEach(function (f) {
     var status = f.querySelector(".form-status") || f.parentElement.querySelector(".form-status");
+    var fields = all("input[required]", f);
+    var dirty = [];
+    var sending = false; // the send button is being pressed: don't move it away with a message
+    var say = document.createElement("p");
+    say.className = "sr-only";
+    say.setAttribute("aria-live", "polite");
+    f.parentElement.insertBefore(say, f.nextSibling);
+    f.noValidate = true; // without this script the browser's own checks still work
+
+    fields.forEach(function (el) {
+      var note = document.createElement("p");
+      note.className = "field-error";
+      note.id = "err-" + (++errors);
+      var after = el.closest("label") || f; // the newsletter field has no label
+      after.parentElement.insertBefore(note, after.nextSibling);
+      el.dataset.error = note.id;
+      el.setAttribute("aria-invalid", "false");
+    });
+    var show = function (el, message, aloud) {
+      $(el.dataset.error).textContent = message;
+      el.setAttribute("aria-invalid", message ? "true" : "false");
+      if (message) el.setAttribute("aria-describedby", el.dataset.error);
+      else el.removeAttribute("aria-describedby");
+      if (aloud) say.textContent = message;
+    };
+    var check = function (el) { return CHECKS[el.type](el.value, el); };
+
+    f.addEventListener("input", function (e) {
+      status.textContent = "";
+      if (fields.indexOf(e.target) === -1) return;
+      if (dirty.indexOf(e.target) === -1) dirty.push(e.target);
+      if (e.target.getAttribute("aria-invalid") === "true") show(e.target, check(e.target));
+    });
+    // after leaving a field that was typed in
+    f.addEventListener("focusout", function (e) {
+      var el = e.target;
+      if (sending || fields.indexOf(el) === -1) return;
+      if (dirty.indexOf(el) !== -1 || el.validity.badInput) show(el, check(el), true);
+    });
+    var button = f.querySelector('[type="submit"]');
+    button.addEventListener("pointerdown", function () {
+      sending = true;
+      window.addEventListener("pointerup", function () { setTimeout(function () { sending = false; }, 0); }, { once: true });
+    });
     f.addEventListener("submit", function (e) {
       e.preventDefault();
+      sending = false;
+      var first = null;
+      fields.forEach(function (el) {
+        var message = check(el);
+        show(el, message);
+        if (message && !first) first = el;
+      });
+      if (first) { status.textContent = ""; first.focus(); return; }
       f.reset();
+      dirty = [];
+      say.textContent = "";
       status.textContent = f.getAttribute("data-demo");
     });
-    f.addEventListener("input", function () { status.textContent = ""; });
   });
-  // the same home may have a heart in two places (floor 23 and its teaser on the roof)
   var hearts = all(".like");
   hearts.forEach(function (btn) {
     btn.addEventListener("click", function () {
