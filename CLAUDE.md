@@ -28,7 +28,8 @@ deployed to GitHub Pages from `main` (root).
 - The floor menu grows out of the lift icon and shrinks back into it.
 - Files: `index.html`, `css/lift.css`, `js/lift.js`. No libraries: `position: sticky` pins, one
   scroll-driven render function does the ride (the menu plays the same function on a timer).
-- Photos still to be replaced: floors 20, 14, 12, 7, 5, 3, 1 (reused, cropped or unfitting).
+- Every floor has its own photo. The 03-coworking and 05-kisiroda originals carry brand marks
+  (coffee machine, laptop, monitor) that are retouched in the WebP copies; redo that on re-export.
 - Photos in `images/web/lift/`, originals in `images/lift/` and `images/` (git-ignored). Only
   floors next to the current one load their photo.
 - Clouds and the door photo start on the first interaction (clouds during load cost ~25 Lighthouse points).
