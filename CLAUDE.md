@@ -41,9 +41,8 @@ deployed to GitHub Pages from `main` (root).
   over a darkened reflection so both faces survive narrow screens).
 - The tower is one screen (`html.is-stage`); floors never change by page scroll. Only the street
   scrolls, to the footer.
-- Touch layout = max-width 820px, or hover:none and pointer:coarse (primary pointer only; never
-  any-pointer or maxTouchPoints). It changes looks and adds the buttons; wheel and keys work in
-  every layout. TEMP: remove the `[lift] mode` console.info in the next commit.
+- Touch layout and the call buttons = max-width 820px, nothing else (never pointer, hover or touch
+  queries). Wheel and keys work in every layout. Above 820px a finger cannot change floors (menu only).
 - Desktop: one wheel/touchpad gesture or key = one floor (locked until the ride ends + .25s; panels
   scroll first). Its ride (`deskRide`) is transforms and opacity only: 1.4s, +180ms per storey, cap
   3.2s; measure sizes in `measureRide`, never during a ride.

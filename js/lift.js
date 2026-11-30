@@ -6,9 +6,9 @@
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var phone = window.matchMedia("(max-width: 820px)");
-  // where the floors snap and the call buttons live
-  // (the primary pointer only: a laptop with a touchscreen still has a mouse or touchpad)
-  var touch = window.matchMedia("(max-width:820px),(hover:none) and (pointer:coarse)");
+  // Touch layout (call buttons, phone ride) goes by width alone: what a device says about its
+  // pointer is not reliable, a laptop with a touchscreen can call it coarse.
+  var touch = window.matchMedia("(max-width:820px)");
   var $ = function (id) { return document.getElementById(id); };
   var all = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
   var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
@@ -42,7 +42,7 @@
   };
 
   /* ---------------------------------------------------------------- the stage */
-  var flat = false; // touch and narrow screens
+  var flat = false; // narrow screens: the touch layout
   var here = 0;     // the floor we are on
   var measure = function () {
     flat = touch.matches;
@@ -1062,13 +1062,6 @@
   markCalls();
   // the layout can change without a resize (a device toolbar, a tablet gaining a mouse)
   if (touch.addEventListener) touch.addEventListener("change", resize);
-  // TEMPORARY, to be removed in the next commit: which layout did this browser get?
-  var query = function (q) { return window.matchMedia(q).matches; };
-  console.info("[lift] mode", {
-    touchLayout: flat,
-    hover: query("(hover: hover)") ? "hover" : "none",
-    pointer: query("(pointer: fine)") ? "fine" : query("(pointer: coarse)") ? "coarse" : "none"
-  });
   var sizes = function () {
     placeCalls();
     measureRide();
