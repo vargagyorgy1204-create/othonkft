@@ -39,6 +39,11 @@ deployed to GitHub Pages from `main` (root).
   `#dlg-house` (`PANELS` in js/lift.js), so edit the text there only. Main photo `office-*` comes
   from `images/lift/office-v2.jpg` (two laptop logos retouched; the phone file is a wider slice
   over a darkened reflection so both faces survive narrow screens).
+- The tower is one screen (`html.is-stage`); floors never change by page scroll. Only the street
+  scrolls, to the footer.
+- Desktop: one wheel/touchpad gesture or key = one floor (locked until the ride ends + .25s; panels
+  scroll first). Its ride (`deskRide`) is transforms and opacity only: 1.4s, +180ms per storey, cap
+  3.2s; measure sizes in `measureRide`, never during a ride.
 - Touch and narrow screens (`html.is-flat`): the tower is one 100dvh screen, floors change only by
   the two call buttons under the indicator, the menu and links; vertical swipes do nothing. Only the
   street scrolls (to the footer). First-visit button pulse remembered in `bt-liftHint`.
