@@ -6,9 +6,9 @@
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var phone = window.matchMedia("(max-width: 820px)");
-  // Touch layout (call buttons, phone ride) goes by width alone: what a device says about its
-  // pointer is not reliable, a laptop with a touchscreen can call it coarse.
-  var touch = window.matchMedia("(max-width:820px)");
+  // Touch layout (call buttons, phone ride): a narrow screen, or one that cannot hover (landscape
+  // phones, tablets). Never ask about pointers: a laptop with a touchscreen can call its own coarse.
+  var touch = window.matchMedia("(max-width:820px),(hover:none)");
   var $ = function (id) { return document.getElementById(id); };
   var all = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
   var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
@@ -42,7 +42,7 @@
   };
 
   /* ---------------------------------------------------------------- the stage */
-  var flat = false; // narrow screens: the touch layout
+  var flat = false; // the touch layout
   var here = 0;     // the floor we are on
   var measure = function () {
     flat = touch.matches;
