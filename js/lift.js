@@ -7,7 +7,8 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var phone = window.matchMedia("(max-width: 820px)");
   // where the floors snap and the call buttons live
-  var touch = window.matchMedia("(max-width:820px),(pointer:coarse)");
+  // (the primary pointer only: a laptop with a touchscreen still has a mouse or touchpad)
+  var touch = window.matchMedia("(max-width:820px),(hover:none) and (pointer:coarse)");
   var $ = function (id) { return document.getElementById(id); };
   var all = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
   var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
@@ -966,7 +967,7 @@
   if (document.readyState === "complete") heroReady();
   else window.addEventListener("load", heroReady);
 
-  /* ---------------------------------------------------------------- desktop: wheel, touchpad, keys */
+  /* ---------------------------------------------------------------- wheel, touchpad, keys: in every layout */
   var stepTo = function (i) {
     i = Math.max(0, Math.min(last, i));
     if (i === settled || express || performance.now() < lockUntil) return;
@@ -986,8 +987,8 @@
   // One gesture, one floor. A gesture ends after .2s of quiet, so a touchpad's coasting tail and a
   // long spin of the wheel belong to the move that started them.
   var gesture = { last: -1000, sum: 0, used: false };
-  document.addEventListener("wheel", function (e) {
-    if (flat || e.ctrlKey || document.querySelector("dialog[open]")) return;
+  window.addEventListener("wheel", function (e) {
+    if (e.ctrlKey || document.querySelector("dialog[open]")) return;
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     var dy = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? window.innerHeight : 1);
     if (!dy) return;
@@ -1005,12 +1006,13 @@
     e.preventDefault();
     if (gesture.used) return;
     gesture.sum += dy;
-    if (Math.abs(gesture.sum) < 50) return; // a notch, at any screen scaling
+    // about 60 real pixels: screen scaling and browser zoom shrink the numbers a notch reports
+    if (Math.abs(gesture.sum) * Math.max(1, window.devicePixelRatio) < 60) return;
     gesture.used = true;
     stepTo(settled + (gesture.sum > 0 ? 1 : -1));
   }, { passive: false });
   document.addEventListener("keydown", function (e) {
-    if (flat || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || document.querySelector("dialog[open]")) return;
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || document.querySelector("dialog[open]")) return;
     if (e.target.closest("input, select, textarea")) return;
     var space = e.key === " ";
     if (space && e.target.closest("button, a, summary")) return; // space presses these
@@ -1058,6 +1060,15 @@
   history.scrollRestoration = "manual";
   placeCalls();
   markCalls();
+  // the layout can change without a resize (a device toolbar, a tablet gaining a mouse)
+  if (touch.addEventListener) touch.addEventListener("change", resize);
+  // TEMPORARY, to be removed in the next commit: which layout did this browser get?
+  var query = function (q) { return window.matchMedia(q).matches; };
+  console.info("[lift] mode", {
+    touchLayout: flat,
+    hover: query("(hover: hover)") ? "hover" : "none",
+    pointer: query("(pointer: fine)") ? "fine" : query("(pointer: coarse)") ? "coarse" : "none"
+  });
   var sizes = function () {
     placeCalls();
     measureRide();
