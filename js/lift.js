@@ -82,15 +82,17 @@
       requestAnimationFrame(function () { el.classList.add("is-ding"); });
     });
   };
-  // "12. emelet – Garzon", "23–24. emelet – Kétszintes penthouse", "0 – Utca"
+  // "12. emelet – Garzon", "23–24. emelet – Kétszintes penthouse", "Földszint – Utca"
   var announce = function (f) {
-    if (f.no === 0) return "0 – " + f.name;
-    var card = f.el.querySelector(".card");
-    var line = card && card.querySelector(".card__floor");
-    var kicker = f.el.hasAttribute("data-detail-kicker") && card.querySelector(".card__kicker");
-    var menuName = document.querySelector('#menu a[data-go="' + f.no + '"] span');
-    var name = kicker ? kicker.textContent : menuName ? menuName.textContent : f.name;
-    return (line ? line.textContent : f.no + ". emelet") + " – " + name;
+    var line = f.no + ". emelet";
+    var name = f.name;
+    if (f.no === 0) line = "Földszint";
+    else if (f.el.hasAttribute("data-detail-kicker")) {
+      // the two-storey penthouse speaks for both its floors
+      line = f.el.querySelector(".card__floor").textContent;
+      name = f.el.querySelector(".card__kicker").textContent;
+    }
+    return line + " – " + name;
   };
   var arrive = function (i) {
     if (i === settled) return;

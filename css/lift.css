@@ -57,7 +57,7 @@ h1,h2,h3,h4{font-family:var(--display);font-stretch:112%;font-weight:650;line-he
 .top .brand{padding:6px 14px 6px 6px;border-radius:10px;background:rgba(20,22,26,.82);}
 .brand__mark{flex-shrink:0;width:40px;height:40px;}
 .brand__name{font-family:var(--display);font-stretch:112%;font-weight:700;font-size:1.15rem;white-space:nowrap;}
-.lift{display:grid;grid-template-columns:auto auto;align-items:center;justify-items:center;column-gap:10px;min-width:112px;padding:10px 14px 8px;border-radius:12px;color:#fff;background:linear-gradient(160deg,rgba(40,44,52,.94),rgba(12,13,16,.95));border:1px solid rgba(255,255,255,.2);}
+.lift{display:grid;grid-template-columns:auto auto;align-items:center;justify-items:center;column-gap:10px;width:130px;padding:10px 12px 8px;border-radius:12px;color:#fff;background:linear-gradient(160deg,rgba(40,44,52,.94),rgba(12,13,16,.95));border:1px solid rgba(255,255,255,.2);}
 .lift:hover{border-color:var(--amber);}
 .lift__name{grid-column:1 / -1;margin-top:4px;font-size:.8125rem;color:var(--mist);white-space:nowrap;}
 .lift.is-ding{animation:ding .9s ease;}
@@ -340,10 +340,10 @@ dialog::backdrop{overflow:hidden;overscroll-behavior:contain;background:rgba(8,9
 .menu--floors{position:fixed;inset:16px 16px auto auto;margin:0;width:clamp(440px,34vw,540px);max-width:calc(100vw - 20px);max-height:calc(100dvh - 32px);padding:0;}
 .menu--floors[open]{animation:none;}
 .menu__body{padding:0 14px 14px;}
-.menu--floors .menu__head{min-height:84px;margin:0;padding-right:122px;gap:8px;}
+.menu--floors .menu__head{min-height:84px;margin:0;padding-right:140px;gap:8px;}
 .menu--floors .menu__title{font-size:1.2rem;}
 .menu--floors .close{flex-shrink:0;}
-.menu__display{position:absolute;top:0;right:0;display:flex;flex-direction:column;align-items:center;min-width:112px;padding:10px 14px 8px;}
+.menu__display{position:absolute;top:0;right:0;display:flex;flex-direction:column;align-items:center;width:130px;padding:10px 12px 8px;}
 .menu--floors .menu__panel{columns:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px;border-top:1px solid rgba(255,255,255,.16);}
 .menu--floors a{gap:9px;min-height:44px;padding:1px 4px;line-height:1.25;}
 .menu--floors b{width:34px;height:34px;}
@@ -368,9 +368,9 @@ dialog::backdrop{overflow:hidden;overscroll-behavior:contain;background:rgba(8,9
 @media (max-width:820px){
   .menu--floors{inset:10px 10px auto auto;width:calc(100vw - 20px);max-height:calc(100dvh - 20px);}
   .menu__body{padding:0 8px 10px;}
-  .menu--floors .menu__head{min-height:72px;padding-right:100px;padding-left:4px;}
+  .menu--floors .menu__head{min-height:72px;padding-right:124px;padding-left:4px;}
   .menu--floors .menu__title{font-size:1rem;}
-  .menu__display{min-width:0;padding:7px 10px 5px;}
+  .menu__display{width:114px;padding:7px 8px 5px;}
   .menu__display .lift__digits{transform:scale(.75);margin:-4px -5px;}
   .menu--floors .menu__panel{gap:0 4px;}
   .menu--floors a{gap:6px;font-size:.875rem;}
@@ -532,7 +532,7 @@ dialog::backdrop{overflow:hidden;overscroll-behavior:contain;background:rgba(8,9
   .brand__name{font-size:1rem;}
   .top .brand{padding-right:10px;}
   /* smaller indicator on phones */
-  .lift{min-width:0;padding:7px 10px 5px;column-gap:7px;}
+  .lift{width:114px;padding:7px 8px 5px;column-gap:7px;}
   .lift__digits{transform:scale(.75);margin:-4px -5px;}
   .lift__name{font-size:.75rem;margin-top:2px;}
   .roof__inner{padding-top:88px;}
@@ -665,8 +665,6 @@ dialog::backdrop{overflow:hidden;overscroll-behavior:contain;background:rgba(8,9
 /* ---------------------------------------------------------------- lift call buttons, touch screens */
 .calls{display:none;}
 @media (max-width:820px),(hover:none) and (max-width:1366px){
-  /* a steady width, so the buttons under it never move */
-  .lift{min-width:108px;}
   /* one row, centred under the indicator */
   .js .calls{position:fixed;z-index:1110;top:calc(var(--panel-bottom,72px) + 9px);right:var(--panel-right,10px);width:var(--panel-width,108px);display:flex;justify-content:center;gap:9px;pointer-events:none;}
 }
