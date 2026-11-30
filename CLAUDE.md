@@ -26,7 +26,8 @@ deployed to GitHub Pages from `main` (root).
   (two-storey), 22-20 extra offer, 19/18/15/14/12 apartments, 9 our office, 7/5/3 offices,
   2 shop, 1 hospitality, 0 street (only the footer below). Other floors are counted past.
 - Floor 9's arrow opens the "Irodánk" sheet (about, how we work, team, reviews, loan calculator,
-  FAQ). "@ Kapcsolat" is a dialog, not a floor (booking, message, phone, e-mail).
+  FAQ). "@ Kapcsolat" is a dialog, not a floor (consultation form, phone, e-mail). Booking a viewing
+  is its own dialog (`#dlg-booking`, links `#megtekintes`; shows the listing when asked from its details).
 - The floor menu grows out of the lift icon and shrinks back into it.
 - Ride length: extra per ride only with the doors shut. Scroll +20% per floor of distance (when
   over 1); menu 1.5 s, +0.6 s per floor of distance (when over 1), capped at 3.5 s (js/lift.js, top).

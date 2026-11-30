@@ -862,17 +862,24 @@
   var SHEETS = {
     szolgaltatasok: "dlg-house", rolunk: "dlg-house", team: "dlg-house", velemenyek: "dlg-house",
     finanszirozas: "dlg-house", partnerbankok: "dlg-house", gyik: "dlg-house",
-    kapcsolat: "dlg-contact", megtekintes: "dlg-contact"
+    kapcsolat: "dlg-contact", megtekintes: "dlg-booking"
   };
-  var showSheet = function (id) {
+  var showSheet = function (id, listing) {
+    if (SHEETS[id] === "dlg-booking") {
+      // which home the viewing is about, when asked from its details
+      var line = $("bookingListing");
+      line.hidden = !listing;
+      line.querySelector("strong").textContent = listing || "";
+      $("bookingForm").querySelector(".form-status").textContent = "";
+    }
     openSheet(SHEETS[id]);
     var part = $(id);
     // the first thing in a sheet is simply its top
-    if (id !== "kapcsolat") part.scrollIntoView({ behavior: "instant", block: "start" });
+    if (id !== "kapcsolat" && id !== "megtekintes") part.scrollIntoView({ behavior: "instant", block: "start" });
   };
-  var goTo = function (id) {
+  var goTo = function (id, listing) {
     if (id === "tartalom") { focusIn($("tartalom")); return; }
-    if (SHEETS[id]) { showSheet(id); return; }
+    if (SHEETS[id]) { showSheet(id, listing); return; }
     var el = $(PLACES[id] || id);
     if (el) travelTo(stops.indexOf(el.closest(".stop")));
   };
@@ -888,10 +895,11 @@
     if (!SHEETS[id] && id !== "tartalom" && !(el && el.closest(".stop"))) return;
     e.preventDefault();
     var dialog = link.closest("dialog");
+    var listing = dialog && dialog.id === "detail" ? $("d-title").textContent : "";
     if (dialog) dialog.close();
     // after the dialog has given the focus back
     requestAnimationFrame(function () {
-      goTo(id);
+      goTo(id, listing);
       if (id !== "tartalom" && !SHEETS[id]) setFloorHash(id);
     });
   });
