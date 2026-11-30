@@ -1043,6 +1043,14 @@
     stepTo(e.key === "Home" ? 0 : e.key === "End" ? last : settled + dir);
   });
 
+  // the foot of the page: ride all the way back up, and let Back bring the visitor down again
+  $("toRoof").addEventListener("click", function () {
+    if (express) return;
+    history.replaceState({ floor: floors[last].no }, "", "#f" + floors[last].no);
+    history.pushState({ floor: floors[0].no }, "", "#f" + floors[0].no);
+    travelTo(0);
+  });
+
   // tabbing onto another floor takes the page there
   tower.addEventListener("focusin", function (e) {
     var stop = e.target.closest(".stop");
