@@ -644,7 +644,7 @@ dialog::backdrop{overflow:hidden;overscroll-behavior:contain;background:rgba(8,9
 
 /* ---------------------------------------------------------------- lift call buttons, touch screens */
 .calls{display:none;}
-@media (max-width:820px),(hover:none){
+@media (max-width:820px),(hover:none) and (max-width:1366px){
   /* a steady width, so the buttons under it never move */
   .lift{min-width:108px;}
   /* one row, centred under the indicator */
@@ -702,6 +702,8 @@ html.is-flat{overscroll-behavior-y:none;}
   .is-stage .cab__panel{right:auto;left:12px;}
 }
 body:has(dialog[open]) .calls{visibility:hidden;}
+/* a mouse or touchpad has been used */
+html.has-mouse .calls{display:none;}
 .call{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:var(--amber);background:linear-gradient(160deg,rgba(40,44,52,.94),rgba(12,13,16,.95));border:1.5px solid rgba(255,181,71,.65);pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:box-shadow .25s ease,background-color .25s ease,border-color .25s ease,transform .12s ease,opacity .25s ease;}
 .call .icon{width:18px;height:18px;}
 .call--down .icon{rotate:180deg;}

@@ -6,9 +6,9 @@
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var phone = window.matchMedia("(max-width: 820px)");
-  // Touch layout (call buttons, phone ride): a narrow screen, or one that cannot hover (landscape
-  // phones, tablets). Never ask about pointers: a laptop with a touchscreen can call its own coarse.
-  var touch = window.matchMedia("(max-width:820px),(hover:none)");
+  // Touch layout (call buttons, phone ride): a narrow screen, or one up to tablet size that cannot
+  // hover. The width cap is there because some Windows touch laptops also say they cannot hover.
+  var touch = window.matchMedia("(max-width:820px),(hover:none) and (max-width:1366px)");
   var $ = function (id) { return document.getElementById(id); };
   var all = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
   var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
@@ -897,6 +897,24 @@
   });
 
   /* ---------------------------------------------------------------- call buttons (touch screens) */
+  // Whatever the browser claimed: once a real mouse or touchpad is used, the buttons are not needed.
+  // Remembered for the visit. A finger never counts.
+  var HAS_MOUSE = "bt-hasMouse";
+  var root = document.documentElement;
+  var mouseSeen = function (e) {
+    if (e && e.type === "pointermove" && e.pointerType !== "mouse") return;
+    root.classList.add("has-mouse");
+    try { sessionStorage.setItem(HAS_MOUSE, "1"); } catch (x) { /* this page only */ }
+    window.removeEventListener("wheel", mouseSeen, true);
+    window.removeEventListener("pointermove", mouseSeen, true);
+  };
+  var hadMouse = false;
+  try { hadMouse = sessionStorage.getItem(HAS_MOUSE) === "1"; } catch (x) { /* ask again */ }
+  if (hadMouse) root.classList.add("has-mouse");
+  else {
+    window.addEventListener("wheel", mouseSeen, { capture: true, passive: true });
+    window.addEventListener("pointermove", mouseSeen, { capture: true, passive: true });
+  }
   var upButton = $("callUp");
   var downButton = $("callDown");
   var litTimer = null;

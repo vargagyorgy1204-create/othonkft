@@ -41,8 +41,9 @@ deployed to GitHub Pages from `main` (root).
   over a darkened reflection so both faces survive narrow screens).
 - The tower is one screen (`html.is-stage`); floors never change by page scroll. Only the street
   scrolls, to the footer.
-- Touch layout and the call buttons = `(max-width:820px), (hover:none)`, nothing else (never
-  pointer, any-pointer or maxTouchPoints). Wheel and keys work in every layout.
+- Touch layout and the call buttons = `(max-width:820px), (hover:none) and (max-width:1366px)`
+  (the owner's 1920px Windows touch laptop reports hover:none). The first wheel or mouse move adds
+  `html.has-mouse`, which hides the buttons for the session. Wheel and keys work in every layout.
 - Desktop: one wheel/touchpad gesture or key = one floor (locked until the ride ends + .25s; panels
   scroll first). Its ride (`deskRide`) is transforms and opacity only: 1.4s, +180ms per storey, cap
   3.2s; measure sizes in `measureRide`, never during a ride.
