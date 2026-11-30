@@ -21,24 +21,43 @@
   var last = floors.length - 1;
   var indexOf = function (no) { for (var i = 0; i <= last; i++) if (floors[i].no === no) return i; return -1; };
 
+  /* ---------------------------------------------------------------- distance */
+  var apart = function (i, k) { return Math.abs(floors[i].no - floors[k].no); };
+  // How much longer a ride is than a one-floor ride, as a share of it. Only the part with the doors
+  // shut grows: the car, the doors and the arrival keep their pace.
+  var scrollExtra = function (d) { return d > 1 ? Math.min(1, 0.2 * d) : 0; };
+  var menuTime = function (d) { return Math.min(3500, 1500 + (d > 1 ? 600 * d : 0)); };
+  // share of a stretched ride -> the same moment of a one-floor ride (the doors are shut .34 to .66)
+  var warp = function (q, extra) {
+    var at = q * (1 + extra);
+    if (at < 0.34) return at;
+    if (at < 0.66 + extra) return 0.34 + (at - 0.34) / (0.32 + extra) * 0.32;
+    return at - extra;
+  };
+
   /* ---------------------------------------------------------------- geometry */
   var vh = 0, ride = 0, dwell = 0, step = 1;
+  var starts = []; // where each floor rests, from the top of the tower
   var towerTop = function () { return tower.getBoundingClientRect().top + window.scrollY; };
-  var anchor = function (i) { return towerTop() + i * step; };
+  var anchor = function (i) { return towerTop() + starts[i]; };
   var measure = function () {
     vh = shaft.offsetHeight;
     ride = reduce ? 0 : vh * (phone.matches ? 0.75 : 1.3); // phones: about one swipe
     dwell = vh * (reduce ? 0.7 : 0.35);
     step = ride + dwell;
-    tower.style.height = Math.round(vh + last * step) + "px";
+    starts = [0];
+    for (var i = 0; i < last; i++) starts.push(starts[i] + dwell + ride * (1 + scrollExtra(apart(i, i + 1))));
+    tower.style.height = Math.round(vh + starts[last]) + "px";
   };
   // Where the scroll position is: on floor i, p of the way to floor i + 1.
   var locate = function (t) {
-    if (t >= last * step) return { i: last, p: 0 };
+    if (t >= starts[last] - 1) return { i: last, p: 0 };
     t = Math.max(0, t);
-    if (reduce) return { i: Math.round(t / step), p: 0 };
-    var i = Math.floor(t / step);
-    return { i: i, p: clamp((t - i * step - dwell / 2) / ride) };
+    var i = 0;
+    while (i < last - 1 && t >= starts[i + 1] - 1) i++;
+    if (reduce) return { i: t - starts[i] > (starts[i + 1] - starts[i]) / 2 ? i + 1 : i, p: 0 };
+    var extra = scrollExtra(apart(i, i + 1));
+    return { i: i, p: warp(clamp((t - starts[i] - dwell / 2) / (ride * (1 + extra))), extra), extra: extra };
   };
 
   /* ---------------------------------------------------------------- the floors */
@@ -94,6 +113,14 @@
   var keys = {};
   all("[data-key]", cab).forEach(function (k) { keys[k.dataset.key] = k; });
   var cabOn = false, route = "", rect = null, dinged = false;
+  // the floor on the panel that the lift is passing right now
+  var passing = null;
+  var pass = function (no) {
+    if (no === passing) return;
+    if (passing !== null) keys[passing].classList.remove("is-passing");
+    passing = no;
+    if (no !== null) keys[no].classList.add("is-passing");
+  };
 
   var doorsWanted = function () {
     all("img[data-lazy]", cab).forEach(function (img) { img.loading = "eager"; img.removeAttribute("data-lazy"); });
@@ -122,6 +149,7 @@
     if (!cabOn) return;
     cabOn = false;
     route = "";
+    pass(null);
     dinged = false;
     cab.classList.remove("is-on");
     lift.classList.remove("is-away");
@@ -132,6 +160,7 @@
     if (id === route) return;
     route = id;
     Object.keys(keys).forEach(function (k) {
+      keys[k].classList.remove("is-there"); // left over from an earlier ride
       keys[k].classList.toggle("is-from", Number(k) === floors[a].no);
       keys[k].classList.toggle("is-to", Number(k) === floors[b].no);
     });
@@ -141,7 +170,8 @@
   };
 
   // i → j, p of the way. "back" means the visitor is riding this stretch the other way round.
-  var render = function (i, j, p, back) {
+  // "extra" is how much longer than a one-floor ride this one is
+  var render = function (i, j, p, back, extra) {
     if (p <= 0.001 || p >= 0.999) {
       var at = p < 0.5 ? i : j;
       closeCab();
@@ -157,6 +187,8 @@
     var grow = smooth(seg(p, 0, 0.14)) * (1 - smooth(seg(p, 0.85, 1)));
     var shut = expo(seg(p, 0.18, 0.34)) * (1 - expo(seg(p, 0.66, 0.84)));
     var travel = seg(p, 0.34, 0.66);
+    // streaks, tremble and chevrons keep their speed however long the ride is
+    var pace = (0.32 + (extra || 0)) / 0.32;
 
     // the card of the floor we leave goes, the next one comes as the car shrinks
     floors[i].inner.style.opacity = 1 - seg(p, 0, 0.1);
@@ -185,14 +217,16 @@
     var down = floors[j].no < floors[i].no;
     strips.style.opacity = going;
     bars.forEach(function (bar, k) {
-      var run = (travel * (3 + k % 3) + k * 0.23) % 1;
+      var run = (travel * pace * (3 + k % 3) + k * 0.23) % 1;
       bar.style.transform = "translate3d(0," + (down ? 100 - run * 200 : run * 200 - 100) + "%,0)";
     });
     var shake = travel > 0 && travel < 1 ? going : 0;
-    box.style.transform = "translate3d(" + (Math.sin(travel * 95) * 1.3 * shake) + "px," + (Math.cos(travel * 131) * 1.7 * shake) + "px,0)";
+    box.style.transform = "translate3d(" + (Math.sin(travel * pace * 95) * 1.3 * shake) + "px," + (Math.cos(travel * pace * 131) * 1.7 * shake) + "px,0)";
 
-    var n = Math.round(mix(floors[i].no, floors[j].no, smooth(travel)));
+    // every floor in between gets its turn, on the display and on the panel
+    var n = Math.round(mix(floors[i].no, floors[j].no, travel));
     setDigits(cabSegs, n);
+    pass(n === floors[i].no || n === floors[j].no ? null : n);
     setRoute(back ? j : i, back ? i : j);
     var target = back ? i : j;
     var reading = floors[travel > 0.5 ? j : i];
@@ -201,7 +235,7 @@
     if (there && !dinged && shut > 0.9) { ding(display); dinged = true; }
     else if (travel > 0.2 && travel < 0.8) { dinged = false; display.classList.remove("is-ding"); }
     keys[floors[target].no].classList.toggle("is-there", there);
-    q(".cab__chevrons").style.transform = "translate3d(0," + ((travel * 8) % 1 - 0.5) * (floors[target].no < floors[back ? j : i].no ? 14 : -14) + "px,0)";
+    q(".cab__chevrons").style.transform = "translate3d(0," + ((travel * pace * 8) % 1 - 0.5) * (floors[target].no < floors[back ? j : i].no ? 14 : -14) + "px,0)";
 
     // the big display travels from the icon to the head of the car and back
     var a = rect.from, b = rect.to;
@@ -233,7 +267,7 @@
       arrive(at.i);
       return;
     }
-    render(at.i, at.i + 1, at.p, back && at.p > 0 && at.p < 1);
+    render(at.i, at.i + 1, at.p, back && at.p > 0 && at.p < 1, at.extra);
   };
   var before = 0;
   var frame = function (now) {
@@ -283,13 +317,15 @@
     express = true;
     wake();
     var start = null, moved = false;
-    var total = 1500;
+    var total = menuTime(apart(from, i));
+    var extra = total / 1500 - 1;
     var go = function (now) {
       if (start === null) start = now;
-      var p = clamp((now - start) / total);
+      var done = clamp((now - start) / total);
+      var p = warp(done, extra);
       if (p >= 0.5 && !moved) { moved = true; jumpTo(y()); }
-      render(from, i, Math.min(p, 0.9995), false);
-      if (p < 1) requestAnimationFrame(go);
+      render(from, i, Math.min(p, 0.9995), false, extra);
+      if (done < 1) requestAnimationFrame(go);
       else land();
     };
     requestAnimationFrame(go);
@@ -458,7 +494,7 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   var resize = function () {
     var at = settled;
-    var inTower = window.scrollY - towerTop() <= last * step + 2;
+    var inTower = window.scrollY - towerTop() <= starts[last] + 2;
     closeCab();
     measure();
     if (inTower && window.scrollY > 0) jumpTo(anchor(at));

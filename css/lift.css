@@ -219,8 +219,12 @@ h1,h2,h3,h4{font-family:var(--display);font-stretch:112%;font-weight:650;line-he
 
 /* the panel: every floor, two of them lit */
 .cab__panel{position:absolute;right:clamp(12px,2.5vw,40px);bottom:clamp(12px,3vh,32px);display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px;border-radius:14px;color:#fff;background:linear-gradient(160deg,#2a2e36,#101216);border:1px solid rgba(255,255,255,.2);opacity:0;}
-.cab__keys{display:grid;grid-template-columns:repeat(3,46px);gap:9px;}
+.cab__keys{display:grid;grid-template-columns:repeat(5,46px);gap:8px;}
 .cab__keys b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.16);color:#8e929a;font-family:var(--display);font-size:1.05rem;font-variant-numeric:tabular-nums;}
+.cab__keys b{transition:background-color .35s ease,border-color .35s ease,color .35s ease,box-shadow .35s ease;}
+/* floors where the lift does not stop */
+.cab__keys b.is-empty{opacity:.38;}
+.cab__keys b.is-passing{opacity:1;border-color:var(--amber);background:rgba(255,181,71,.42);color:#fff;box-shadow:0 0 14px rgba(255,181,71,.6);transition-duration:.05s;}
 .cab__keys b.is-from{border-color:var(--amber);color:var(--amber);}
 .cab__keys b.is-to{border-color:var(--amber);background:var(--amber);color:var(--night);box-shadow:0 0 16px rgba(255,181,71,.7);}
 .cab__keys b.is-there{transform:scale(1.15);}
@@ -232,7 +236,7 @@ h1,h2,h3,h4{font-family:var(--display);font-stretch:112%;font-weight:650;line-he
 .cab__up,.cab.is-up .cab__down{display:none;}
 .cab.is-up .cab__up{display:block;}
 @media (orientation:landscape) and (max-height:760px){
-  .cab__keys{grid-template-columns:repeat(3,36px);gap:6px;}
+  .cab__keys{grid-template-columns:repeat(5,36px);gap:6px;}
   .cab__keys b{width:36px;height:36px;font-size:.875rem;}
   .cab__panel{gap:8px;padding:12px;}
   .cab__route{gap:0;font-size:.875rem;}
@@ -241,8 +245,8 @@ h1,h2,h3,h4{font-family:var(--display);font-stretch:112%;font-weight:650;line-he
 }
 @media (orientation:portrait){
   .cab__panel{left:12px;right:12px;bottom:12px;padding:14px 10px;}
-  .cab__keys{grid-template-columns:repeat(6,40px);gap:8px;}
-  .cab__keys b{width:40px;height:40px;font-size:.9375rem;}
+  .cab__keys{grid-template-columns:repeat(5,42px);gap:8px;}
+  .cab__keys b{width:42px;height:42px;font-size:.9375rem;}
   .cab__dir{width:30px;height:30px;}
   .cab__dir .icon{width:26px;height:26px;}
   .cab__route{flex-direction:row;gap:8px;white-space:normal;text-align:center;font-size:.9375rem;}
@@ -252,6 +256,11 @@ h1,h2,h3,h4{font-family:var(--display);font-stretch:112%;font-weight:650;line-he
 .cab__clip{position:absolute;inset:0;}
 .cab__box::after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(255,181,71,.55);}
 .cab__panel{z-index:1;}
+@media (orientation:portrait) and (max-height:700px){
+  .cab__keys{grid-template-columns:repeat(5,34px);gap:6px;}
+  .cab__keys b{width:34px;height:34px;font-size:.875rem;}
+  .cab__panel{gap:6px;padding:10px;}
+}
 
 /* ---------------------------------------------------------------- dialogs: floor menu, results, detail sheets */
 dialog{color:inherit;}
