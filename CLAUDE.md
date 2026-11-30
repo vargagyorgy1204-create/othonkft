@@ -13,16 +13,12 @@ deployed to GitHub Pages from `main` (root).
 - Keep reports short.
 - Screenshots go in `audit/` (git-ignored).
 
-## Site notes
+## Site notes (concept "Lift")
 
-- One company name: "Othon Kft.". Formal Hungarian (Ön), sentence case. One accent: `#1D6B4A`.
+- One company name: "Othon Kft.". Formal Hungarian (Ön), sentence case.
 - Icons are inline SVG copied from `lucide-static@1.84.0` (no icon script, for performance).
-- GSAP, ScrollTrigger and Lenis are self-hosted in `vendor/` and load on the first interaction.
-- All photos are our own (no Unsplash). Originals go in `images/` (git-ignored); the site uses
-  WebP copies in `images/web/`. Reviews have initials, not photos.
-
-## Branch redesign-lift (concept "Lift", not merged until approved)
-
+- All photos are our own (no Unsplash). Reviews have initials, not photos.
+- Keep `noindex`, the footer concept sentence and the "Made by VarBro" pill.
 - The lift icon (top right) is the only menu and also the transition between floors.
 - Floors: 24 hero, 23 penthouse, 22 extra offer, 21-15 homes, 11 calculator and advisor, 10 our
   office (services, steps, about, team, partners), 9-7 offices, 2-1 shops, 0 street (reviews, FAQ,
