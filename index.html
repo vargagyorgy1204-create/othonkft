@@ -26,7 +26,7 @@
 <link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="images/web/lift/rooftop-phone.webp" media="(max-width: 820px) and (orientation: portrait)" fetchpriority="high">
 <link rel="preload" as="image" media="not all and (max-width: 820px) and (orientation: portrait)" imagesrcset="images/web/lift/rooftop-900.webp 900w, images/web/lift/rooftop-1600.webp 1600w, images/web/lift/rooftop-2400.webp 2400w" imagesizes="100vw" fetchpriority="high">
-<link rel="stylesheet" href="css/lift.css?v=20">
+<link rel="stylesheet" href="css/lift.css?v=21">
 </head>
 <body>
 
@@ -50,6 +50,10 @@
   </button>
 </header>
 <p class="sr-only" aria-live="polite" id="liftSay"></p>
+<nav class="calls" id="calls" aria-label="Lift hívógombok">
+  <button type="button" class="call call--up" id="callUp" aria-label="Egy emelettel feljebb"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" /></svg></button>
+  <button type="button" class="call call--down" id="callDown" aria-label="Egy emelettel lejjebb"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" /></svg></button>
+</nav>
 
 <main id="tartalom" tabindex="-1">
 <div class="tower" id="tower">
@@ -712,6 +716,6 @@
 </div>
 
 <template id="navIcons"><svg class="icon icon--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg><svg class="icon icon--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></template>
-<script src="js/lift.js?v=18" defer></script>
+<script src="js/lift.js?v=19" defer></script>
 </body>
 </html>

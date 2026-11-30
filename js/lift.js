@@ -6,6 +6,8 @@
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var phone = window.matchMedia("(max-width: 820px)");
+  // where the floors snap and the call buttons live
+  var touch = window.matchMedia("(max-width:820px),(pointer:coarse)");
   var $ = function (id) { return document.getElementById(id); };
   var all = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
   var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
@@ -15,6 +17,7 @@
   var expo = function (t) { return t <= 0 ? 0 : t >= 1 ? 1 : t < 0.5 ? Math.pow(2, 20 * t - 10) / 2 : (2 - Math.pow(2, -20 * t + 10)) / 2; };
 
   var tower = $("tower");
+  var calls = $("calls");
   var shaft = $("shaft");
   var stops = all(".stop");
   var floors = stops.map(function (el) { return { el: el, no: Number(el.dataset.floor), name: el.dataset.name, inner: el.querySelector(".stop__inner"), nav: null }; });
@@ -29,7 +32,8 @@
   var apart = function (i, k) { return Math.abs(floors[i].no - floors[k].no); };
   // How much longer a ride is than a one-floor ride, as a share of it. Only the part with the doors
   // shut grows: the car, the doors and the arrival keep their pace.
-  var scrollExtra = function (d) { return d > 1 ? Math.min(1, 0.2 * d) : 0; };
+  // (not on touch screens: there one swipe is one floor, however far apart the floors are)
+  var scrollExtra = function (d) { return d > 1 && !touch.matches ? Math.min(1, 0.2 * d) : 0; };
   var menuTime = function (d) { return Math.min(3500, 1500 + (d > 1 ? 600 * d : 0)); };
   // share of a stretched ride -> the same moment of a one-floor ride (the doors are shut .34 to .66)
   var warp = function (q, extra) {
@@ -42,15 +46,26 @@
   /* ---------------------------------------------------------------- geometry */
   var vh = 0, ride = 0, dwell = 0, step = 1;
   var starts = []; // where each floor rests, from the top of the tower
+  var snaps = null;
   var towerTop = function () { return tower.getBoundingClientRect().top + window.scrollY; };
   var anchor = function (i) { return towerTop() + starts[i]; };
   var measure = function () {
     vh = shaft.offsetHeight;
-    ride = reduce ? 0 : vh * (phone.matches ? 0.75 : 1.3); // phones: about one swipe
-    dwell = vh * (reduce ? 0.7 : 0.35);
+    // touch: floors .6 of a screen apart, so that an ordinary swipe gets past half way and snaps on
+    ride = reduce ? 0 : vh * (touch.matches ? 0.45 : 1.3);
+    dwell = vh * (reduce ? 0.7 : touch.matches ? 0.15 : 0.35);
     step = ride + dwell;
     starts = [0];
-    for (var i = 0; i < last; i++) starts.push(starts[i] + dwell + ride * (1 + scrollExtra(apart(i, i + 1))));
+    for (var i = 0; i < last; i++) starts.push(Math.round(starts[i] + dwell + ride * (1 + scrollExtra(apart(i, i + 1)))));
+    // the floors share one pinned screen, so the places to snap to are marked on the tower
+    if (!snaps) snaps = floors.map(function () {
+      var mark = document.createElement("div");
+      mark.className = "snap";
+      mark.setAttribute("aria-hidden", "true");
+      tower.appendChild(mark);
+      return mark;
+    });
+    snaps.forEach(function (mark, k) { mark.style.top = starts[k] + "px"; });
     tower.style.height = Math.round(vh + starts[last]) + "px";
   };
   // Where the scroll position is: on floor i, p of the way to floor i + 1.
@@ -95,6 +110,7 @@
     lift.classList.toggle("is-up", i < settled);
     if (galleries && galleries[settled] && galleries[settled].reset) galleries[settled].reset();
     settled = i;
+    markCalls();
     if (galleries && galleries[i]) galleries[i].warm();
     var f = floors[i];
     setDigits(iconSegs, f.no);
@@ -144,6 +160,7 @@
     var dw = display.offsetWidth, dh = digits.offsetHeight;
     var small = lift.querySelector(".lift__digits").getBoundingClientRect();
     var big = Math.min(phone.matches ? 2.6 : 5, H * 0.16 / dh, (W - 2 * margin - 32) / dw);
+    if (calls.offsetWidth) big = Math.min(big, (W - 2 * (calls.offsetWidth / 2 + 44)) / dw);
     rect = {
       icon: icon, margin: margin, marginY: marginY, W: W, H: H,
       from: { x: small.left + small.width / 2, y: small.top + small.height / 2, s: small.height / dh },
@@ -310,13 +327,14 @@
     if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
     el.focus({ preventScroll: true });
   };
-  var travelTo = function (i) {
+  var travelTo = function (i, done) {
     var y = function () { return anchor(i); };
     var land = function () {
       jumpTo(y());
       express = false;
       snap();
-      focusIn(floors[i].el);
+      if (done) done();
+      else focusIn(floors[i].el);
     };
     var from = settled;
     if (reduce || from === i || express) { land(); return; }
@@ -754,6 +772,80 @@
     });
   });
 
+  /* ---------------------------------------------------------------- call buttons (touch screens) */
+  var upButton = $("callUp");
+  var downButton = $("callDown");
+  var litTimer = null;
+  var placeCalls = function () {
+    var panel = lift.getBoundingClientRect();
+    if (!panel.width) return;
+    calls.style.setProperty("--panel-top", Math.round(panel.top) + "px");
+    calls.style.setProperty("--panel-bottom", Math.round(panel.bottom) + "px");
+    calls.style.setProperty("--panel-width", Math.round(panel.width) + "px");
+    calls.style.setProperty("--panel-right", Math.round(document.documentElement.clientWidth - panel.right) + "px");
+  };
+  function markCalls() {
+    var up = $("callUp");
+    if (!up) return;
+    up.setAttribute("aria-disabled", settled === 0 ? "true" : "false");
+    $("callDown").setAttribute("aria-disabled", settled === last ? "true" : "false");
+  }
+  var unlight = function () {
+    clearTimeout(litTimer);
+    upButton.classList.remove("is-lit");
+    downButton.classList.remove("is-lit");
+  };
+  // one stop up (-1) or down (+1), with the same ride as the menu
+  var call = function (button, dir) {
+    stopHint();
+    if (express) return; // a ride is on: no queue
+    var at = locate(window.scrollY - towerTop());
+    var from = at.p > 0 && at.p < 1 ? (dir > 0 ? at.i : at.i + 1) : settled;
+    var to = from + dir;
+    if (button.getAttribute("aria-disabled") === "true" || to < 0 || to > last) return;
+    unlight();
+    button.classList.add("is-lit");
+    history.replaceState(null, "", "#f" + floors[to].no);
+    travelTo(to, function () {
+      // without a ride the light still shows for a moment
+      if (reduce) litTimer = setTimeout(unlight, 500);
+      else unlight();
+    });
+  };
+  upButton.addEventListener("click", function () { call(upButton, -1); });
+  downButton.addEventListener("click", function () { call(downButton, 1); });
+
+  // "these are lift buttons": a soft pulse on the first visit
+  var HINT = "bt-liftHint";
+  var hintTimer = null;
+  var tried = false;
+  var stopHint = function () {
+    tried = true;
+    clearTimeout(hintTimer);
+    calls.classList.remove("is-hint", "is-ring");
+  };
+  var seen = function () {
+    try { return localStorage.getItem(HINT) === "1"; } catch (e) { return false; }
+  };
+  var hint = function () {
+    if (tried || seen() || !calls.offsetWidth) return;
+    try { localStorage.setItem(HINT, "1"); } catch (e) { /* once per page then */ }
+    if (reduce) {
+      calls.classList.add("is-ring");
+      hintTimer = setTimeout(function () { calls.classList.remove("is-ring"); }, 4000);
+    } else {
+      calls.classList.add("is-hint");
+      hintTimer = setTimeout(function () { calls.classList.remove("is-hint"); }, 5600);
+    }
+  };
+  var heroReady = function () {
+    var img = floors[0].el.querySelector(".scene img");
+    var painted = img.decode ? img.decode().catch(function () {}) : Promise.resolve();
+    painted.then(function () { hintTimer = setTimeout(hint, 1500); });
+  };
+  if (document.readyState === "complete") heroReady();
+  else window.addEventListener("load", heroReady);
+
   // tabbing onto another floor takes the page there
   tower.addEventListener("focusin", function (e) {
     var stop = e.target.closest(".stop");
@@ -770,6 +862,7 @@
     var inTower = window.scrollY - towerTop() <= starts[last] + 2;
     closeCab();
     measure();
+    placeCalls();
     if (inTower && window.scrollY > 0) jumpTo(anchor(at));
     snap();
   };
@@ -784,6 +877,10 @@
 
   measure();
   height = vh;
+  placeCalls();
+  markCalls();
+  window.addEventListener("load", placeCalls);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeCalls);
   showStop(0, []);
   snap();
   // On load an address can only name a floor: we are simply there. Anything else is cleared.
@@ -799,6 +896,9 @@
       history.replaceState(null, "", bare());
     }
   }
+
+  // the page is where it should be: from here on a swipe goes one floor
+  document.documentElement.classList.add("is-snapping");
 
   // The clouds are costly to draw during page load, so they start drifting on the first sign of a
   // visitor. The door photo is fetched then too, ready for the first ride.
