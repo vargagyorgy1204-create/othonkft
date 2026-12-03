@@ -616,7 +616,8 @@ dialog::backdrop{overflow:hidden;overscroll-behavior:contain;background:rgba(8,9
 
 .floor-panel--team .grid4{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
 .floor-panel--team .person{gap:4px;}
-.floor-panel--team .person__photo{aspect-ratio:16/10;margin-bottom:4px;background:#000;}
+.floor-panel--team .person__photo{aspect-ratio:1/1;margin-bottom:4px;background:#000;}
+.floor-panel--team .person__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;}
 .floor-panel--team .person__role{font-size:.875rem;line-height:1.35;}
 .floor-panel--team .social-btn{color:#fff;border-color:rgba(255,255,255,.3);}
 .floor-panel--team .social-btn:hover{color:var(--night);border-color:var(--amber);}
@@ -628,6 +629,11 @@ dialog::backdrop{overflow:hidden;overscroll-behavior:contain;background:rgba(8,9
 @media (min-width:821px){
   /* it has the screen to itself, between the two arrows */
   .floor-panel--reviews{align-self:stretch;width:auto;max-height:calc(100svh - 96px - 44px - clamp(16px,4svh,40px));margin:auto 56px 44px;}
+}
+@media (min-width:821px){
+  /* the team sits in the middle of the free space between the arrows; the portraits take the height the screen can spare */
+  .floor-panel--team{align-self:center;width:min(960px,100%,calc(100vw - 240px));margin:auto;position:relative;top:-17px;max-height:calc(100svh - 96px - 44px - clamp(16px,4svh,40px));}
+  .floor-panel--team .person__photo{aspect-ratio:auto;height:clamp(140px,calc(100svh - 480px),300px);}
 }
 .floor-panel--reviews .block__lead{margin-bottom:12px;font-size:1rem;color:var(--mist);}
 .floor-panel--reviews .reviews{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
@@ -644,7 +650,6 @@ dialog::backdrop{overflow:hidden;overscroll-behavior:contain;background:rgba(8,9
   .floor-panel--about p{font-size:.9375rem;line-height:1.4;}
   .floor-panel--about .stats li{padding:8px 12px;}
   .floor-panel--about .stats strong{font-size:1.4rem;}
-  .floor-panel--team .person__photo{aspect-ratio:21/9;}
   .floor-panel--reviews .review{padding:12px;gap:6px;}
   .floor-panel--reviews .review blockquote{font-size:.9375rem;line-height:1.4;}
 }
