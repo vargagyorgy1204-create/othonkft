@@ -898,6 +898,12 @@
     var el = $(PLACES[id] || id);
     if (!SHEETS[id] && id !== "tartalom" && !(el && el.closest(".stop"))) return;
     e.preventDefault();
+    // a link can say what the visitor wants, and the form is ready for it
+    if (id === "kapcsolat") {
+      all('#dlg-contact input[name="purpose"]').forEach(function (r) {
+        r.checked = link.dataset.purpose ? r.value === link.dataset.purpose : r.defaultChecked;
+      });
+    }
     var dialog = link.closest("dialog");
     var listing = dialog && dialog.id === "detail" ? $("d-title").textContent : "";
     if (dialog) dialog.close();
