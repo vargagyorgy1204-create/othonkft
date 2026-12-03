@@ -585,6 +585,10 @@ dialog::backdrop{overflow:hidden;overscroll-behavior:contain;background:rgba(8,9
   .card--teaser .card__foot{margin-top:7px;padding-top:7px;}
   .finder{margin-top:14px;padding:10px 14px;}
 }
+/* on a short phone the headline would run up under the lift's call buttons */
+@media (max-width:820px) and (max-height:780px){
+  .roof__lead{display:none;}
+}
 @media (max-width:820px) and (max-height:700px){
   .roof h1{font-size:1.7rem;}
   .roof__lead{display:none;}

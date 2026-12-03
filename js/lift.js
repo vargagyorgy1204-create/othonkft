@@ -59,6 +59,8 @@
   var showStop = function (i, near) {
     floors.forEach(function (f, k) {
       f.el.classList.toggle("is-on", k === i);
+      // a floor that is not on stage cannot be tabbed into or read out
+      f.el.inert = k !== i;
       // only floors next to us fetch their photo
       f.el.classList.toggle("is-near", Math.abs(k - i) <= 1 || near.indexOf(k) !== -1);
     });
@@ -1323,6 +1325,14 @@
   /* ---------------------------------------------------------------- loan calculator */
   var inputs = [$("calcAmount"), $("calcYears"), $("calcRate")];
   var updateCalc = function () {
+    // the fields keep to their own limits, so a stray digit cannot make a nonsense figure
+    inputs.forEach(function (el) {
+      var v = parseFloat(el.value);
+      if (isNaN(v)) return;
+      var max = parseFloat(el.max), min = parseFloat(el.min);
+      if (!isNaN(max) && v > max) el.value = max;
+      else if (!isNaN(min) && v < min) el.value = min;
+    });
     var principal = (parseFloat(inputs[0].value) || 0) * 1000000;
     var months = (parseFloat(inputs[1].value) || 0) * 12;
     var rate = (parseFloat(inputs[2].value) || 0) / 100 / 12;
