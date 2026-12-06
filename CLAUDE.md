@@ -23,6 +23,7 @@ deployed to GitHub Pages from `main` (root).
 - Keep `noindex`, the footer concept sentence and the "Made by VarBro" pill.
 - Demo sites show no e-mail address — phone placeholder + form only. Form field placeholders may
   only be `nev@example.com` or `nev@pelda.hu`.
+- No street address: the location is always "Budapest, XIII. kerület" (one tower in district XIII).
 - The lift icon (top right) is the only menu and also the transition between floors.
 - One tower in Budapest XIII. Floors (each one a stop): 24 roof terrace (hero), 23 penthouse
   (two-storey), 22-20 extra offer, 19/18/15/14/12 apartments, 9 our office, 7/5/3 offices,
