@@ -21,12 +21,14 @@ deployed to GitHub Pages from `main` (root).
 - Icons are inline SVG copied from `lucide-static@1.84.0` (no icon script, for performance).
 - All photos are our own (no Unsplash). Reviews have initials, not photos.
 - Keep `noindex`, the footer concept sentence and the "Made by VarBro" pill.
+- Demo sites show no e-mail address — phone placeholder + form only. Form field placeholders may
+  only be `nev@example.com` or `nev@pelda.hu`.
 - The lift icon (top right) is the only menu and also the transition between floors.
 - One tower in Budapest XIII. Floors (each one a stop): 24 roof terrace (hero), 23 penthouse
   (two-storey), 22-20 extra offer, 19/18/15/14/12 apartments, 9 our office, 7/5/3 offices,
   2 shop, 1 hospitality, 0 street (only the footer below). Other floors are counted past.
 - Floor 9's arrow opens the "Irodánk" sheet (about, how we work, team, reviews, loan calculator,
-  FAQ). "@ Kapcsolat" is a dialog, not a floor (consultation form, phone, e-mail). Booking a viewing
+  FAQ). "@ Kapcsolat" is a dialog, not a floor (consultation form and phone). Booking a viewing
   is its own dialog (`#dlg-booking`, links `#megtekintes`; shows the listing when asked from its details).
 - The floor menu grows out of the lift icon and shrinks back into it.
 - Ride length: extra per ride only with the doors shut. Scroll +20% per floor of distance (when
